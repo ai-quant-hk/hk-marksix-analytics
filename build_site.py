@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Generate data.js for the public HK Mark Six Analytics site from the ledgers.
 
-Sources of truth:
-  ~/workspace/goals/goal/hidden_files/ledger.json   (four sets)
-  ~/workspace/goals/goal-2/hidden_files/ledger7.json (seven-number)
-  ~/workspace/marksix/draw_results_verified.json     (49-era draw history)
-  ~/workspace/marksix/draw_results_1976_2002.json    (early draw history)
+Sources of truth: the four-set ledger, the seven-number ledger, and the
+verified draw-history files (49-era and early eras) in the local workspace.
 Statistics use the fifth-generation-machine era only (from 2026-05-05).
 """
 import json
@@ -272,7 +269,14 @@ def main():
         "cumulative7": ledger7.get("cumulative"),
         "backtest_baseline": ledger.get("backtest_baseline"),
         "backtest7": ledger7.get("backtest_baseline"),
-        "version_history": ledger.get("version_history", []),
+        # Public display mapping: keep ledger wording but swap internal
+        # field names for plain terms (2026-12-21 debug).
+        "version_history": [
+            {**v, "change": (v.get("change", "")
+                              .replace("seed_key: ", "種子 ")
+                              .replace(" pending ", " 待開獎推介 "))}
+            for v in ledger.get("version_history", [])
+        ],
         "gen5_stats": stats(gen5),
         "gen5_from": GEN5_FROM,
         "stats49": stats([d for d in draws if d["date"] >= "2002-07-04"]),
