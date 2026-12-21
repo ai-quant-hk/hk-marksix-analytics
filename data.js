@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港六合彩量化分析系統",
  "site_subtitle": "HK Mark Six Analytics",
- "updated_at": "2026-12-21 14:30 HKT",
+ "updated_at": "2026-12-21 16:38 HKT",
  "framework_version": "marksix v3（第五代攪珠機基準，26/134 起純評分生成）",
  "framework_note": "框架 v3（2026-12-16 批准）：26/134 起四組以純框架評分推算（全域枚舉計分，A 組接近中位計分，公式 v3-a-median-1，冇隨機抽籤）；26/133 推介由 v2 生成並按 v2 覆盤。七字複式生成方法不變。",
  "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 HK$110），唔係投注建議。",
@@ -63,7 +63,19 @@ window.SITE_DATA = {
      "consecutive_pairs": 0,
      "over31": 2,
      "span": 35
-    }
+    },
+    "candidate_count": 1535704,
+    "rank": 1,
+    "standalone_best": [
+     8,
+     15,
+     23,
+     26,
+     32,
+     43
+    ],
+    "standalone_score": -1.37,
+    "cross_cost": 0.0
    },
    "B_遺漏型": {
     "score": 13.912380952,
@@ -81,7 +93,19 @@ window.SITE_DATA = {
      "consecutive_pairs": 0,
      "over31": 1,
      "span": 41
-    }
+    },
+    "candidate_count": 434454,
+    "rank": 1,
+    "standalone_best": [
+     7,
+     16,
+     21,
+     27,
+     29,
+     48
+    ],
+    "standalone_score": 13.912380952,
+    "cross_cost": 0.0
    },
    "C_近熱型": {
     "score": 15.082380952,
@@ -99,7 +123,19 @@ window.SITE_DATA = {
      "consecutive_pairs": 0,
      "over31": 1,
      "span": 38
-    }
+    },
+    "candidate_count": 335969,
+    "rank": 1,
+    "standalone_best": [
+     9,
+     11,
+     18,
+     28,
+     31,
+     47
+    ],
+    "standalone_score": 15.082380952,
+    "cross_cost": 0.0
    },
    "D_避熱門型": {
     "score": -15.0,
@@ -117,7 +153,19 @@ window.SITE_DATA = {
      "consecutive_pairs": 0,
      "over31": 5,
      "span": 40
-    }
+    },
+    "candidate_count": 1829656,
+    "rank": 1,
+    "standalone_best": [
+     1,
+     32,
+     34,
+     36,
+     39,
+     41
+    ],
+    "standalone_score": -15.0,
+    "cross_cost": 0.0
    },
    "_meta": {
     "formula_version": "v3-a-median-1",
@@ -174,7 +222,8 @@ window.SITE_DATA = {
     "C_近熱型": true,
     "D_避熱門型": true
    },
-   "deterministic_reproducible": true
+   "deterministic_reproducible": true,
+   "detail_backfill_2026_12_21": "rank/candidate_count/standalone_best/standalone_score/cross_cost 由 engine_scored.make_sets_scored 以 88 期 gen5 基準重算回填（2026-12-21 常駐測試建立時）；生成四組同已發推介逐號一致、原有 score 逐項吻合，先加欄位；推介號碼同原有分數冇改動。"
   }
  },
  "pending7": {

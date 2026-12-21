@@ -6,6 +6,7 @@ verified draw-history files (49-era and early eras) in the local workspace.
 Statistics use the fifth-generation-machine era only (from 2026-05-05).
 """
 import json
+import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -432,6 +433,13 @@ def main():
             "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；變體改善要過多重測試修正門檻（試得越多變體，門檻越高，唔好將噪音當優化）；方向變更要證據達門檻加用戶批准，唔自行改版。",
         },
     }
+    # Standing regression gate (2026-12-21): fast tests must pass against
+    # the exact payload before data.js is written; fail loudly otherwise.
+    sys.path.insert(0, str(Path.home() / "workspace/quant_tests"))
+    import run_tests as _qt
+    _ok, _failures = _qt.gate("marksix", data)
+    if not _ok:
+        raise SystemExit("quant_tests gate FAILED (marksix): " + "; ".join(_failures))
     out = HERE / "data.js"
     out.write_text("window.SITE_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
                    encoding="utf-8")
