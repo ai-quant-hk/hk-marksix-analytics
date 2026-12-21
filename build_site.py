@@ -246,6 +246,73 @@ def seven_detail(pending7_numbers):
     }
 
 
+def sets_detail(pending):
+    """Per-set 「點解揀呢組」 detail (compliance checks + framework score),
+    computed live from engine_scored on the gen5 baseline and verified
+    against the ledger pending sets (2026-12-21, mirroring the SSQ tool).
+    Fails the build loudly if the engine regeneration disagrees with the
+    issued sets, rather than publishing unverified detail."""
+    import sys
+    sys.path.insert(0, str(HOME / "workspace/marksix"))
+    import engine as ms_engine
+    import engine_scored
+    rows = ms_engine.gen5_rows(ms_engine.load_all())
+    sets, detail = engine_scored.make_sets_scored(rows)
+    issued = (pending or {}).get("sets") or {}
+    for k, v in sets.items():
+        if list(v) != list(issued.get(k) or []):
+            raise SystemExit(f"sets_detail: engine regen {k}={v} != ledger pending {issued.get(k)}")
+    meta = detail["_meta"]
+    rec_avg = meta["recent_overall_avg"]
+    out = {}
+    for k, s in sets.items():
+        d = detail[k]
+        stc = d["structure"]
+        if k.startswith("A"):
+            checks = [
+                f"奇數 {stc['odd']}（需 3）",
+                f"和值 {stc['sum']}（需 125–175）",
+                f"分區 {stc['zones']} 區（需 ≥4 區）",
+                f"連號對 {stc['consecutive_pairs']}（需 ≤1）",
+                f"31 以上號碼 {stc['over31']} 個（需 ≥2）",
+                f"中位距離總和 {d['median_distance_sum']:.2f}（越細越接近中位）",
+            ]
+        elif k.startswith("B"):
+            checks = [
+                f"平均遺漏 {d['avg_omission']:.2f}（需 ≥9.5）",
+                f"遺漏首 8 號碼 {d['omission_top8_count']} 個（需 ≥2）",
+                f"奇數 {stc['odd']}（需 2–4）",
+                f"和值 {stc['sum']}（需 115–185）",
+                f"分區 {stc['zones']} 區（需 ≥4 區）",
+            ]
+        elif k.startswith("C"):
+            checks = [
+                f"平均近 50 期 {d['avg_recent50']:.2f}（需 ≥1.25×全體平均 {rec_avg:.2f} = {1.25 * rec_avg:.2f}）",
+                f"近熱首 10 號碼 {d['recent_top10_count']} 個（需 ≥2）",
+                f"奇數 {stc['odd']}（需 2–4）",
+                f"和值 {stc['sum']}（需 120–185）",
+                f"連號對 {stc['consecutive_pairs']}（需 ≤2）",
+            ]
+        else:
+            checks = [
+                f"熱門度 {d['popular_score']}（越低越避熱門）",
+                f"31 以上號碼 {stc['over31']} 個（需 ≥3）",
+                f"奇數 {stc['odd']}（需 2–4）",
+                f"和值 {stc['sum']}（需 130–190）",
+                f"最大連號 {ms_engine.max_run(s)}（需 <3，無三連）",
+            ]
+        out[k] = {
+            "checks": checks,
+            "score": round(d["score"], 4),
+            "rank": d["rank"],
+            "candidate_count": d["candidate_count"],
+            "standalone_best": d["standalone_best"],
+            "standalone_score": round(d["standalone_score"], 4),
+            "cross_cost": d["cross_cost"],
+        }
+    return out
+
+
 def main():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     ledger7 = json.loads(LEDGER7.read_text(encoding="utf-8"))
@@ -291,6 +358,7 @@ def main():
         "era_history": era_history(all_records),
         "history_sample": {"earliest": draws[:6], "latest": draws[-6:][::-1]},
         "seven_detail": seven_detail((ledger7.get("pending") or {}).get("numbers", [])),
+        "sets_detail": sets_detail(ledger.get("pending")),
         "recent20": draws[-20:][::-1],
         "latest_draws": draws[-12:][::-1],
         "total_draws": total_draws,  # full history 1976-2026, merged verified+early, deduped by draw_no
