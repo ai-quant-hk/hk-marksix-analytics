@@ -257,6 +257,18 @@ def sets_detail(pending):
     import engine as ms_engine
     import engine_scored
     rows = ms_engine.gen5_rows(ms_engine.load_all())
+    # Regenerate on the generation baseline recorded in the ledger
+    # (scores._meta.rows_used), not on however many gen5 rows the data
+    # file happens to hold at build time: if the mirror refresh lands a
+    # newer draw before the review writes the next pending, slicing to
+    # the recorded baseline keeps the detail correct for the issued
+    # sets instead of failing on a baseline mismatch. A baseline longer
+    # than the data file is a real data gap and still fails loudly.
+    rows_used = (((pending or {}).get("scores") or {}).get("_meta") or {}).get("rows_used")
+    if isinstance(rows_used, int) and rows_used > 0:
+        if rows_used > len(rows):
+            raise SystemExit(f"sets_detail: ledger baseline {rows_used} draws > data file gen5 rows {len(rows)}")
+        rows = rows[:rows_used]
     sets, detail = engine_scored.make_sets_scored(rows)
     issued = (pending or {}).get("sets") or {}
     for k, v in sets.items():

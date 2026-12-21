@@ -57,14 +57,16 @@
   var setsDetail = D.sets_detail || {};
   function setDetailHtml(k) {
     var d = setsDetail[k];
-    if (!d) return "";
+    if (!d || d.rank == null || d.candidate_count == null || d.score == null) return "";
     var standalone = (d.standalone_best || []).join(" ");
     var sameSet = standalone === (sets[k] || []).join(" ");
     var lines = (d.checks || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
     lines += "<li>框架分 " + esc(d.score) + " · 排名第 " + esc(d.rank) + "（候選 " + esc(Number(d.candidate_count).toLocaleString("en-US")) + " 個）</li>";
-    lines += sameSet
-      ? "<li>單獨最高就係呢組（跨組成本 0）</li>"
-      : "<li>單獨最高：" + esc(standalone) + "（" + esc(d.standalone_score) + "）跨組成本 " + esc(d.cross_cost) + "</li>";
+    if (d.standalone_best != null && d.standalone_score != null && d.cross_cost != null) {
+      lines += sameSet
+        ? "<li>單獨最高就係呢組（跨組成本 " + esc(d.cross_cost) + "）</li>"
+        : "<li>單獨最高：" + esc(standalone) + "（" + esc(d.standalone_score) + "）跨組成本 " + esc(d.cross_cost) + "</li>";
+    }
     return '<details class="set-detail"><summary>點解揀呢組（合規檢查同框架分）</summary><ul>' + lines + "</ul></details>";
   }
   var picksHtml = "<p class='muted'><span class='dot red'></span>紅波 <span class='dot blue'></span>藍波 <span class='dot green'></span>綠波（金圈為特別號碼）</p>" + setNames.map(function (k) {
