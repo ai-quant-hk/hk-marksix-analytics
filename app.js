@@ -55,22 +55,26 @@
   var sets = p.sets || {};
   var setNames = Object.keys(sets);
   var setsDetail = D.sets_detail || {};
-  function setDetailHtml(k) {
-    var d = setsDetail[k];
+  function fmt4(v) {
+    if (v == null || v === "") return "";
+    var n = Number(v);
+    return isFinite(n) ? n.toFixed(4) : "";
+  }
+  function setDetailHtml(k, d, nums) {
     if (!d || d.rank == null || d.candidate_count == null || d.score == null) return "";
     var standalone = (d.standalone_best || []).join(" ");
-    var sameSet = standalone === (sets[k] || []).join(" ");
+    var sameSet = standalone === (nums || []).join(" ");
     var lines = (d.checks || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
-    lines += "<li>框架分 " + esc(d.score) + " · 排名第 " + esc(d.rank) + "（候選 " + esc(Number(d.candidate_count).toLocaleString("en-US")) + " 個）</li>";
+    lines += "<li>框架分 " + esc(fmt4(d.score)) + " · 排名第 " + esc(d.rank) + "（候選 " + esc(Number(d.candidate_count).toLocaleString("en-US")) + " 個）</li>";
     if (d.standalone_best != null && d.standalone_score != null && d.cross_cost != null) {
       lines += sameSet
-        ? "<li>單獨最高就係呢組（跨組成本 " + esc(d.cross_cost) + "）</li>"
-        : "<li>單獨最高：" + esc(standalone) + "（" + esc(d.standalone_score) + "）跨組成本 " + esc(d.cross_cost) + "</li>";
+        ? "<li>單獨最高就係呢組（跨組成本 " + esc(fmt4(d.cross_cost)) + "）</li>"
+        : "<li>單獨最高：" + esc(standalone) + "（" + esc(fmt4(d.standalone_score)) + "）跨組成本 " + esc(fmt4(d.cross_cost)) + "</li>";
     }
     return '<details class="set-detail"><summary>點解揀呢組（合規檢查同框架分）</summary><ul>' + lines + "</ul></details>";
   }
   var picksHtml = "<p class='muted'><span class='dot red'></span>紅波 <span class='dot blue'></span>藍波 <span class='dot green'></span>綠波（金圈為特別號碼）</p>" + setNames.map(function (k) {
-    return '<p class="set-name">' + esc(k) + "</p>" + balls(sets[k]) + setDetailHtml(k);
+    return '<p class="set-name">' + esc(k) + "</p>" + balls(sets[k]) + setDetailHtml(k, setsDetail[k], sets[k]);
   }).join("");
   if (p7.numbers) picksHtml += '<p class="set-name">七字複式（7 注）</p>' + balls(p7.numbers);
 
@@ -130,11 +134,31 @@
     '<p class="muted">全歷史共 ' + D.total_draws + " 期（1976 年至今）只作參考，唔入統計基準。</p></div>";
 
   var hist = D.history || [];
+  function historySetsHtml(h) {
+    var historySets = h.sets || {};
+    var names = Object.keys(historySets);
+    if (!names.length) return "";
+    return "<h3>四組推介</h3>" + names.map(function (k) {
+      var item = historySets[k] || {};
+      var nums = Array.isArray(item) ? item : (item.numbers || []);
+      var outcome = "";
+      if (!Array.isArray(item) && item.hits != null) {
+        outcome = item.hits > 0
+          ? " · 中 " + item.hits + " 個" + ((item.hit_numbers || []).length ? "（" + item.hit_numbers.join("、") + "）" : "")
+          : " · 冇中正選";
+        if (item.special_hit) outcome += " · 中特別號碼";
+        outcome += item.prize_tier ? " · " + item.prize_tier : " · 無獎";
+      }
+      return '<p class="set-name">' + esc(k) + esc(outcome) + "</p>" + balls(nums) +
+        setDetailHtml(k, (h.sets_detail || {})[k], nums);
+    }).join("");
+  }
   document.getElementById("review-content").innerHTML = hist.length
     ? hist.slice().reverse().map(function (h) {
         return '<div class="card"><h2>第 ' + esc(h.draw || h.for_draw || "") + " 期覆盤" + ((h.date || h.draw_date) ? "（" + wk(esc(h.date || h.draw_date)) + "）" : "") + "</h2>" +
           (h.winning ? "<p>開獎：</p>" + balls(h.winning.mains || h.winning, h.winning.extra) : "") +
           "<p>" + esc(h.summary || h.note || "") + "</p>" +
+          historySetsHtml(h) +
           (h.structural ? '<p class="muted">' + esc(h.structural) + "</p>" : "") + "</div>";
       }).join("")
     : '<div class="card"><p class="empty">未有覆盤紀錄。26/132 開獎後第一期覆盤會喺度出現。</p></div>';
@@ -165,7 +189,7 @@
     var sevenRows = sd.table.map(function (r) {
       return "<tr><td><span class='dot " + ballColor(r.n) + "'></span>" + r.n + "</td><td class='num'>" + r.freq +
         "</td><td class='num'>" + r.last50 + "</td><td class='num'>" + r.omission +
-        "</td><td class='num'>" + r.special + "</td><td class='num'>" + r.score + "</td></tr>";
+        "</td><td class='num'>" + r.special + "</td><td class='num'>" + esc(fmt4(r.score)) + "</td></tr>";
     }).join("");
     var probRows = (sd.probs || []).map(function (x) {
       return "<tr><td>包含 " + x.k + " 個正選</td><td class='num'>" + x.p + "%</td></tr>";
@@ -184,7 +208,7 @@
       '<div class="card"><h2>點解連續冇獎，七字都唔換號？</h2>' +
       "<p><strong>冇獎係常態</strong>：七字複式每期中獎機會約 <strong>" + sd.prize_prob_pct + "%</strong>（大約 " + sd.expected_wait + " 期先中一次），連續兩期冇獎嘅機率約 <strong>" + sd.no_prize_two_pct + "%</strong>。</p>" +
       "<p><strong>成績唔差</strong>：已覆盤 " + (c7.draws_reviewed || 0) + " 期合共包含 " + (c7.total_mains_contained || 0) + " 個正選號碼，理論期望係 " + (c7.expected_total || 0) + " 個。</p>" +
-      "<p><strong>唔換號，係因為重新計分後佢仍然最高分</strong>：本期生成時用最新數據重新計分，現行組合總分 <strong>" + sd.set_score + "</strong>；最佳嘅單一換法（將 " + (sd.best_swap || {}).out + " 換做 " + (sd.best_swap || {}).in + "）得 <strong>" + (sd.best_swap || {}).score + "</strong>，仍然低過現行組合。</p>" +
+      "<p><strong>唔換號，係因為重新計分後佢仍然最高分</strong>：本期生成時用最新數據重新計分，現行組合總分 <strong>" + esc(fmt4(sd.set_score)) + "</strong>；最佳嘅單一換法（將 " + (sd.best_swap || {}).out + " 換做 " + (sd.best_swap || {}).in + "）得 <strong>" + esc(fmt4((sd.best_swap || {}).score)) + "</strong>，仍然低過現行組合。</p>" +
       "<p><strong>因為「連續冇中」而換號，唔會提高機會</strong>：任何 7 個號碼嘅中獎機會都係同一個 " + sd.prize_prob_pct + "%。框架跟評分走，唔跟連續冇中嘅感覺走。</p>" +
       "<p><strong>幾時先會變</strong>：數據累積到評分排名真係改變（例如某個號遺漏拉長、熱度消退），下一期生成會自動換號；或者覆盤證據過咗門檻，會提出改方向俾設計者決定。</p></div>";
   }

@@ -246,34 +246,13 @@ def seven_detail(pending7_numbers):
     }
 
 
-def sets_detail(pending):
-    """Per-set 「點解揀呢組」 detail (compliance checks + framework score),
-    computed live from engine_scored on the gen5 baseline and verified
-    against the ledger pending sets (2026-12-21, mirroring the SSQ tool).
-    Fails the build loudly if the engine regeneration disagrees with the
-    issued sets, rather than publishing unverified detail."""
-    import sys
-    sys.path.insert(0, str(HOME / "workspace/marksix"))
-    import engine as ms_engine
-    import engine_scored
-    rows = ms_engine.gen5_rows(ms_engine.load_all())
-    # Regenerate on the generation baseline recorded in the ledger
-    # (scores._meta.rows_used), not on however many gen5 rows the data
-    # file happens to hold at build time: if the mirror refresh lands a
-    # newer draw before the review writes the next pending, slicing to
-    # the recorded baseline keeps the detail correct for the issued
-    # sets instead of failing on a baseline mismatch. A baseline longer
-    # than the data file is a real data gap and still fails loudly.
-    rows_used = (((pending or {}).get("scores") or {}).get("_meta") or {}).get("rows_used")
-    if isinstance(rows_used, int) and rows_used > 0:
-        if rows_used > len(rows):
-            raise SystemExit(f"sets_detail: ledger baseline {rows_used} draws > data file gen5 rows {len(rows)}")
-        rows = rows[:rows_used]
-    sets, detail = engine_scored.make_sets_scored(rows)
-    issued = (pending or {}).get("sets") or {}
-    for k, v in sets.items():
-        if list(v) != list(issued.get(k) or []):
-            raise SystemExit(f"sets_detail: engine regen {k}={v} != ledger pending {issued.get(k)}")
+def format_sets_detail(sets, detail, ms_engine):
+    """Format engine detail into the public/ledger sets_detail structure.
+
+    This is the single formatting path for both the pending picks and a
+    reviewed draw's retained explanation, so checks and rounded framework
+    scores cannot drift between the two surfaces.
+    """
     meta = detail["_meta"]
     rec_avg = meta["recent_overall_avg"]
     out = {}
@@ -320,8 +299,80 @@ def sets_detail(pending):
             "candidate_count": d["candidate_count"],
             "standalone_best": d["standalone_best"],
             "standalone_score": round(d["standalone_score"], 4),
-            "cross_cost": d["cross_cost"],
+            "cross_cost": round(d["cross_cost"], 4),
         }
+    return out
+
+
+def sets_detail(pending):
+    """Per-set 「點解揀呢組」 detail (compliance checks + framework score),
+    computed live from engine_scored on the gen5 baseline and verified
+    against the ledger pending sets (2026-12-21, mirroring the SSQ tool).
+    Fails the build loudly if the engine regeneration disagrees with the
+    issued sets, rather than publishing unverified detail."""
+    import sys
+    sys.path.insert(0, str(HOME / "workspace/marksix"))
+    import engine as ms_engine
+    import engine_scored
+    rows = ms_engine.gen5_rows(ms_engine.load_all())
+    # Regenerate on the generation baseline recorded in the ledger
+    # (scores._meta.rows_used), not on however many gen5 rows the data
+    # file happens to hold at build time: if the mirror refresh lands a
+    # newer draw before the review writes the next pending, slicing to
+    # the recorded baseline keeps the detail correct for the issued
+    # sets instead of failing on a baseline mismatch. A baseline longer
+    # than the data file is a real data gap and still fails loudly.
+    rows_used = (((pending or {}).get("scores") or {}).get("_meta") or {}).get("rows_used")
+    if isinstance(rows_used, int) and rows_used > 0:
+        if rows_used > len(rows):
+            raise SystemExit(f"sets_detail: ledger baseline {rows_used} draws > data file gen5 rows {len(rows)}")
+        rows = rows[:rows_used]
+    sets, detail = engine_scored.make_sets_scored(rows)
+    issued = (pending or {}).get("sets") or {}
+    for k, v in sets.items():
+        if list(v) != list(issued.get(k) or []):
+            raise SystemExit(f"sets_detail: engine regen {k}={v} != ledger pending {issued.get(k)}")
+    return format_sets_detail(sets, detail, ms_engine)
+
+
+def history_with_sets_detail(history):
+    """Carry each reviewed draw's retained sets_detail into data.js.
+
+    Older v2 entries have no v3 ranking explanation and are passed through
+    unchanged. If sets_detail is present it must use the same complete
+    structure as the pending detail; malformed retained detail fails the
+    build instead of reaching the public page as undefined values.
+    """
+    out = []
+    required = {"checks", "score", "rank", "candidate_count",
+                "standalone_best", "standalone_score", "cross_cost"}
+    for entry in history or []:
+        copied = dict(entry)
+        detail = copied.get("sets_detail")
+        if detail is not None:
+            draw = copied.get("draw") or copied.get("for_draw") or "unknown"
+            if not isinstance(detail, dict) or not detail:
+                raise SystemExit(f"history {draw}: sets_detail must be a non-empty object")
+            issued_sets = copied.get("sets") or {}
+            if set(detail) != set(issued_sets):
+                raise SystemExit(f"history {draw}: sets_detail keys {sorted(detail)} != issued set keys {sorted(issued_sets)}")
+            for name, item in detail.items():
+                if not isinstance(item, dict) or set(item) != required:
+                    raise SystemExit(f"history {draw} {name}: sets_detail fields must be {sorted(required)}")
+                if not isinstance(item["checks"], list) or not all(isinstance(x, str) for x in item["checks"]):
+                    raise SystemExit(f"history {draw} {name}: checks must be a list of strings")
+                for field in ("score", "standalone_score", "cross_cost"):
+                    if not isinstance(item[field], (int, float)):
+                        raise SystemExit(f"history {draw} {name}: {field} must be numeric")
+                for field in ("rank", "candidate_count"):
+                    if not isinstance(item[field], int) or item[field] < 1:
+                        raise SystemExit(f"history {draw} {name}: {field} must be a positive integer")
+                standalone = item["standalone_best"]
+                if (not isinstance(standalone, list) or len(standalone) != 6
+                        or len(set(standalone)) != 6
+                        or not all(isinstance(x, int) and 1 <= x <= 49 for x in standalone)):
+                    raise SystemExit(f"history {draw} {name}: standalone_best must contain six distinct numbers from 1 to 49")
+        out.append(copied)
     return out
 
 
@@ -342,7 +393,7 @@ def main():
                    "本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 HK$110），唔係投注建議。",
         "pending": ledger.get("pending"),
         "pending7": ledger7.get("pending"),
-        "history": ledger.get("history", []),
+        "history": history_with_sets_detail(ledger.get("history", [])),
         "history7": ledger7.get("history", []),
         "cumulative": ledger.get("cumulative"),
         "cumulative7": ledger7.get("cumulative"),

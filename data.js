@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港六合彩量化分析系統",
  "site_subtitle": "HK Mark Six Analytics",
- "updated_at": "2026-12-21 13:15 HKT",
+ "updated_at": "2026-12-21 14:30 HKT",
  "framework_version": "marksix v3（第五代攪珠機基準，26/134 起純評分生成）",
  "framework_note": "框架 v3（2026-12-16 批准）：26/134 起四組以純框架評分推算（全域枚舉計分，A 組接近中位計分，公式 v3-a-median-1，冇隨機抽籤）；26/133 推介由 v2 生成並按 v2 覆盤。七字複式生成方法不變。",
  "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 HK$110），唔係投注建議。",
@@ -1534,7 +1534,106 @@ window.SITE_DATA = {
     "second": "marksixinfo 26/134 page (numbers, all prize amounts/winners and total investment matched official)",
     "mirror": "hklamsir mirror still at 26/133 at review time; 26/134 written locally from official verified result"
    },
-   "reviewed_at": "2026-12-19 night HKT"
+   "reviewed_at": "2026-12-19 night HKT",
+   "sets_detail": {
+    "A_均衡型": {
+     "checks": [
+      "奇數 3（需 3）",
+      "和值 151（需 125–175）",
+      "分區 5 區（需 ≥4 區）",
+      "連號對 0（需 ≤1）",
+      "31 以上號碼 2 個（需 ≥2）",
+      "中位距離總和 4.00（越細越接近中位）"
+     ],
+     "score": -1.54,
+     "rank": 1,
+     "candidate_count": 1535704,
+     "standalone_best": [
+      8,
+      15,
+      23,
+      30,
+      32,
+      43
+     ],
+     "standalone_score": -1.54,
+     "cross_cost": 0.0
+    },
+    "B_遺漏型": {
+     "checks": [
+      "平均遺漏 16.67（需 ≥9.5）",
+      "遺漏首 8 號碼 5 個（需 ≥2）",
+      "奇數 4（需 2–4）",
+      "和值 146（需 115–185）",
+      "分區 4 區（需 ≥4 區）"
+     ],
+     "score": 12.42,
+     "rank": 1,
+     "candidate_count": 338447,
+     "standalone_best": [
+      7,
+      16,
+      19,
+      27,
+      29,
+      48
+     ],
+     "standalone_score": 12.42,
+     "cross_cost": 0.0
+    },
+    "C_近熱型": {
+     "checks": [
+      "平均近 50 期 10.33（需 ≥1.25×全體平均 6.12 = 7.65）",
+      "近熱首 10 號碼 6 個（需 ≥2）",
+      "奇數 4（需 2–4）",
+      "和值 144（需 120–185）",
+      "連號對 0（需 ≤2）"
+     ],
+     "score": 15.1538,
+     "rank": 1,
+     "candidate_count": 356109,
+     "standalone_best": [
+      9,
+      11,
+      18,
+      28,
+      31,
+      47
+     ],
+     "standalone_score": 15.1538,
+     "cross_cost": 0.0
+    },
+    "D_避熱門型": {
+     "checks": [
+      "熱門度 2（越低越避熱門）",
+      "31 以上號碼 5 個（需 ≥3）",
+      "奇數 3（需 2–4）",
+      "和值 183（需 130–190）",
+      "最大連號 1（需 <3，無三連）"
+     ],
+     "score": -15.0,
+     "rank": 1,
+     "candidate_count": 1836255,
+     "standalone_best": [
+      1,
+      32,
+      34,
+      36,
+      39,
+      41
+     ],
+     "standalone_score": -15.0,
+     "cross_cost": 0.0
+    }
+   },
+   "sets_detail_backfill": {
+    "backfilled_at": "2026-12-21T14:30:11+08:00",
+    "method": "engine_scored.make_sets_scored(gen5 rows through 26/133) + build_site.format_sets_detail",
+    "baseline_rows_used": 87,
+    "baseline_last_draw": "26/133",
+    "verification": "Regenerated four sets matched issued 26/134 sets number-for-number; deterministic rerun identical; verify_sets and verify_top_scoring all True.",
+    "scope": "Display/data retention backfill only; issued numbers, hits, prizes, cumulative results and review conclusions unchanged."
+   }
   }
  ],
  "history7": [
