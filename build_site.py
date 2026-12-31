@@ -247,6 +247,27 @@ def seven_detail(pending7_numbers, kind='new'):
     }
 
 
+def coverage_seven_detail(pending7_numbers):
+    """歷年七字複式 detail: coverage-optimised variable method.
+    Regenerates from engine_v4 and fails loudly if ledger disagrees."""
+    import sys
+    sys.path.insert(0, str(HOME / "workspace/marksix"))
+    import engine as ms_engine
+    import engine_v4
+    rows = [r for r in ms_engine.load_all() if r['era49']]
+    seven, detail = engine_v4.hist_coverage_seven(rows)
+    if list(seven) != list(pending7_numbers or []):
+        raise SystemExit(f"coverage_seven_detail: engine {seven} != ledger {pending7_numbers}")
+    table = []
+    for x in seven:
+        d = detail["per_number"][str(x)]
+        table.append({"n": x, "freq": d["freq"], "omission": d["omission"],
+                      "low_freq_score": d["low_freq_score"],
+                      "omission_score": d["omission_score"],
+                      "data_score": d["data_score"]})
+    return {**detail, "table": table, "numbers": seven}
+
+
 def format_sets_detail(sets, detail, ms_engine):
     """Format engine detail into the public/ledger sets_detail structure.
 
@@ -390,8 +411,8 @@ def main():
         "site_subtitle": "HK Mark Six Analytics",
         "updated_at": now,
         "framework_version": "marksix v4 雙框架（新機框架＋歷年框架，27/001 起）",
-        "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。舊 v3 累計封存保留紀錄，新累計兩版分開計。",
-        "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；舊紀錄保留喺覆盤頁。",
+        "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。兩種七字揀法唔同：新機七字複式用多角度加權；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。舊 v3 累計封存保留紀錄，新累計兩版分開計。",
+        "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；新機七字複式用多角度加權，歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調），兩種揀法唔同；舊紀錄保留喺覆盤頁。",
         "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；"
                    "本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢，唔係投注建議。",
         "pending": ledger.get("pending"),
@@ -424,7 +445,7 @@ def main():
         "era_history": era_history(all_records),
         "history_sample": {"earliest": draws[:6], "latest": draws[-6:][::-1]},
         "seven_detail": seven_detail((ledger7.get("pending") or {}).get("numbers", [])),
-        "seven_detail_hist": seven_detail((((ledger7.get("pending") or {}).get("frameworks") or {}).get("歷年框架") or {}).get("numbers", []), kind="hist"),
+        "seven_detail_hist": coverage_seven_detail((((ledger7.get("pending") or {}).get("frameworks") or {}).get("歷年框架") or {}).get("numbers", [])),
         "cumulative_v4": ledger.get("cumulative_v4"),
         "cumulative_v3_archive": ledger.get("cumulative_v3_archive"),
         "cumulative7_v4": ledger7.get("cumulative_v4"),
@@ -435,7 +456,7 @@ def main():
         "definitions": {
             "baseline": f"雙框架基準：新機框架只用第五代攪珠機時代數據（2026-05-05 起）；歷年框架用 49 號時代（2002 年）至最新一期。兩邊中位數基準唔同，唔好當同一把尺。",
             "sets": "每種框架出兩組：中位組（結構最接近該框架基準中位分佈）加遺漏組（新機框架，耐冇出號碼優先）或低頻組（歷年框架，長期出現次數最少號碼優先）；同框架兩組重疊 ≤1。全部組合逐一評分揀最高，冇隨機。兩框架重疊號碼標為共識號碼。",
-            "seven": "七字複式：六個角度評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），再喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分嘅 7 個號碼，組成 7 注複式；新機同歷年各一組，權重共用只換數據。",
+            "seven": "兩種七字複式揀法唔同。新機七字複式：六個角度加權評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分 7 個號碼。歷年七字複式：覆蓋優化會變版——先揀分佈最平均、覆蓋最闊嘅結構（區間平衡、餘數覆蓋、間距平均、配對距離唔重複），再喺接近最優嘅組合入面偏向歷年出得少、耐冇出嘅號碼；開獎數據慢慢變，組合同時慢慢跟住變，幾期跳去另一組近最優結構屬正常。兩組都係 7 注複式，任何 7 個號碼中獎機率相同，揀法只係組織覆蓋，唔提高機率。",
             "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；變體改善要過多重測試修正門檻（試得越多變體，門檻越高，唔好將噪音當優化）；方向變更要證據達門檻加用戶批准，唔自行改版。",
         },
     }

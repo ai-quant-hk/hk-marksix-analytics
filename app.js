@@ -82,10 +82,10 @@
       var k = fw + "_" + name;
       picksHtml += '<p class="set-name">' + esc(name) + "</p>" + balls(f.sets[name]) + setDetailHtml(k, setsDetail[k], f.sets[name]);
     });
-    if (f.seven) picksHtml += '<p class="set-name">七字複式（7 注）</p>' + balls(f.seven);
+    if (f.seven) picksHtml += '<p class="set-name">' + esc(f.seven_name || "七字複式") + '（7 注）</p>' + (f.seven_subtitle ? '<p class="muted">' + esc(f.seven_subtitle) + '</p>' : '') + balls(f.seven);
     picksHtml += "</div>";
   });
-  if ((p.consensus_numbers || []).length) picksHtml += '<p class="muted">共識號碼（兩框架推介重疊）：' + esc(p.consensus_numbers.join("、")) + "；七字共識：" + esc((p.consensus_seven || []).join("、")) + "</p>";
+  if ((p.consensus_numbers || []).length || p.consensus_seven) picksHtml += '<p class="muted">共識號碼（兩框架推介重疊）：' + esc((p.consensus_numbers || []).join("、") || "冇") + "；七字共識：" + esc((p.consensus_seven || []).join("、") || "冇重疊（兩種揀法唔同）") + "</p>";
 
   document.getElementById("next-card").innerHTML =
     "<h2>下一期推介</h2><p><strong>第 " + esc(p.for_draw || "—") + " 期 · " + wk(esc(p.draw_date || "")) + "</strong>" +
@@ -122,7 +122,7 @@
     picksHtml +
     '<p class="muted">' + (p.seed_key
       ? '產生方式可重現：四組種子 <code>' + esc(p.seed_key) + '</code>（v2），七字種子 <code>' + esc(p7.seed_key || "") + '</code>，基準為第五代攪珠機時代數據。'
-      : '產生方式：v4 雙框架純評分推算（全域枚舉計分，冇隨機抽籤）；新機框架用第五代攪珠機數據，歷年框架用 49 號時代數據，兩邊中位基準唔同。') + '</p></div>';
+      : '產生方式：v4 雙框架純評分推算（全域枚舉計分，冇隨機抽籤）；新機框架用第五代攪珠機數據，歷年框架用 49 號時代數據，兩邊中位基準唔同；新機七字複式用多角度加權，歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調）。') + '</p></div>';
 
   var st = D.gen5_stats || {};
   function pairList(list) {
@@ -184,7 +184,7 @@
     "<h3>統計基準</h3><p>" + esc(def.baseline || "") + "</p>" +
     (D.framework_note ? "<h3>版本說明</h3><p>" + esc(D.framework_note) + "</p>" : "") +
     "<h3>雙框架兩組策略</h3><p>" + esc(def.sets || "") + "</p>" +
-    "<h3>七字複式</h3><p>" + esc(def.seven || "") + "</p>" +
+    "<h3>新機七字複式／歷年七字複式（兩種揀法唔同）</h3><p>" + esc(def.seven || "") + "</p>" +
     "<h3>覆盤管治</h3><p>" + esc(def.review || "") + "</p>" +
     "<h3>回測基準（基準期擴展窗）</h3><table><tr><th>策略</th><th class='num'>平均命中</th></tr>" + bbRows +
     "<tr><td>理論值</td><td class='num'>" + (bb.theory || 0.735) + "</td></tr></table>" +
@@ -206,7 +206,7 @@
       return "<tr><td>包含 " + x.k + " 個正選</td><td class='num'>" + x.p + "%</td></tr>";
     }).join("");
     document.getElementById("picks-content").innerHTML +=
-      '<div class="card"><h2>七字複式角度數據</h2>' +
+      '<div class="card"><h2>新機七字複式角度數據（多角度加權）</h2>' +
       "<p>六個角度權重：基準期頻率 " + w.long_freq + "、近期熱度 " + w.recent_heat + "、遺漏 " + w.omission +
       "、配對共現 " + w.pair + "、特別號碼 " + w.special_freq + "、避熱門 " + w.anti_popular + "。</p>" +
       "<table><tr><th>號碼</th><th class='num'>基準期頻率</th><th class='num'>近 50 期</th><th class='num'>遺漏</th><th class='num'>特別號次數</th><th class='num'>綜合分</th></tr>" +
@@ -222,6 +222,24 @@
       "<p><strong>唔換號，係因為重新計分後佢仍然最高分</strong>：本期生成時用最新數據重新計分，現行組合總分 <strong>" + esc(fmt4(sd.set_score)) + "</strong>；最佳嘅單一換法（將 " + (sd.best_swap || {}).out + " 換做 " + (sd.best_swap || {}).in + "）得 <strong>" + esc(fmt4((sd.best_swap || {}).score)) + "</strong>，仍然低過現行組合。</p>" +
       "<p><strong>因為「連續冇中」而換號，唔會提高機會</strong>：任何 7 個號碼嘅中獎機會都係同一個 " + sd.prize_prob_pct + "%。框架跟評分走，唔跟連續冇中嘅感覺走。</p>" +
       "<p><strong>幾時先會變</strong>：數據累積到評分排名真係改變（例如某個號遺漏拉長、熱度消退），下一期生成會自動換號；或者覆盤證據過咗門檻，會提出改方向俾設計者決定。</p></div>";
+  }
+
+
+  // ---- 歷年七字複式 coverage detail ----
+  var sh = D.seven_detail_hist || {};
+  if (sh.table && sh.table.length) {
+    var histRows = sh.table.map(function (r) {
+      return "<tr><td><span class='dot " + ballColor(r.n) + "'></span>" + r.n + "</td><td class='num'>" + r.freq +
+        "</td><td class='num'>" + r.omission + "</td><td class='num'>" + esc(fmt4(r.low_freq_score)) +
+        "</td><td class='num'>" + esc(fmt4(r.omission_score)) + "</td><td class='num'>" + esc(fmt4(r.data_score)) + "</td></tr>";
+    }).join("");
+    document.getElementById("picks-content").innerHTML +=
+      '<div class="card"><h2>歷年七字複式覆蓋數據（覆蓋優化會變版）</h2>' +
+      "<p>結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新；同新機七字複式嘅多角度加權係兩種唔同揀法。覆蓋分 " + esc(fmt4(sh.coverage_score)) +
+      "、數據微調分 " + esc(fmt4(sh.data_score)) + "、總分 " + esc(fmt4(sh.total_score)) +
+      "（候選池 " + esc(Number(sh.candidate_pool || 0).toLocaleString("en-US")) + " 組接近最優結構）。組合幾期跳去另一組近最優結構屬正常，唔係出錯。</p>" +
+      "<table><tr><th>號碼</th><th class='num'>歷年頻率</th><th class='num'>遺漏</th><th class='num'>低頻分</th><th class='num'>遺漏分</th><th class='num'>數據分</th></tr>" +
+      histRows + "</table></div>";
   }
 
   // ---- 49-era stats card ----

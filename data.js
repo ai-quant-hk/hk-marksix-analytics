@@ -1,10 +1,10 @@
 window.SITE_DATA = {
  "site_title": "香港六合彩量化分析系統",
  "site_subtitle": "HK Mark Six Analytics",
- "updated_at": "2026-12-31 09:37 HKT",
+ "updated_at": "2026-12-31 10:12 HKT",
  "framework_version": "marksix v4 雙框架（新機框架＋歷年框架，27/001 起）",
- "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。舊 v3 累計封存保留紀錄，新累計兩版分開計。",
- "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；舊紀錄保留喺覆盤頁。",
+ "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。兩種七字揀法唔同：新機七字複式用多角度加權；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。舊 v3 累計封存保留紀錄，新累計兩版分開計。",
+ "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；新機七字複式用多角度加權，歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調），兩種揀法唔同；舊紀錄保留喺覆盤頁。",
  "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢，唔係投注建議。",
  "pending": {
   "for_draw": "27/001",
@@ -343,7 +343,12 @@ window.SITE_DATA = {
     ],
     "seven_score": 3.8667,
     "baseline_rows": 91,
-    "baseline_label": "第五代攪珠機（2026-05-05起）"
+    "baseline_label": "第五代攪珠機（2026-05-05起）",
+    "seven_name": "新機七字複式",
+    "seven_subtitle": "多角度加權（長期頻率、近期熱度、遺漏、配對共現、特別號碼、避熱門）",
+    "seven_detail": {
+     "method": "multi_angle"
+    }
    },
    "歷年框架": {
     "sets": {
@@ -365,17 +370,77 @@ window.SITE_DATA = {
      ]
     },
     "seven": [
-     7,
-     11,
-     18,
-     28,
+     4,
+     10,
+     16,
+     22,
      33,
-     35,
-     42
+     41,
+     49
     ],
-    "seven_score": 2.1856,
+    "seven_score": 0.0545,
     "baseline_rows": 3414,
-    "baseline_label": "49號時代（2002年）至最新一期"
+    "baseline_label": "49號時代（2002年）至最新一期",
+    "seven_name": "歷年七字複式",
+    "seven_subtitle": "結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新",
+    "seven_detail": {
+     "method": "coverage_optimised_variable",
+     "coverage_score": -0.375,
+     "data_score": 0.4295,
+     "total_score": 0.0545,
+     "candidate_pool": 167683,
+     "per_number": {
+      "4": {
+       "freq": 430,
+       "omission": 3,
+       "low_freq_score": 0.3625,
+       "omission_score": 0.1469,
+       "data_score": 0.2978
+      },
+      "10": {
+       "freq": 415,
+       "omission": 10,
+       "low_freq_score": 0.55,
+       "omission_score": 0.4898,
+       "data_score": 0.5319
+      },
+      "16": {
+       "freq": 422,
+       "omission": 24,
+       "low_freq_score": 0.4625,
+       "omission_score": 1.0,
+       "data_score": 0.6238
+      },
+      "22": {
+       "freq": 450,
+       "omission": 12,
+       "low_freq_score": 0.1125,
+       "omission_score": 0.5878,
+       "data_score": 0.2551
+      },
+      "33": {
+       "freq": 431,
+       "omission": 0,
+       "low_freq_score": 0.35,
+       "omission_score": 0.0,
+       "data_score": 0.245
+      },
+      "41": {
+       "freq": 379,
+       "omission": 13,
+       "low_freq_score": 1.0,
+       "omission_score": 0.6367,
+       "data_score": 0.891
+      },
+      "49": {
+       "freq": 459,
+       "omission": 11,
+       "low_freq_score": 0.0,
+       "omission_score": 0.5388,
+       "data_score": 0.1616
+      }
+     }
+    }
    }
   },
   "consensus_numbers": [
@@ -384,14 +449,8 @@ window.SITE_DATA = {
    23,
    41
   ],
-  "consensus_seven": [
-   7,
-   11,
-   18,
-   35,
-   42
-  ],
-  "note": "v4 雙框架（2026-12-31 用戶批准立即實行、直接轉換）：新機框架（第五代機基準91期）中位組+遺漏組+七字；歷年框架（49號時代3414期）中位組+低頻組+七字。確定性評分，冇隨機。唔顯示成本。",
+  "consensus_seven": [],
+  "note": "v4 雙框架（2026-12-31 用戶批准）：新機框架中位組+遺漏組+新機七字複式（多角度加權）；歷年框架中位組+低頻組+歷年七字複式（覆蓋優化會變版：結構覆蓋為主，歷年低頻同遺漏微調）。兩種七字揀法唔同。確定性評分，冇隨機。唔顯示成本。",
   "generation": "engine_v4.make_dual(\"27/001\")",
   "seed_key": null,
   "superseded_pending": {
@@ -656,6 +715,20 @@ window.SITE_DATA = {
     "deterministic_reproducible": true
    },
    "superseded_note": "v3 四組推介已被 v4 雙框架取代（2026-12-31 用戶批准直接轉換，公開版試行中）；保留紀錄，唔作覆盤入選。"
+  },
+  "superseded_hist_seven": {
+   "numbers": [
+    7,
+    11,
+    18,
+    28,
+    33,
+    35,
+    42
+   ],
+   "score": 2.1856,
+   "note": "舊歷年七字（多角度加權、歷年數據）已被覆蓋優化會變版取代（用戶2026-12-31批准）；保留紀錄，唔作覆盤入選。",
+   "superseded_note": "superseded"
   }
  },
  "pending7": {
@@ -683,32 +756,91 @@ window.SITE_DATA = {
      47
     ],
     "score": 3.8667,
-    "baseline_rows": 91
+    "baseline_rows": 91,
+    "seven_name": "新機七字複式",
+    "seven_subtitle": "多角度加權（長期頻率、近期熱度、遺漏、配對共現、特別號碼、避熱門）",
+    "seven_detail": {
+     "method": "multi_angle"
+    }
    },
    "歷年框架": {
     "numbers": [
-     7,
-     11,
-     18,
-     28,
+     4,
+     10,
+     16,
+     22,
      33,
-     35,
-     42
+     41,
+     49
     ],
-    "score": 2.1856,
-    "baseline_rows": 3414
+    "score": 0.0545,
+    "baseline_rows": 3414,
+    "seven_name": "歷年七字複式",
+    "seven_subtitle": "結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新",
+    "seven_detail": {
+     "method": "coverage_optimised_variable",
+     "coverage_score": -0.375,
+     "data_score": 0.4295,
+     "total_score": 0.0545,
+     "candidate_pool": 167683,
+     "per_number": {
+      "4": {
+       "freq": 430,
+       "omission": 3,
+       "low_freq_score": 0.3625,
+       "omission_score": 0.1469,
+       "data_score": 0.2978
+      },
+      "10": {
+       "freq": 415,
+       "omission": 10,
+       "low_freq_score": 0.55,
+       "omission_score": 0.4898,
+       "data_score": 0.5319
+      },
+      "16": {
+       "freq": 422,
+       "omission": 24,
+       "low_freq_score": 0.4625,
+       "omission_score": 1.0,
+       "data_score": 0.6238
+      },
+      "22": {
+       "freq": 450,
+       "omission": 12,
+       "low_freq_score": 0.1125,
+       "omission_score": 0.5878,
+       "data_score": 0.2551
+      },
+      "33": {
+       "freq": 431,
+       "omission": 0,
+       "low_freq_score": 0.35,
+       "omission_score": 0.0,
+       "data_score": 0.245
+      },
+      "41": {
+       "freq": 379,
+       "omission": 13,
+       "low_freq_score": 1.0,
+       "omission_score": 0.6367,
+       "data_score": 0.891
+      },
+      "49": {
+       "freq": 459,
+       "omission": 11,
+       "low_freq_score": 0.0,
+       "omission_score": 0.5388,
+       "data_score": 0.1616
+      }
+     }
+    }
    }
   },
-  "consensus_seven": [
-   7,
-   11,
-   18,
-   35,
-   42
-  ],
-  "note": "v4 雙框架七字：新機框架用第五代機數據、歷年框架用49號時代數據，權重共用。唔顯示成本。",
+  "consensus_seven": [],
+  "note": "v4 雙框架七字：新機七字複式用多角度加權（第五代機數據）；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。兩種揀法唔同。唔顯示成本。",
   "generation": "engine_v4.make_dual(\"27/001\")",
-  "seed_key": "27/001-new-v4 / 27/001-hist-v4",
+  "seed_key": "27/001-new-v4（新機七字）；歷年七字覆蓋評分冇種子",
   "superseded_pending": {
    "for_draw": "27/001",
    "draw_date": "2027-01-02",
@@ -726,6 +858,20 @@ window.SITE_DATA = {
    "seed_key": "27/001",
    "generation": "engine7.pick7(engine.gen5_rows(engine.load_all()), '27/001')  # 91 gen5 draws to 26/137; verified reproducible 2026-12-27",
    "superseded_note": "舊七字推介已被 v4 雙框架取代；保留紀錄。"
+  },
+  "superseded_hist_seven": {
+   "numbers": [
+    7,
+    11,
+    18,
+    28,
+    33,
+    35,
+    42
+   ],
+   "score": 2.1856,
+   "note": "舊歷年七字（多角度加權、歷年數據）已被覆蓋優化會變版取代（用戶2026-12-31批准）；保留紀錄，唔作覆盤入選。",
+   "superseded_note": "superseded"
   }
  },
  "history": [
@@ -5527,6 +5673,11 @@ window.SITE_DATA = {
    "effective_from": "27/001",
    "date": "2026-12-31",
    "change": "雙框架：新機框架（第五代機基準）中位組+遺漏組+七字；歷年框架（49號時代）中位組+低頻組（長期頻率最低）+七字。用戶批准立即實行直接轉換，舊 v3 27/001 推介保留標 superseded；唔顯示成本；舊累計封存，新累計兩版分開。"
+  },
+  {
+   "version": "v4",
+   "date": "2026-12-31",
+   "change": "歷年七字複式改覆蓋優化會變版（結構覆蓋為主+歷年低頻遺漏微調），新機七字複式維持多角度加權；用戶批准，27/001歷年七字換4,10,16,22,33,41,49，舊組保留標superseded。"
   }
  ],
  "gen5_stats": {
@@ -7065,112 +7216,129 @@ window.SITE_DATA = {
   "expected_wait": 32.3
  },
  "seven_detail_hist": {
-  "weights": {
-   "long_freq": 0.15,
-   "recent_heat": 0.25,
-   "omission": 0.2,
-   "pair": 0.15,
-   "special_freq": 0.05,
-   "anti_popular": -0.15
+  "method": "coverage_optimised_variable",
+  "coverage_score": -0.375,
+  "data_score": 0.4295,
+  "total_score": 0.0545,
+  "candidate_pool": 167683,
+  "per_number": {
+   "4": {
+    "freq": 430,
+    "omission": 3,
+    "low_freq_score": 0.3625,
+    "omission_score": 0.1469,
+    "data_score": 0.2978
+   },
+   "10": {
+    "freq": 415,
+    "omission": 10,
+    "low_freq_score": 0.55,
+    "omission_score": 0.4898,
+    "data_score": 0.5319
+   },
+   "16": {
+    "freq": 422,
+    "omission": 24,
+    "low_freq_score": 0.4625,
+    "omission_score": 1.0,
+    "data_score": 0.6238
+   },
+   "22": {
+    "freq": 450,
+    "omission": 12,
+    "low_freq_score": 0.1125,
+    "omission_score": 0.5878,
+    "data_score": 0.2551
+   },
+   "33": {
+    "freq": 431,
+    "omission": 0,
+    "low_freq_score": 0.35,
+    "omission_score": 0.0,
+    "data_score": 0.245
+   },
+   "41": {
+    "freq": 379,
+    "omission": 13,
+    "low_freq_score": 1.0,
+    "omission_score": 0.6367,
+    "data_score": 0.891
+   },
+   "49": {
+    "freq": 459,
+    "omission": 11,
+    "low_freq_score": 0.0,
+    "omission_score": 0.5388,
+    "data_score": 0.1616
+   }
   },
   "table": [
    {
-    "n": 7,
-    "freq": 428,
-    "last50": 7,
-    "omission": 15,
-    "special": 84,
-    "score": 0.184
-   },
-   {
-    "n": 11,
-    "freq": 427,
-    "last50": 10,
-    "omission": 7,
-    "special": 70,
-    "score": 0.474
-   },
-   {
-    "n": 18,
-    "freq": 437,
-    "last50": 10,
+    "n": 4,
+    "freq": 430,
     "omission": 3,
-    "special": 61,
-    "score": 0.298
+    "low_freq_score": 0.3625,
+    "omission_score": 0.1469,
+    "data_score": 0.2978
    },
    {
-    "n": 28,
-    "freq": 458,
-    "last50": 8,
-    "omission": 7,
-    "special": 53,
-    "score": 0.208
+    "n": 10,
+    "freq": 415,
+    "omission": 10,
+    "low_freq_score": 0.55,
+    "omission_score": 0.4898,
+    "data_score": 0.5319
+   },
+   {
+    "n": 16,
+    "freq": 422,
+    "omission": 24,
+    "low_freq_score": 0.4625,
+    "omission_score": 1.0,
+    "data_score": 0.6238
+   },
+   {
+    "n": 22,
+    "freq": 450,
+    "omission": 12,
+    "low_freq_score": 0.1125,
+    "omission_score": 0.5878,
+    "data_score": 0.2551
    },
    {
     "n": 33,
     "freq": 431,
-    "last50": 8,
     "omission": 0,
-    "special": 67,
-    "score": 0.141
+    "low_freq_score": 0.35,
+    "omission_score": 0.0,
+    "data_score": 0.245
    },
    {
-    "n": 35,
-    "freq": 434,
-    "last50": 9,
-    "omission": 4,
-    "special": 72,
-    "score": 0.461
+    "n": 41,
+    "freq": 379,
+    "omission": 13,
+    "low_freq_score": 1.0,
+    "omission_score": 0.6367,
+    "data_score": 0.891
    },
    {
-    "n": 42,
-    "freq": 407,
-    "last50": 8,
-    "omission": 2,
-    "special": 78,
-    "score": 0.34
+    "n": 49,
+    "freq": 459,
+    "omission": 11,
+    "low_freq_score": 0.0,
+    "omission_score": 0.5388,
+    "data_score": 0.1616
    }
   ],
-  "probs": [
-   {
-    "k": 0,
-    "p": 37.51
-   },
-   {
-    "k": 1,
-    "p": 42.58
-   },
-   {
-    "k": 2,
-    "p": 16.81
-   },
-   {
-    "k": 3,
-    "p": 2.87
-   },
-   {
-    "k": 4,
-    "p": 0.22
-   },
-   {
-    "k": 5,
-    "p": 0.01
-   },
-   {
-    "k": 6,
-    "p": 0.0
-   }
-  ],
-  "expected": 0.857,
-  "set_score": 2.1856,
-  "best_swap": {
-   "score": 2.137,
-   "out": 33,
-   "in": 49
-  },
-  "prize_prob_pct": 3.1,
-  "no_prize_two_pct": 93.9,
-  "expected_wait": 32.3
+  "numbers": [
+   4,
+   10,
+   16,
+   22,
+   33,
+   41,
+   49
+  ]
  },
  "cumulative_v4": {
   "draws_reviewed": 0,
@@ -7800,7 +7968,7 @@ window.SITE_DATA = {
  "definitions": {
   "baseline": "雙框架基準：新機框架只用第五代攪珠機時代數據（2026-05-05 起）；歷年框架用 49 號時代（2002 年）至最新一期。兩邊中位數基準唔同，唔好當同一把尺。",
   "sets": "每種框架出兩組：中位組（結構最接近該框架基準中位分佈）加遺漏組（新機框架，耐冇出號碼優先）或低頻組（歷年框架，長期出現次數最少號碼優先）；同框架兩組重疊 ≤1。全部組合逐一評分揀最高，冇隨機。兩框架重疊號碼標為共識號碼。",
-  "seven": "七字複式：六個角度評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），再喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分嘅 7 個號碼，組成 7 注複式；新機同歷年各一組，權重共用只換數據。",
+  "seven": "兩種七字複式揀法唔同。新機七字複式：六個角度加權評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分 7 個號碼。歷年七字複式：覆蓋優化會變版——先揀分佈最平均、覆蓋最闊嘅結構（區間平衡、餘數覆蓋、間距平均、配對距離唔重複），再喺接近最優嘅組合入面偏向歷年出得少、耐冇出嘅號碼；開獎數據慢慢變，組合同時慢慢跟住變，幾期跳去另一組近最優結構屬正常。兩組都係 7 注複式，任何 7 個號碼中獎機率相同，揀法只係組織覆蓋，唔提高機率。",
   "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；變體改善要過多重測試修正門檻（試得越多變體，門檻越高，唔好將噪音當優化）；方向變更要證據達門檻加用戶批准，唔自行改版。"
  }
 };
