@@ -1,15 +1,17 @@
 window.SITE_DATA = {
  "site_title": "香港六合彩量化分析系統",
  "site_subtitle": "HK Mark Six Analytics",
- "updated_at": "2026-12-27 22:30 HKT",
- "framework_version": "marksix v3（第五代攪珠機基準，26/134 起純評分生成）",
- "framework_note": "框架 v3（2026-12-16 批准）：26/134 起四組以純框架評分推算（全域枚舉計分，A 組接近中位計分，公式 v3-a-median-1，冇隨機抽籤）；26/133 推介由 v2 生成並按 v2 覆盤。七字複式生成方法不變。",
- "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 HK$110），唔係投注建議。",
+ "updated_at": "2026-12-31 09:37 HKT",
+ "framework_version": "marksix v4 雙框架（新機框架＋歷年框架，27/001 起）",
+ "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。舊 v3 累計封存保留紀錄，新累計兩版分開計。",
+ "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；舊紀錄保留喺覆盤頁。",
+ "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢，唔係投注建議。",
  "pending": {
   "for_draw": "27/001",
   "draw_date": "2027-01-02",
+  "framework_version": "v4",
   "sets": {
-   "A_均衡型": [
+   "新機框架_中位組": [
     2,
     12,
     23,
@@ -17,7 +19,7 @@ window.SITE_DATA = {
     37,
     45
    ],
-   "B_遺漏型": [
+   "新機框架_遺漏組": [
     7,
     14,
     16,
@@ -25,43 +27,26 @@ window.SITE_DATA = {
     41,
     48
    ],
-   "C_近熱型": [
-    8,
-    9,
-    18,
-    31,
-    35,
-    47
+   "歷年框架_中位組": [
+    5,
+    12,
+    23,
+    29,
+    38,
+    44
    ],
-   "D_避熱門型": [
-    1,
-    32,
-    34,
+   "歷年框架_低頻組": [
+    5,
+    8,
+    19,
     36,
-    39,
-    41
+    41,
+    43
    ]
   },
-  "note": "v3 純框架評分生成（公式 v3-a-median-1），26/137 覆盤後生成（基準91期至26/137）。冇隨機成分、冇種子；重跑驗證 deterministic 一致，verify_sets 全通過，verify_top_scoring 四組全 True。",
-  "seed_key": null,
-  "generation": "engine_scored.make_sets_scored(engine.gen5_rows(engine.load_all()))  # v3-a-median-1; 91 gen5 draws to 26/137",
-  "framework_version": "v3",
   "scores": {
-   "A_均衡型": {
+   "新機框架_中位組": {
     "score": -2.29,
-    "a_mode": "median",
-    "candidate_count": 1535704,
-    "rank": 1,
-    "standalone_best": [
-     2,
-     12,
-     23,
-     32,
-     37,
-     45
-    ],
-    "standalone_score": -2.29,
-    "cross_cost": 0.0,
     "numbers": [
      2,
      12,
@@ -84,24 +69,25 @@ window.SITE_DATA = {
     "avg_recent50": 5.666666666666667,
     "recent_top10_count": 0,
     "freq_sum": 65,
+    "avg_freq": 10.833333333333334,
     "popular_score": 6,
     "median_distance_sum": 4.75,
-    "is_top_scoring": true
-   },
-   "B_遺漏型": {
-    "score": 13.69,
-    "candidate_count": 579716,
+    "is_top_scoring": true,
+    "candidate_count": 1535704,
     "rank": 1,
     "standalone_best": [
-     7,
-     14,
-     16,
-     21,
-     41,
-     48
+     2,
+     12,
+     23,
+     32,
+     37,
+     45
     ],
-    "standalone_score": 13.69,
-    "cross_cost": 0.0,
+    "standalone_score": -2.29,
+    "cross_cost": 0.0
+   },
+   "新機框架_遺漏組": {
+    "score": 13.69,
     "numbers": [
      7,
      14,
@@ -124,152 +110,558 @@ window.SITE_DATA = {
     "avg_recent50": 4.5,
     "recent_top10_count": 0,
     "freq_sum": 70,
+    "avg_freq": 11.666666666666666,
     "popular_score": 10,
     "median_distance_sum": 21.25,
-    "is_top_scoring": true
-   },
-   "C_近熱型": {
-    "score": 14.852857143,
-    "lookahead_steps": 0,
-    "candidate_count": 409023,
+    "is_top_scoring": true,
+    "candidate_count": 579716,
     "rank": 1,
     "standalone_best": [
-     8,
-     9,
-     18,
-     31,
-     35,
-     47
+     7,
+     14,
+     16,
+     21,
+     41,
+     48
     ],
-    "standalone_score": 14.852857143,
-    "cross_cost": 0.0,
-    "numbers": [
-     8,
-     9,
-     18,
-     31,
-     35,
-     47
-    ],
-    "structure": {
-     "odd": 4,
-     "even": 2,
-     "sum": 148,
-     "zones": 4,
-     "consecutive_pairs": 1,
-     "over31": 2,
-     "span": 39
-    },
-    "avg_omission": 4.166666666666667,
-    "omission_top8_count": 0,
-    "avg_recent50": 9.666666666666666,
-    "recent_top10_count": 6,
-    "freq_sum": 89,
-    "popular_score": 15,
-    "median_distance_sum": 13.083333333333332,
-    "is_top_scoring": true
+    "standalone_score": 13.69,
+    "cross_cost": 0.0
    },
-   "D_避熱門型": {
-    "score": -15.0,
-    "popular_score": 2,
-    "candidate_count": 1466061,
-    "rank": 1,
-    "standalone_best": [
-     1,
-     32,
-     34,
-     36,
-     39,
-     41
-    ],
-    "standalone_score": -15.0,
-    "cross_cost": 0.0,
+   "歷年框架_中位組": {
+    "score": -2.732307692,
     "numbers": [
-     1,
-     32,
-     34,
-     36,
-     39,
-     41
+     5,
+     12,
+     23,
+     29,
+     38,
+     44
     ],
     "structure": {
      "odd": 3,
      "even": 3,
-     "sum": 183,
-     "zones": 3,
+     "sum": 151,
+     "zones": 5,
      "consecutive_pairs": 0,
-     "over31": 5,
-     "span": 40
+     "over31": 2,
+     "span": 39
     },
-    "avg_omission": 6.166666666666667,
+    "avg_omission": 4.0,
+    "omission_top8_count": 0,
+    "avg_recent50": 6.0,
+    "recent_top10_count": 1,
+    "freq_sum": 2450,
+    "avg_freq": 408.3333333333333,
+    "popular_score": 10,
+    "median_distance_sum": 5.1923076923076925,
+    "is_top_scoring": true,
+    "candidate_count": 1535704,
+    "rank": 1,
+    "standalone_best": [
+     5,
+     12,
+     23,
+     29,
+     38,
+     44
+    ],
+    "standalone_score": -2.732307692,
+    "cross_cost": 0.0
+   },
+   "歷年框架_低頻組": {
+    "score": 12.485,
+    "numbers": [
+     5,
+     8,
+     19,
+     36,
+     41,
+     43
+    ],
+    "structure": {
+     "odd": 4,
+     "even": 2,
+     "sum": 152,
+     "zones": 4,
+     "consecutive_pairs": 0,
+     "over31": 3,
+     "span": 38
+    },
+    "avg_omission": 5.833333333333333,
     "omission_top8_count": 1,
-    "avg_recent50": 4.333333333333333,
-    "recent_top10_count": 0,
-    "freq_sum": 60,
-    "median_distance_sum": 10.5,
-    "is_top_scoring": true
+    "avg_recent50": 5.666666666666667,
+    "recent_top10_count": 1,
+    "freq_sum": 2352,
+    "avg_freq": 392.0,
+    "popular_score": 8,
+    "median_distance_sum": 10.474358974358974,
+    "is_top_scoring": true,
+    "candidate_count": 957534,
+    "rank": 1,
+    "standalone_best": [
+     5,
+     8,
+     19,
+     36,
+     41,
+     43
+    ],
+    "standalone_score": 12.485,
+    "cross_cost": 0.0,
+    "bottom8_count": 5,
+    "bottom8_freq": [
+     41,
+     19,
+     43,
+     5,
+     23,
+     27,
+     36,
+     39
+    ],
+    "mean_freq": 418.0408163265306
    },
    "_meta": {
-    "formula_version": "v3-a-median-1",
-    "a_mode": "median",
-    "rows_used": 91,
-    "top_omission8": [
-     16,
-     48,
-     14,
-     21,
+    "formula_version": "v4-dual-1",
+    "frameworks": {
+     "新機框架": {
+      "rows_used": 91,
+      "medians": {
+       "freq": 11,
+       "omission": 5,
+       "recent50": 6
+      },
+      "scales": {
+       "freq": 4,
+       "omission": 6,
+       "recent50": 4
+      },
+      "top_omission8": [
+       16,
+       48,
+       14,
+       21,
+       7,
+       30,
+       20,
+       41
+      ],
+      "top_recent10": [
+       9,
+       11,
+       18,
+       25,
+       4,
+       8,
+       29,
+       31,
+       35,
+       47
+      ],
+      "recent_overall_avg": 6.122448979591836,
+      "overall_avg_omission": 6.428571428571429
+     },
+     "歷年框架": {
+      "rows_used": 3414,
+      "medians": {
+       "freq": 415,
+       "omission": 5,
+       "recent50": 6
+      },
+      "scales": {
+       "freq": 26,
+       "omission": 6,
+       "recent50": 4
+      },
+      "top_omission8": [
+       16,
+       48,
+       14,
+       21,
+       7,
+       30,
+       20,
+       41
+      ],
+      "top_recent10": [
+       9,
+       11,
+       18,
+       25,
+       4,
+       8,
+       29,
+       31,
+       35,
+       47
+      ],
+      "recent_overall_avg": 6.122448979591836,
+      "overall_avg_omission": 6.428571428571429,
+      "bottom8_freq": [
+       41,
+       19,
+       43,
+       5,
+       23,
+       27,
+       36,
+       39
+      ],
+      "mean_freq": 418.0408163265306
+     }
+    }
+   }
+  },
+  "frameworks": {
+   "新機框架": {
+    "sets": {
+     "中位組": [
+      2,
+      12,
+      23,
+      32,
+      37,
+      45
+     ],
+     "遺漏組": [
+      7,
+      14,
+      16,
+      21,
+      41,
+      48
+     ]
+    },
+    "seven": [
      7,
-     30,
-     20,
-     41
-    ],
-    "top_recent10": [
-     9,
      11,
      18,
-     25,
-     4,
+     26,
+     35,
+     42,
+     47
+    ],
+    "seven_score": 3.8667,
+    "baseline_rows": 91,
+    "baseline_label": "第五代攪珠機（2026-05-05起）"
+   },
+   "歷年框架": {
+    "sets": {
+     "中位組": [
+      5,
+      12,
+      23,
+      29,
+      38,
+      44
+     ],
+     "低頻組": [
+      5,
+      8,
+      19,
+      36,
+      41,
+      43
+     ]
+    },
+    "seven": [
+     7,
+     11,
+     18,
+     28,
+     33,
+     35,
+     42
+    ],
+    "seven_score": 2.1856,
+    "baseline_rows": 3414,
+    "baseline_label": "49號時代（2002年）至最新一期"
+   }
+  },
+  "consensus_numbers": [
+   5,
+   12,
+   23,
+   41
+  ],
+  "consensus_seven": [
+   7,
+   11,
+   18,
+   35,
+   42
+  ],
+  "note": "v4 雙框架（2026-12-31 用戶批准立即實行、直接轉換）：新機框架（第五代機基準91期）中位組+遺漏組+七字；歷年框架（49號時代3414期）中位組+低頻組+七字。確定性評分，冇隨機。唔顯示成本。",
+  "generation": "engine_v4.make_dual(\"27/001\")",
+  "seed_key": null,
+  "superseded_pending": {
+   "for_draw": "27/001",
+   "draw_date": "2027-01-02",
+   "sets": {
+    "A_均衡型": [
+     2,
+     12,
+     23,
+     32,
+     37,
+     45
+    ],
+    "B_遺漏型": [
+     7,
+     14,
+     16,
+     21,
+     41,
+     48
+    ],
+    "C_近熱型": [
      8,
-     29,
+     9,
+     18,
      31,
      35,
      47
     ],
-    "recent_overall_avg": 6.122448979591836,
-    "overall_avg_omission": 6.428571428571429,
-    "medians": {
-     "freq": 11,
-     "omission": 5,
-     "recent50": 6
+    "D_避熱門型": [
+     1,
+     32,
+     34,
+     36,
+     39,
+     41
+    ]
+   },
+   "note": "v3 純框架評分生成（公式 v3-a-median-1），26/137 覆盤後生成（基準91期至26/137）。冇隨機成分、冇種子；重跑驗證 deterministic 一致，verify_sets 全通過，verify_top_scoring 四組全 True。",
+   "seed_key": null,
+   "generation": "engine_scored.make_sets_scored(engine.gen5_rows(engine.load_all()))  # v3-a-median-1; 91 gen5 draws to 26/137",
+   "framework_version": "v3",
+   "scores": {
+    "A_均衡型": {
+     "score": -2.29,
+     "a_mode": "median",
+     "candidate_count": 1535704,
+     "rank": 1,
+     "standalone_best": [
+      2,
+      12,
+      23,
+      32,
+      37,
+      45
+     ],
+     "standalone_score": -2.29,
+     "cross_cost": 0.0,
+     "numbers": [
+      2,
+      12,
+      23,
+      32,
+      37,
+      45
+     ],
+     "structure": {
+      "odd": 3,
+      "even": 3,
+      "sum": 151,
+      "zones": 5,
+      "consecutive_pairs": 0,
+      "over31": 3,
+      "span": 43
+     },
+     "avg_omission": 4.666666666666667,
+     "omission_top8_count": 0,
+     "avg_recent50": 5.666666666666667,
+     "recent_top10_count": 0,
+     "freq_sum": 65,
+     "popular_score": 6,
+     "median_distance_sum": 4.75,
+     "is_top_scoring": true
     },
-    "scales": {
-     "freq": 4,
-     "omission": 6,
-     "recent50": 4
+    "B_遺漏型": {
+     "score": 13.69,
+     "candidate_count": 579716,
+     "rank": 1,
+     "standalone_best": [
+      7,
+      14,
+      16,
+      21,
+      41,
+      48
+     ],
+     "standalone_score": 13.69,
+     "cross_cost": 0.0,
+     "numbers": [
+      7,
+      14,
+      16,
+      21,
+      41,
+      48
+     ],
+     "structure": {
+      "odd": 3,
+      "even": 3,
+      "sum": 147,
+      "zones": 4,
+      "consecutive_pairs": 0,
+      "over31": 2,
+      "span": 41
+     },
+     "avg_omission": 19.0,
+     "omission_top8_count": 6,
+     "avg_recent50": 4.5,
+     "recent_top10_count": 0,
+     "freq_sum": 70,
+     "popular_score": 10,
+     "median_distance_sum": 21.25,
+     "is_top_scoring": true
     },
-    "distinct_total": 22,
-    "max_pairwise_overlap": 1
+    "C_近熱型": {
+     "score": 14.852857143,
+     "lookahead_steps": 0,
+     "candidate_count": 409023,
+     "rank": 1,
+     "standalone_best": [
+      8,
+      9,
+      18,
+      31,
+      35,
+      47
+     ],
+     "standalone_score": 14.852857143,
+     "cross_cost": 0.0,
+     "numbers": [
+      8,
+      9,
+      18,
+      31,
+      35,
+      47
+     ],
+     "structure": {
+      "odd": 4,
+      "even": 2,
+      "sum": 148,
+      "zones": 4,
+      "consecutive_pairs": 1,
+      "over31": 2,
+      "span": 39
+     },
+     "avg_omission": 4.166666666666667,
+     "omission_top8_count": 0,
+     "avg_recent50": 9.666666666666666,
+     "recent_top10_count": 6,
+     "freq_sum": 89,
+     "popular_score": 15,
+     "median_distance_sum": 13.083333333333332,
+     "is_top_scoring": true
+    },
+    "D_避熱門型": {
+     "score": -15.0,
+     "popular_score": 2,
+     "candidate_count": 1466061,
+     "rank": 1,
+     "standalone_best": [
+      1,
+      32,
+      34,
+      36,
+      39,
+      41
+     ],
+     "standalone_score": -15.0,
+     "cross_cost": 0.0,
+     "numbers": [
+      1,
+      32,
+      34,
+      36,
+      39,
+      41
+     ],
+     "structure": {
+      "odd": 3,
+      "even": 3,
+      "sum": 183,
+      "zones": 3,
+      "consecutive_pairs": 0,
+      "over31": 5,
+      "span": 40
+     },
+     "avg_omission": 6.166666666666667,
+     "omission_top8_count": 1,
+     "avg_recent50": 4.333333333333333,
+     "recent_top10_count": 0,
+     "freq_sum": 60,
+     "median_distance_sum": 10.5,
+     "is_top_scoring": true
+    },
+    "_meta": {
+     "formula_version": "v3-a-median-1",
+     "a_mode": "median",
+     "rows_used": 91,
+     "top_omission8": [
+      16,
+      48,
+      14,
+      21,
+      7,
+      30,
+      20,
+      41
+     ],
+     "top_recent10": [
+      9,
+      11,
+      18,
+      25,
+      4,
+      8,
+      29,
+      31,
+      35,
+      47
+     ],
+     "recent_overall_avg": 6.122448979591836,
+     "overall_avg_omission": 6.428571428571429,
+     "medians": {
+      "freq": 11,
+      "omission": 5,
+      "recent50": 6
+     },
+     "scales": {
+      "freq": 4,
+      "omission": 6,
+      "recent50": 4
+     },
+     "distinct_total": 22,
+     "max_pairwise_overlap": 1
+    },
+    "verify_sets": {
+     "A": true,
+     "B": true,
+     "C": true,
+     "D": true,
+     "pairwise_overlap_le1": true,
+     "distinct_ge22": true
+    },
+    "verify_top_scoring": {
+     "A_均衡型": true,
+     "B_遺漏型": true,
+     "C_近熱型": true,
+     "D_避熱門型": true
+    },
+    "deterministic_reproducible": true
    },
-   "verify_sets": {
-    "A": true,
-    "B": true,
-    "C": true,
-    "D": true,
-    "pairwise_overlap_le1": true,
-    "distinct_ge22": true
-   },
-   "verify_top_scoring": {
-    "A_均衡型": true,
-    "B_遺漏型": true,
-    "C_近熱型": true,
-    "D_避熱門型": true
-   },
-   "deterministic_reproducible": true
+   "superseded_note": "v3 四組推介已被 v4 雙框架取代（2026-12-31 用戶批准直接轉換，公開版試行中）；保留紀錄，唔作覆盤入選。"
   }
  },
  "pending7": {
   "for_draw": "27/001",
   "draw_date": "2027-01-02",
+  "framework_version": "v4",
   "numbers": [
    7,
    11,
@@ -279,10 +671,62 @@ window.SITE_DATA = {
    42,
    47
   ],
-  "stake_hkd": 70,
-  "note": "v2 第五代攪珠機基準推算（七字方法不變），26/137 覆盤後生成（基準91期至26/137）。種子重跑已驗證可重現。",
-  "seed_key": "27/001",
-  "generation": "engine7.pick7(engine.gen5_rows(engine.load_all()), '27/001')  # 91 gen5 draws to 26/137; verified reproducible 2026-12-27"
+  "frameworks": {
+   "新機框架": {
+    "numbers": [
+     7,
+     11,
+     18,
+     26,
+     35,
+     42,
+     47
+    ],
+    "score": 3.8667,
+    "baseline_rows": 91
+   },
+   "歷年框架": {
+    "numbers": [
+     7,
+     11,
+     18,
+     28,
+     33,
+     35,
+     42
+    ],
+    "score": 2.1856,
+    "baseline_rows": 3414
+   }
+  },
+  "consensus_seven": [
+   7,
+   11,
+   18,
+   35,
+   42
+  ],
+  "note": "v4 雙框架七字：新機框架用第五代機數據、歷年框架用49號時代數據，權重共用。唔顯示成本。",
+  "generation": "engine_v4.make_dual(\"27/001\")",
+  "seed_key": "27/001-new-v4 / 27/001-hist-v4",
+  "superseded_pending": {
+   "for_draw": "27/001",
+   "draw_date": "2027-01-02",
+   "numbers": [
+    7,
+    11,
+    18,
+    26,
+    35,
+    42,
+    47
+   ],
+   "stake_hkd": 70,
+   "note": "v2 第五代攪珠機基準推算（七字方法不變），26/137 覆盤後生成（基準91期至26/137）。種子重跑已驗證可重現。",
+   "seed_key": "27/001",
+   "generation": "engine7.pick7(engine.gen5_rows(engine.load_all()), '27/001')  # 91 gen5 draws to 26/137; verified reproducible 2026-12-27",
+   "superseded_note": "舊七字推介已被 v4 雙框架取代；保留紀錄。"
+  }
  },
  "history": [
   {
@@ -5077,6 +5521,12 @@ window.SITE_DATA = {
    "date": "2026-12-16",
    "type": "generation method change (user approved)",
    "change": "四組生成改為純框架評分（全域枚舉 13,983,816 組合逐一計分，A 組接近中位計分，公式版本 v3-a-median-1），26/134 起生效；26/133 推介維持 v2 生成並按 v2 覆盤。用戶 2026-12-16 批准（「換評分版，A 組改『接近中位』計分」）。56 期三版回測：評分版同 v2 命中差異喺噪音範圍，換版理由係可追溯性同兩邊引擎一致，唔係中獎機率。七字複式生成方法不變。"
+  },
+  {
+   "version": "v4",
+   "effective_from": "27/001",
+   "date": "2026-12-31",
+   "change": "雙框架：新機框架（第五代機基準）中位組+遺漏組+七字；歷年框架（49號時代）中位組+低頻組（長期頻率最低）+七字。用戶批准立即實行直接轉換，舊 v3 27/001 推介保留標 superseded；唔顯示成本；舊累計封存，新累計兩版分開。"
   }
  ],
  "gen5_stats": {
@@ -6614,8 +7064,228 @@ window.SITE_DATA = {
   "no_prize_two_pct": 93.9,
   "expected_wait": 32.3
  },
+ "seven_detail_hist": {
+  "weights": {
+   "long_freq": 0.15,
+   "recent_heat": 0.25,
+   "omission": 0.2,
+   "pair": 0.15,
+   "special_freq": 0.05,
+   "anti_popular": -0.15
+  },
+  "table": [
+   {
+    "n": 7,
+    "freq": 428,
+    "last50": 7,
+    "omission": 15,
+    "special": 84,
+    "score": 0.184
+   },
+   {
+    "n": 11,
+    "freq": 427,
+    "last50": 10,
+    "omission": 7,
+    "special": 70,
+    "score": 0.474
+   },
+   {
+    "n": 18,
+    "freq": 437,
+    "last50": 10,
+    "omission": 3,
+    "special": 61,
+    "score": 0.298
+   },
+   {
+    "n": 28,
+    "freq": 458,
+    "last50": 8,
+    "omission": 7,
+    "special": 53,
+    "score": 0.208
+   },
+   {
+    "n": 33,
+    "freq": 431,
+    "last50": 8,
+    "omission": 0,
+    "special": 67,
+    "score": 0.141
+   },
+   {
+    "n": 35,
+    "freq": 434,
+    "last50": 9,
+    "omission": 4,
+    "special": 72,
+    "score": 0.461
+   },
+   {
+    "n": 42,
+    "freq": 407,
+    "last50": 8,
+    "omission": 2,
+    "special": 78,
+    "score": 0.34
+   }
+  ],
+  "probs": [
+   {
+    "k": 0,
+    "p": 37.51
+   },
+   {
+    "k": 1,
+    "p": 42.58
+   },
+   {
+    "k": 2,
+    "p": 16.81
+   },
+   {
+    "k": 3,
+    "p": 2.87
+   },
+   {
+    "k": 4,
+    "p": 0.22
+   },
+   {
+    "k": 5,
+    "p": 0.01
+   },
+   {
+    "k": 6,
+    "p": 0.0
+   }
+  ],
+  "expected": 0.857,
+  "set_score": 2.1856,
+  "best_swap": {
+   "score": 2.137,
+   "out": 33,
+   "in": 49
+  },
+  "prize_prob_pct": 3.1,
+  "no_prize_two_pct": 93.9,
+  "expected_wait": 32.3
+ },
+ "cumulative_v4": {
+  "draws_reviewed": 0,
+  "note": "v4 雙框架由 27/001 起重新累計，兩版分開計；v3 累計封存於 cumulative_v3_archive。",
+  "新機框架": {
+   "draws_reviewed": 0,
+   "sets_played": 0,
+   "total_hits": 0,
+   "expected_total_hits": 0,
+   "prizes_won": 0
+  },
+  "歷年框架": {
+   "draws_reviewed": 0,
+   "sets_played": 0,
+   "total_hits": 0,
+   "expected_total_hits": 0,
+   "prizes_won": 0
+  }
+ },
+ "cumulative_v3_archive": {
+  "draws_reviewed": 6,
+  "sets_played": 24,
+  "total_hits": 14,
+  "expected_hits_per_set": 0.735,
+  "expected_total_hits": 17.633,
+  "total_hits_sd": 3.168,
+  "total_hits_z": -1.147,
+  "by_strategy": {
+   "A_均衡型": {
+    "draws": 6,
+    "hits": 4,
+    "expected": 4.408,
+    "se": 1.862,
+    "z": -0.219,
+    "prizes_won": 0,
+    "paper_returned_hkd": 0
+   },
+   "B_遺漏型": {
+    "draws": 6,
+    "hits": 5,
+    "expected": 4.408,
+    "se": 1.862,
+    "z": 0.318,
+    "prizes_won": 0,
+    "paper_returned_hkd": 0
+   },
+   "C_近熱型": {
+    "draws": 6,
+    "hits": 2,
+    "expected": 4.408,
+    "se": 1.862,
+    "z": -1.294,
+    "prizes_won": 0,
+    "paper_returned_hkd": 0
+   },
+   "D_避熱門型": {
+    "draws": 6,
+    "hits": 3,
+    "expected": 4.408,
+    "se": 1.862,
+    "z": -0.756,
+    "prizes_won": 0,
+    "paper_returned_hkd": 0
+   }
+  },
+  "prizes_won": 0,
+  "assumed_stake_per_set_hkd": 10,
+  "total_staked_hkd": 240,
+  "total_returned_hkd": 0,
+  "amounts_note": "紙上假設（每組HK$10），唔代表用戶實際已買",
+  "by_version": {
+   "v2": {
+    "draws_reviewed": 2,
+    "sets_played": 8,
+    "total_hits": 6,
+    "expected_total_hits": 5.878,
+    "total_hits_sd": 1.888,
+    "total_hits_z": 0.065,
+    "prizes_won": 0,
+    "total_staked_hkd": 80,
+    "total_returned_hkd": 0,
+    "draws": "26/132-26/133"
+   },
+   "v3": {
+    "draws_reviewed": 4,
+    "sets_played": 16,
+    "total_hits": 8,
+    "expected_total_hits": 11.755,
+    "prizes_won": 0,
+    "total_staked_hkd": 160,
+    "total_returned_hkd": 0,
+    "draws": "26/134 起",
+    "total_hits_sd": 2.544,
+    "total_hits_z": -1.476
+   }
+  },
+  "by_version_note": "累計按生成版本分開（框架 v3 覆盤規則）：v2 至 26/133（已完成2期），v3 由 26/134 起另計；總累計欄位保留全版本合計。"
+ },
+ "cumulative7_v4": {
+  "draws_reviewed": 0,
+  "新機框架": {
+   "draws_reviewed": 0,
+   "total_mains_contained": 0,
+   "expected_total": 0,
+   "prizes_won": 0
+  },
+  "歷年框架": {
+   "draws_reviewed": 0,
+   "total_mains_contained": 0,
+   "expected_total": 0,
+   "prizes_won": 0
+  }
+ },
  "sets_detail": {
-  "A_均衡型": {
+  "新機框架_中位組": {
    "checks": [
     "奇數 3（需 3）",
     "和值 151（需 125–175）",
@@ -6638,7 +7308,7 @@ window.SITE_DATA = {
    "standalone_score": -2.29,
    "cross_cost": 0.0
   },
-  "B_遺漏型": {
+  "新機框架_遺漏組": {
    "checks": [
     "平均遺漏 19.00（需 ≥9.5）",
     "遺漏首 8 號碼 6 個（需 ≥2）",
@@ -6660,48 +7330,49 @@ window.SITE_DATA = {
    "standalone_score": 13.69,
    "cross_cost": 0.0
   },
-  "C_近熱型": {
+  "歷年框架_中位組": {
    "checks": [
-    "平均近 50 期 9.67（需 ≥1.25×全體平均 6.12 = 7.65）",
-    "近熱首 10 號碼 6 個（需 ≥2）",
-    "奇數 4（需 2–4）",
-    "和值 148（需 120–185）",
-    "連號對 1（需 ≤2）"
+    "奇數 3（需 3）",
+    "和值 151（需 125–175）",
+    "分區 5 區（需 ≥4 區）",
+    "連號對 0（需 ≤1）",
+    "31 以上號碼 2 個（需 ≥2）",
+    "中位距離總和 5.19（越細越接近中位）"
    ],
-   "score": 14.8529,
+   "score": -2.7323,
    "rank": 1,
-   "candidate_count": 409023,
+   "candidate_count": 1535704,
    "standalone_best": [
-    8,
-    9,
-    18,
-    31,
-    35,
-    47
+    5,
+    12,
+    23,
+    29,
+    38,
+    44
    ],
-   "standalone_score": 14.8529,
+   "standalone_score": -2.7323,
    "cross_cost": 0.0
   },
-  "D_避熱門型": {
+  "歷年框架_低頻組": {
    "checks": [
-    "熱門度 2（越低越避熱門）",
-    "31 以上號碼 5 個（需 ≥3）",
-    "奇數 3（需 2–4）",
-    "和值 183（需 130–190）",
-    "最大連號 1（需 <3，無三連）"
+    "平均歷年頻率 392.0（需 ≤全體平均 418.0）",
+    "最低頻 8 號碼 5 個（需 ≥2）",
+    "奇數 4（需 2–4）",
+    "和值 152（需 115–185）",
+    "分區 4 區（需 ≥4 區）"
    ],
-   "score": -15.0,
+   "score": 12.485,
    "rank": 1,
-   "candidate_count": 1466061,
+   "candidate_count": 957534,
    "standalone_best": [
-    1,
-    32,
-    34,
+    5,
+    8,
+    19,
     36,
-    39,
-    41
+    41,
+    43
    ],
-   "standalone_score": -15.0,
+   "standalone_score": 12.485,
    "cross_cost": 0.0
   }
  },
@@ -7127,9 +7798,9 @@ window.SITE_DATA = {
  ],
  "total_draws": 6104,
  "definitions": {
-  "baseline": "統計同推介只用第五代攪珠機時代數據（2026-05-05 起）；1976 年至今全部 6,104 期只作參考。基準期樣本細，頻率偏差屬噪音，已如實披露。",
-  "sets": "每期四組：A 均衡型（奇偶 3、總和適中、分區均衡）、B 遺漏型（平均遺漏達門檻、含遺漏首 8 號碼）、C 近熱型（近 50 期平均達門檻、含近熱首 10 號碼）、D 避熱門型（避開熱門組合特徵）；跨組每對重疊 ≤1、四組合共 ≥22 個不同號碼。生成方法：26/133 及之前用 v2 加權隨機（種子可重現）；26/134 起用 v3 純框架評分——全部組合逐一按框架細則計分，揀最高分嗰組（A 組獎勵接近中位嘅頻率/遺漏/熱度），冇隨機成分，同一數據永遠同一結果。評分只係組織選號，唔提高中獎機率。",
-  "seven": "七字複式：六個角度評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），再喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分嘅 7 個號碼，組成 7 注複式（紙上 HK$70）。",
+  "baseline": "雙框架基準：新機框架只用第五代攪珠機時代數據（2026-05-05 起）；歷年框架用 49 號時代（2002 年）至最新一期。兩邊中位數基準唔同，唔好當同一把尺。",
+  "sets": "每種框架出兩組：中位組（結構最接近該框架基準中位分佈）加遺漏組（新機框架，耐冇出號碼優先）或低頻組（歷年框架，長期出現次數最少號碼優先）；同框架兩組重疊 ≤1。全部組合逐一評分揀最高，冇隨機。兩框架重疊號碼標為共識號碼。",
+  "seven": "七字複式：六個角度評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），再喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分嘅 7 個號碼，組成 7 注複式；新機同歷年各一組，權重共用只換數據。",
   "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；變體改善要過多重測試修正門檻（試得越多變體，門檻越高，唔好將噪音當優化）；方向變更要證據達門檻加用戶批准，唔自行改版。"
  }
 };

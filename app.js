@@ -73,18 +73,29 @@
     }
     return '<details class="set-detail"><summary>點解揀呢組（合規檢查同框架分）</summary><ul>' + lines + "</ul></details>";
   }
-  var picksHtml = "<p class='muted'><span class='dot red'></span>紅波 <span class='dot blue'></span>藍波 <span class='dot green'></span>綠波（金圈為特別號碼）</p>" + setNames.map(function (k) {
-    return '<p class="set-name">' + esc(k) + "</p>" + balls(sets[k]) + setDetailHtml(k, setsDetail[k], sets[k]);
-  }).join("");
-  if (p7.numbers) picksHtml += '<p class="set-name">七字複式（7 注）</p>' + balls(p7.numbers);
+  var picksHtml = "<p class='muted'><span class='dot red'></span>紅波 <span class='dot blue'></span>藍波 <span class='dot green'></span>綠波（金圈為特別號碼）</p>";
+  if (D.announcement) picksHtml += '<p class="muted">' + esc(D.announcement) + "</p>";
+  ["新機框架", "歷年框架"].forEach(function (fw) {
+    var f = (p.frameworks || {})[fw]; if (!f) return;
+    picksHtml += '<div class="framework-block"><h3>' + esc(fw) + '</h3><p class="muted">基準：' + esc(f.baseline_label || "") + "（" + esc(f.baseline_rows || "") + " 期）；中位組用呢個基準嘅中位分佈。</p>";
+    Object.keys(f.sets || {}).forEach(function (name) {
+      var k = fw + "_" + name;
+      picksHtml += '<p class="set-name">' + esc(name) + "</p>" + balls(f.sets[name]) + setDetailHtml(k, setsDetail[k], f.sets[name]);
+    });
+    if (f.seven) picksHtml += '<p class="set-name">七字複式（7 注）</p>' + balls(f.seven);
+    picksHtml += "</div>";
+  });
+  if ((p.consensus_numbers || []).length) picksHtml += '<p class="muted">共識號碼（兩框架推介重疊）：' + esc(p.consensus_numbers.join("、")) + "；七字共識：" + esc((p.consensus_seven || []).join("、")) + "</p>";
 
   document.getElementById("next-card").innerHTML =
     "<h2>下一期推介</h2><p><strong>第 " + esc(p.for_draw || "—") + " 期 · " + wk(esc(p.draw_date || "")) + "</strong>" +
-    (p.framework_version ? " · 框架 " + esc(p.framework_version) + (p.framework_version === "v3" ? " 純評分生成" : " 生成") : "") + "</p>" +
-    picksHtml + '<p class="muted">紙上假設每期 HK$110（四組 HK$40 + 七字複式 HK$70）。開獎後覆盤會更新。</p>';
+    (p.framework_version ? " · 框架 " + esc(p.framework_version) + (p.framework_version === "v4" ? " 雙框架" : " 生成") : "") + "</p>" +
+    picksHtml + '<p class="muted">開獎後覆盤會更新，兩版分開計。</p>';
 
   var c = D.cumulative || {}, c7 = D.cumulative7 || {};
-  var cumHtml = "<h2>累計表現（紙上）</h2>";
+  var cumHtml = "<h2>累計表現</h2>";
+  var cv4 = D.cumulative_v4 || {};
+  cumHtml += '<p>v4 雙框架累計（27/001 起，兩版分開）：新機框架已覆盤 ' + ((cv4["新機框架"]||{}).draws_reviewed||0) + ' 期、命中 ' + ((cv4["新機框架"]||{}).total_hits||0) + '；歷年框架已覆盤 ' + ((cv4["歷年框架"]||{}).draws_reviewed||0) + ' 期、命中 ' + ((cv4["歷年框架"]||{}).total_hits||0) + '。</p><h3>舊版封存紀錄</h3>';
   if (!c.draws_reviewed) {
     cumHtml += '<p class="empty">v2 試行未開始：已覆盤期數 0。第一期覆盤喺 26/132 開獎後。</p>';
   } else {
@@ -93,7 +104,7 @@
       '<div class="stat"><div class="v">' + c.total_hits + '</div><div class="k">四組總命中</div></div>' +
       '<div class="stat"><div class="v">' + (c.prizes_won || 0) + '</div><div class="k">中獎次數</div></div>' +
       '<div class="stat"><div class="v">' + (c7.total_mains_contained || 0) + '</div><div class="k">七字包含正選總數</div></div></div>' +
-      '<p class="muted">理論期望：每組每期 ' + (c.expected_hits_per_set || 0.735) + ' 個命中；七字每期 ' + (c7.expected_per_draw || 0.857) + ' 個。紙上投注 HK$' + (c.total_staked_hkd || 0) + '，回報 HK$' + (c.total_returned_hkd || 0) + '。</p>' +
+       '<p class="muted">理論期望：每組每期 ' + (c.expected_hits_per_set || 0.735) + ' 個命中；七字每期 ' + (c7.expected_per_draw || 0.857) + ' 個。</p>' +
       (c.by_version ? '<p class="muted">按版本分開：' + Object.keys(c.by_version).map(function (v) {
         var b = c.by_version[v] || {};
         return esc(v) + " 已覆盤 " + (b.draws_reviewed || 0) + " 期、命中 " + (b.total_hits || 0) + " / 期望 " + (b.expected_total_hits || 0);
@@ -111,7 +122,7 @@
     picksHtml +
     '<p class="muted">' + (p.seed_key
       ? '產生方式可重現：四組種子 <code>' + esc(p.seed_key) + '</code>（v2），七字種子 <code>' + esc(p7.seed_key || "") + '</code>，基準為第五代攪珠機時代數據。'
-      : '產生方式：v3 純框架評分推算（全域枚舉計分，冇隨機抽籤），七字種子 <code>' + esc(p7.seed_key || "") + '</code>，基準為第五代攪珠機時代數據。') + '</p></div>';
+      : '產生方式：v4 雙框架純評分推算（全域枚舉計分，冇隨機抽籤）；新機框架用第五代攪珠機數據，歷年框架用 49 號時代數據，兩邊中位基準唔同。') + '</p></div>';
 
   var st = D.gen5_stats || {};
   function pairList(list) {
@@ -138,7 +149,7 @@
     var historySets = h.sets || {};
     var names = Object.keys(historySets);
     if (!names.length) return "";
-    return "<h3>四組推介</h3>" + names.map(function (k) {
+    return "<h3>推介組別</h3>" + names.map(function (k) {
       var item = historySets[k] || {};
       var nums = Array.isArray(item) ? item : (item.numbers || []);
       var outcome = "";
@@ -172,7 +183,7 @@
     '<div class="card"><h2>框架說明（' + esc(D.framework_version || "") + "）</h2>" +
     "<h3>統計基準</h3><p>" + esc(def.baseline || "") + "</p>" +
     (D.framework_note ? "<h3>版本說明</h3><p>" + esc(D.framework_note) + "</p>" : "") +
-    "<h3>四組策略</h3><p>" + esc(def.sets || "") + "</p>" +
+    "<h3>雙框架兩組策略</h3><p>" + esc(def.sets || "") + "</p>" +
     "<h3>七字複式</h3><p>" + esc(def.seven || "") + "</p>" +
     "<h3>覆盤管治</h3><p>" + esc(def.review || "") + "</p>" +
     "<h3>回測基準（基準期擴展窗）</h3><table><tr><th>策略</th><th class='num'>平均命中</th></tr>" + bbRows +

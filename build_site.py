@@ -194,13 +194,13 @@ def era_history(all_records):
     }
 
 
-def seven_detail(pending7_numbers):
+def seven_detail(pending7_numbers, kind='new'):
     """Per-number angle table for the pending seven, from engine7 itself."""
     import sys
     sys.path.insert(0, str(HOME / "workspace/marksix"))
     import engine as ms_engine
     import engine7
-    rows = ms_engine.gen5_rows(ms_engine.load_all())
+    rows = ms_engine.gen5_rows(ms_engine.load_all()) if kind=='new' else [r for r in ms_engine.load_all() if r['era49']]
     ang = engine7.angles(rows)
     raw = ang["raw"]
     table = []
@@ -260,7 +260,7 @@ def format_sets_detail(sets, detail, ms_engine):
     for k, s in sets.items():
         d = detail[k]
         stc = d["structure"]
-        if k.startswith("A"):
+        if "中位組" in k:
             checks = [
                 f"奇數 {stc['odd']}（需 3）",
                 f"和值 {stc['sum']}（需 125–175）",
@@ -269,7 +269,7 @@ def format_sets_detail(sets, detail, ms_engine):
                 f"31 以上號碼 {stc['over31']} 個（需 ≥2）",
                 f"中位距離總和 {d['median_distance_sum']:.2f}（越細越接近中位）",
             ]
-        elif k.startswith("B"):
+        elif "遺漏組" in k:
             checks = [
                 f"平均遺漏 {d['avg_omission']:.2f}（需 ≥9.5）",
                 f"遺漏首 8 號碼 {d['omission_top8_count']} 個（需 ≥2）",
@@ -277,13 +277,13 @@ def format_sets_detail(sets, detail, ms_engine):
                 f"和值 {stc['sum']}（需 115–185）",
                 f"分區 {stc['zones']} 區（需 ≥4 區）",
             ]
-        elif k.startswith("C"):
+        elif "低頻組" in k:
             checks = [
-                f"平均近 50 期 {d['avg_recent50']:.2f}（需 ≥1.25×全體平均 {rec_avg:.2f} = {1.25 * rec_avg:.2f}）",
-                f"近熱首 10 號碼 {d['recent_top10_count']} 個（需 ≥2）",
+                f"平均歷年頻率 {d['avg_freq']:.1f}（需 ≤全體平均 {d['mean_freq']:.1f}）",
+                f"最低頻 8 號碼 {d['bottom8_count']} 個（需 ≥2）",
                 f"奇數 {stc['odd']}（需 2–4）",
-                f"和值 {stc['sum']}（需 120–185）",
-                f"連號對 {stc['consecutive_pairs']}（需 ≤2）",
+                f"和值 {stc['sum']}（需 115–185）",
+                f"分區 {stc['zones']} 區（需 ≥4 區）",
             ]
         else:
             checks = [
@@ -323,12 +323,13 @@ def sets_detail(pending):
     # the recorded baseline keeps the detail correct for the issued
     # sets instead of failing on a baseline mismatch. A baseline longer
     # than the data file is a real data gap and still fails loudly.
-    rows_used = (((pending or {}).get("scores") or {}).get("_meta") or {}).get("rows_used")
-    if isinstance(rows_used, int) and rows_used > 0:
-        if rows_used > len(rows):
-            raise SystemExit(f"sets_detail: ledger baseline {rows_used} draws > data file gen5 rows {len(rows)}")
-        rows = rows[:rows_used]
-    sets, detail = engine_scored.make_sets_scored(rows)
+    import engine_v4
+    dual = engine_v4.make_dual((pending or {}).get("for_draw") or "27/001")
+    sets, detail = {}, {}
+    for fw in ("新機框架", "歷年框架"):
+        for name, nums in dual[fw]["sets"].items():
+            k = f"{fw}_{name}"; sets[k] = nums; detail[k] = dual[fw]["detail"][name]
+    detail["_meta"] = {"recent_overall_avg": dual["新機框架"]["meta"]["recent_overall_avg"]}
     issued = (pending or {}).get("sets") or {}
     for k, v in sets.items():
         if list(v) != list(issued.get(k) or []):
@@ -388,10 +389,11 @@ def main():
         "site_title": "香港六合彩量化分析系統",
         "site_subtitle": "HK Mark Six Analytics",
         "updated_at": now,
-        "framework_version": "marksix v3（第五代攪珠機基準，26/134 起純評分生成）",
-        "framework_note": "框架 v3（2026-12-16 批准）：26/134 起四組以純框架評分推算（全域枚舉計分，A 組接近中位計分，公式 v3-a-median-1，冇隨機抽籤）；26/133 推介由 v2 生成並按 v2 覆盤。七字複式生成方法不變。",
+        "framework_version": "marksix v4 雙框架（新機框架＋歷年框架，27/001 起）",
+        "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。舊 v3 累計封存保留紀錄，新累計兩版分開計。",
+        "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；舊紀錄保留喺覆盤頁。",
         "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；"
-                   "本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 HK$110），唔係投注建議。",
+                   "本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢，唔係投注建議。",
         "pending": ledger.get("pending"),
         "pending7": ledger7.get("pending"),
         "history": history_with_sets_detail(ledger.get("history", [])),
@@ -422,14 +424,18 @@ def main():
         "era_history": era_history(all_records),
         "history_sample": {"earliest": draws[:6], "latest": draws[-6:][::-1]},
         "seven_detail": seven_detail((ledger7.get("pending") or {}).get("numbers", [])),
+        "seven_detail_hist": seven_detail((((ledger7.get("pending") or {}).get("frameworks") or {}).get("歷年框架") or {}).get("numbers", []), kind="hist"),
+        "cumulative_v4": ledger.get("cumulative_v4"),
+        "cumulative_v3_archive": ledger.get("cumulative_v3_archive"),
+        "cumulative7_v4": ledger7.get("cumulative_v4"),
         "sets_detail": sets_detail(ledger.get("pending")),
         "recent20": draws[-20:][::-1],
         "latest_draws": draws[-12:][::-1],
         "total_draws": total_draws,  # full history 1976-2026, merged verified+early, deduped by draw_no
         "definitions": {
-            "baseline": f"統計同推介只用第五代攪珠機時代數據（2026-05-05 起）；1976 年至今全部 {total_draws:,} 期只作參考。基準期樣本細，頻率偏差屬噪音，已如實披露。",
-            "sets": "每期四組：A 均衡型（奇偶 3、總和適中、分區均衡）、B 遺漏型（平均遺漏達門檻、含遺漏首 8 號碼）、C 近熱型（近 50 期平均達門檻、含近熱首 10 號碼）、D 避熱門型（避開熱門組合特徵）；跨組每對重疊 ≤1、四組合共 ≥22 個不同號碼。生成方法：26/133 及之前用 v2 加權隨機（種子可重現）；26/134 起用 v3 純框架評分——全部組合逐一按框架細則計分，揀最高分嗰組（A 組獎勵接近中位嘅頻率/遺漏/熱度），冇隨機成分，同一數據永遠同一結果。評分只係組織選號，唔提高中獎機率。",
-            "seven": "七字複式：六個角度評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），再喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分嘅 7 個號碼，組成 7 注複式（紙上 HK$70）。",
+            "baseline": f"雙框架基準：新機框架只用第五代攪珠機時代數據（2026-05-05 起）；歷年框架用 49 號時代（2002 年）至最新一期。兩邊中位數基準唔同，唔好當同一把尺。",
+            "sets": "每種框架出兩組：中位組（結構最接近該框架基準中位分佈）加遺漏組（新機框架，耐冇出號碼優先）或低頻組（歷年框架，長期出現次數最少號碼優先）；同框架兩組重疊 ≤1。全部組合逐一評分揀最高，冇隨機。兩框架重疊號碼標為共識號碼。",
+            "seven": "七字複式：六個角度評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），再喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分嘅 7 個號碼，組成 7 注複式；新機同歷年各一組，權重共用只換數據。",
             "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；變體改善要過多重測試修正門檻（試得越多變體，門檻越高，唔好將噪音當優化）；方向變更要證據達門檻加用戶批准，唔自行改版。",
         },
     }
