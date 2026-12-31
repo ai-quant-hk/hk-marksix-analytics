@@ -1,10 +1,10 @@
 window.SITE_DATA = {
  "site_title": "香港六合彩量化分析系統",
  "site_subtitle": "HK Mark Six Analytics",
- "updated_at": "2026-12-31 10:12 HKT",
+ "updated_at": "2026-12-31 10:33 HKT",
  "framework_version": "marksix v4 雙框架（新機框架＋歷年框架，27/001 起）",
- "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。兩種七字揀法唔同：新機七字複式用多角度加權；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。舊 v3 累計封存保留紀錄，新累計兩版分開計。",
- "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；新機七字複式用多角度加權，歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調），兩種揀法唔同；舊紀錄保留喺覆盤頁。",
+ "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。兩種七字揀法唔同：新機七字複式用多角度加權（種子按期數固定、可重現）；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。共識號碼即四組入面出現兩次或以上嘅號碼。舊 v3 累計封存保留紀錄，新累計兩版分開計；已被取代嘅舊推介保留喺帳本紀錄（公開站唔列舊號碼，避免混淆），舊覆盤保留喺覆盤頁。",
+ "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；新機七字複式用多角度加權（種子固定可重現），歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調），兩種揀法唔同；已被取代嘅舊推介保留喺帳本紀錄，公開站唔列舊號碼；舊覆盤保留喺覆盤頁。",
  "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢，唔係投注建議。",
  "pending": {
   "for_draw": "27/001",
@@ -388,7 +388,7 @@ window.SITE_DATA = {
      "coverage_score": -0.375,
      "data_score": 0.4295,
      "total_score": 0.0545,
-     "candidate_pool": 167683,
+     "candidate_pool": 167690,
      "per_number": {
       "4": {
        "freq": 430,
@@ -450,7 +450,7 @@ window.SITE_DATA = {
    41
   ],
   "consensus_seven": [],
-  "note": "v4 雙框架（2026-12-31 用戶批准）：新機框架中位組+遺漏組+新機七字複式（多角度加權）；歷年框架中位組+低頻組+歷年七字複式（覆蓋優化會變版：結構覆蓋為主，歷年低頻同遺漏微調）。兩種七字揀法唔同。確定性評分，冇隨機。唔顯示成本。",
+  "note": "v4 雙框架（2026-12-31 用戶批准）：新機框架中位組+遺漏組+新機七字複式（多角度加權，種子按期數固定、可重現）；歷年框架中位組+低頻組+歷年七字複式（覆蓋優化會變版：結構覆蓋為主，歷年低頻同遺漏微調）。兩種七字揀法唔同。四組確定性評分。共識號碼=四組入面出現兩次或以上。唔顯示成本。",
   "generation": "engine_v4.make_dual(\"27/001\")",
   "seed_key": null,
   "superseded_pending": {
@@ -729,7 +729,8 @@ window.SITE_DATA = {
    "score": 2.1856,
    "note": "舊歷年七字（多角度加權、歷年數據）已被覆蓋優化會變版取代（用戶2026-12-31批准）；保留紀錄，唔作覆盤入選。",
    "superseded_note": "superseded"
-  }
+  },
+  "consensus_definition": "四組入面出現兩次或以上"
  },
  "pending7": {
   "for_draw": "27/001",
@@ -782,7 +783,7 @@ window.SITE_DATA = {
      "coverage_score": -0.375,
      "data_score": 0.4295,
      "total_score": 0.0545,
-     "candidate_pool": 167683,
+     "candidate_pool": 167690,
      "per_number": {
       "4": {
        "freq": 430,
@@ -838,7 +839,7 @@ window.SITE_DATA = {
    }
   },
   "consensus_seven": [],
-  "note": "v4 雙框架七字：新機七字複式用多角度加權（第五代機數據）；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。兩種揀法唔同。唔顯示成本。",
+  "note": "v4 雙框架七字：新機七字複式用多角度加權（第五代機數據，種子按期數固定、可重現）；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。兩種揀法唔同。唔顯示成本。",
   "generation": "engine_v4.make_dual(\"27/001\")",
   "seed_key": "27/001-new-v4（新機七字）；歷年七字覆蓋評分冇種子",
   "superseded_pending": {
@@ -853,7 +854,6 @@ window.SITE_DATA = {
     42,
     47
    ],
-   "stake_hkd": 70,
    "note": "v2 第五代攪珠機基準推算（七字方法不變），26/137 覆盤後生成（基準91期至26/137）。種子重跑已驗證可重現。",
    "seed_key": "27/001",
    "generation": "engine7.pick7(engine.gen5_rows(engine.load_all()), '27/001')  # 91 gen5 draws to 26/137; verified reproducible 2026-12-27",
@@ -907,8 +907,7 @@ window.SITE_DATA = {
       46
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "B_遺漏型": {
      "numbers": [
@@ -924,8 +923,7 @@ window.SITE_DATA = {
       23
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "C_近熱型": {
      "numbers": [
@@ -941,8 +939,7 @@ window.SITE_DATA = {
       23
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "D_避熱門型": {
      "numbers": [
@@ -958,8 +955,7 @@ window.SITE_DATA = {
       12
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     }
    },
    "total_hits": 4,
@@ -994,12 +990,9 @@ window.SITE_DATA = {
      "winners": 89520.3
     }
    },
-   "total_investment_hkd": 52086055,
-   "paper_staked_hkd": 40,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "framework_version": "v2",
-   "summary": "四組各中1個正選（A中46、B中23、C中23、D中12），特別號碼13四組都冇，全部無獎。紙上假設投注HK$40、回報HK$0。累計總命中4，理論期望2.94。",
+   "summary": "四組各中1個正選（A中46、B中23、C中23、D中12），特別號碼13四組都冇，全部無獎。累計總命中4，理論期望2.94。",
    "structural": "結構檢視：無需改方向。定義合規全部通過（B平均遺漏10.17、C近50平均7.67窄幅過門檻7.65、D熱門度4、跨組distinct 22）；累計四組z=+0.79、七字z=-1.06，喺噪音範圍；56期變體回測差異細過標準誤。26/133繼續用v2。",
    "structural_detail": {
     "compliance": {
@@ -1237,8 +1230,7 @@ window.SITE_DATA = {
       35
      ],
      "special_hit": true,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "B_遺漏型": {
      "numbers": [
@@ -1254,8 +1246,7 @@ window.SITE_DATA = {
       37
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "C_近熱型": {
      "numbers": [
@@ -1269,8 +1260,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "D_避熱門型": {
      "numbers": [
@@ -1284,8 +1274,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     }
    },
    "total_hits": 2,
@@ -1320,12 +1309,9 @@ window.SITE_DATA = {
      "winners": 68788.9
     }
    },
-   "total_investment_hkd": 54872970,
-   "paper_staked_hkd": 40,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "framework_version": "v2",
-   "summary": "A中1個正選（35）兼中特別號碼43（1+特別不入獎級）、B中1個正選（37）、C同D中0個，全部無獎。紙上假設投注HK$40、回報HK$0。本期總命中2，理論期望2.94；累計（2期，v2）總命中6，期望5.88。",
+   "summary": "A中1個正選（35）兼中特別號碼43（1+特別不入獎級）、B中1個正選（37）、C同D中0個，全部無獎。本期總命中2，理論期望2.94；累計（2期，v2）總命中6，期望5.88。",
    "structural": "結構檢視：無需改方向。定義合規全部通過（B平均遺漏12.67、首8入選4個；C近50平均7.67窄幅過門檻7.65、首10入選4個；D熱門度4；跨組distinct 22）；累計四組z=+0.06、七字z=+0.25，喺噪音範圍；57期變體回測差異細過標準誤。26/134按已批准v3生成。",
    "structural_detail": {
     "compliance": {
@@ -1621,8 +1607,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "B_遺漏型": {
      "numbers": [
@@ -1638,8 +1623,7 @@ window.SITE_DATA = {
       19
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "C_近熱型": {
      "numbers": [
@@ -1655,8 +1639,7 @@ window.SITE_DATA = {
       18
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "D_避熱門型": {
      "numbers": [
@@ -1672,8 +1655,7 @@ window.SITE_DATA = {
       39
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     }
    },
    "total_hits": 3,
@@ -1708,12 +1690,9 @@ window.SITE_DATA = {
      "winners": 60157.3
     }
    },
-   "total_investment_hkd": 39626510,
-   "paper_staked_hkd": 40,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "framework_version": "v3",
-   "summary": "A中0個正選、B中1個正選（19）、C中1個正選（18）、D中1個正選（39），全部無獎。紙上假設投注HK$40、回報HK$0。本期總命中3，理論期望2.94；累計（3期）總命中9，期望8.82（v3 首期 3 對 2.94）。",
+   "summary": "A中0個正選、B中1個正選（19）、C中1個正選（18）、D中1個正選（39），全部無獎。本期總命中3，理論期望2.94；累計（3期）總命中9，期望8.82（v3 首期 3 對 2.94）。",
    "structural": "結構檢視：無需改方向。定義合規全部通過（B平均遺漏16.667、首8入選5個；C近50平均10.333、首10入選6個；D熱門度2；跨組distinct 23）；v3評分驗證四組最高分全 True；累計四組z=+0.08（v3單期z=+0.05）、七字z=+1.02，喺噪音範圍；58期變體回測最佳候選變體 v3_max 配對差 +0.017/期（標準誤 0.173，原始 z +0.10）；N=6 多重測試修正門檻 2.64，修正後 p=1.000，未超出噪音（已計多重測試修正）。26/135繼續用v3。",
    "structural_detail": {
     "compliance": {
@@ -2345,8 +2324,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": true,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "B_遺漏型": {
      "numbers": [
@@ -2362,8 +2340,7 @@ window.SITE_DATA = {
       29
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "C_近熱型": {
      "numbers": [
@@ -2377,8 +2354,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "D_避熱門型": {
      "numbers": [
@@ -2392,8 +2368,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     }
    },
    "total_hits": 1,
@@ -2428,12 +2403,9 @@ window.SITE_DATA = {
      "winners": 72094.2
     }
    },
-   "total_investment_hkd": 50170113,
-   "paper_staked_hkd": 40,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "framework_version": "v3",
-   "summary": "A中0個正選兼中特別號碼15、B中1個正選（29）、C中0個正選、D中0個正選，全部無獎。紙上假設投注HK$40、回報HK$0。本期總命中1，理論期望2.94；累計（4期）總命中10，期望11.76（v3 兩期 4 對 5.88）。",
+   "summary": "A中0個正選兼中特別號碼15、B中1個正選（29）、C中0個正選、D中0個正選，全部無獎。本期總命中1，理論期望2.94；累計（4期）總命中10，期望11.76（v3 兩期 4 對 5.88）。",
    "structural": "結構檢視：無需改方向。定義合規全部通過（B平均遺漏17.333、首8入選6個；C近50平均10.167、首10入選6個；D熱門度2；跨組distinct 23）；v3評分驗證四組最高分全 True；累計四組z=-0.68（v3兩期z=-1.06）、七字z=+0.97，喺噪音範圍；59期變體回測最佳候選變體 v3_max 配對差 +0.017/期（標準誤 0.170，原始 z +0.10）；N=6 多重測試修正門檻 2.64，修正後 p=1.000，未超出噪音（已計多重測試修正）。26/136繼續用v3。",
    "structural_detail": {
     "compliance": {
@@ -3060,8 +3032,7 @@ window.SITE_DATA = {
       26
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "B_遺漏型": {
      "numbers": [
@@ -3077,8 +3048,7 @@ window.SITE_DATA = {
       27
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "C_近熱型": {
      "numbers": [
@@ -3092,8 +3062,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "D_避熱門型": {
      "numbers": [
@@ -3107,8 +3076,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": true,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     }
    },
    "total_hits": 3,
@@ -3143,12 +3111,9 @@ window.SITE_DATA = {
      "winners": 70207.5
     }
    },
-   "total_investment_hkd": 41308755,
-   "paper_staked_hkd": 40,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "framework_version": "v3",
-   "summary": "A中2個正選（8,26）、B中1個正選（27）、C中0個正選、D中0個正選兼中特別號碼39，全部無獎。紙上假設投注HK$40、回報HK$0。本期總命中3，理論期望2.94；累計（5期）總命中13，期望14.69（v3 三期 7 對 8.82）。",
+   "summary": "A中2個正選（8,26）、B中1個正選（27）、C中0個正選、D中0個正選兼中特別號碼39，全部無獎。本期總命中3，理論期望2.94；累計（5期）總命中13，期望14.69（v3 三期 7 對 8.82）。",
    "structural": "結構檢視：無需改方向。定義合規全部通過（B平均遺漏17.667、首8入選6個；C近50平均10.167、首10入選6個；D熱門度2；跨組distinct 23）；v3評分驗證四組最高分全 True；累計四組z=-0.59（v3三期z=-0.84）、七字z=+0.39，喺噪音範圍；60期變體回測最佳候選變體 v3_max 配對差 +0.000/期（標準誤 0.168，原始 z +0.00）；N=6 多重測試修正門檻 2.64，修正後 p=1.000，未超出噪音（已計多重測試修正）。26/137繼續用v3。",
    "structural_detail": {
     "compliance": {
@@ -3772,8 +3737,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "B_遺漏型": {
      "numbers": [
@@ -3787,8 +3751,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "C_近熱型": {
      "numbers": [
@@ -3802,8 +3765,7 @@ window.SITE_DATA = {
      "hits": 0,
      "hit_numbers": [],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     },
     "D_避熱門型": {
      "numbers": [
@@ -3819,8 +3781,7 @@ window.SITE_DATA = {
       1
      ],
      "special_hit": false,
-     "prize_tier": null,
-     "paper_return_hkd": 0
+     "prize_tier": null
     }
    },
    "total_hits": 1,
@@ -3855,12 +3816,9 @@ window.SITE_DATA = {
      "winners": 81108.7
     }
    },
-   "total_investment_hkd": 44057270,
-   "paper_staked_hkd": 40,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "framework_version": "v3",
-   "summary": "A中0個正選、B中0個正選、C中0個正選、D中1個正選（1），全部無獎。紙上假設投注HK$40、回報HK$0。本期總命中1，理論期望2.94；累計（6期）總命中14，期望17.63（v3 四期 8 對 11.76）。",
+   "summary": "A中0個正選、B中0個正選、C中0個正選、D中1個正選（1），全部無獎。本期總命中1，理論期望2.94；累計（6期）總命中14，期望17.63（v3 四期 8 對 11.76）。",
    "structural": "結構檢視：無需改方向。定義合規全部通過（B平均遺漏18.0、首8入選6個；C近50平均9.667、首10入選6個；D熱門度2；跨組distinct 22）；v3評分驗證四組最高分全 True；累計四組z=-1.15（v3四期z=-1.48）、七字z=-0.07，喺噪音範圍；61期變體回測最佳候選變體 v3_max 配對差 +0.000/期（標準誤 0.165，原始 z +0.00）；N=6 多重測試修正門檻 2.64，修正後 p=1.000，未超出噪音（已計多重測試修正）。27/001繼續用v3。",
    "structural_detail": {
     "compliance": {
@@ -4485,14 +4443,12 @@ window.SITE_DATA = {
    "mains_contained": 0,
    "special_contained": false,
    "tiers": {},
-   "paper_staked_hkd": 70,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "expected_mains": 0.857,
    "z": -1.057,
    "sd": 0.811,
    "framework_version": "v2",
-   "summary": "七字複式包含0個正選、冇特別號碼，7注全部無獎（包含0個嘅理論機率37.5%，屬常見結果）。紙上假設投注HK$70、回報HK$0。累計包含正選0，期望0.857。",
+   "summary": "七字複式包含0個正選、冇特別號碼，7注全部無獎（包含0個嘅理論機率37.5%，屬常見結果）。累計包含正選0，期望0.857。",
    "structural": "結構檢視：七字約束全部通過（奇偶4:3、五區全覆蓋、和值174、>31有3個、跨度43、無三連）；累計z=-1.06喺噪音範圍；46期權重變體回測差異細過標準誤（現行0.935±0.118，隨機0.957±0.120）。無需改方向，26/133繼續用v2。",
    "structural_detail": {
     "compliance": {
@@ -4595,14 +4551,12 @@ window.SITE_DATA = {
    "mains_contained": 2,
    "special_contained": false,
    "tiers": {},
-   "paper_staked_hkd": 70,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "expected_mains": 0.857,
    "z": 1.409,
    "sd": 0.811,
    "framework_version": "v2",
-   "summary": "七字複式包含2個正選（35、42）、冇特別號碼，7注全部無獎（包含2個嘅理論機率16.8%）。紙上假設投注HK$70、回報HK$0。累計包含正選2，期望1.714。",
+   "summary": "七字複式包含2個正選（35、42）、冇特別號碼，7注全部無獎（包含2個嘅理論機率16.8%）。累計包含正選2，期望1.714。",
    "structural": "結構檢視：七字約束全部通過（奇偶4:3、五區全覆蓋、和值174、>31有3個、跨度43、無三連）；累計z=+0.25喺噪音範圍；47期權重變體回測差異細過標準誤（現行0.957±0.118，隨機0.957±0.118）。無需改方向，26/134繼續用現行七字方法。",
    "structural_detail": {
     "compliance": {
@@ -4700,14 +4654,12 @@ window.SITE_DATA = {
    "mains_contained": 2,
    "special_contained": false,
    "tiers": {},
-   "paper_staked_hkd": 70,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "expected_mains": 0.857,
    "z": 1.409,
    "sd": 0.811,
    "framework_version": "v2",
-   "summary": "七字複式包含2個正選（4,42）、冇特別號碼，7注全部無獎。紙上假設投注HK$70、回報HK$0。累計包含正選4，期望2.571。",
+   "summary": "七字複式包含2個正選（4,42）、冇特別號碼，7注全部無獎。累計包含正選4，期望2.571。",
    "structural": "結構檢視：七字約束全部通過（奇偶4:3、五區全覆蓋、和值174、>31有3個、跨度43、無三連）；累計z=+1.02喺噪音範圍；48期權重變體回測最佳候選變體 omission_heavy 配對差 +0.000/期（標準誤 0.103，原始 z +0.00）；N=4 修正門檻 2.50，修正後 p=1.000，未超出噪音（已計多重測試修正）。無需改方向，26/135繼續用現行七字方法。",
    "structural_detail": {
     "compliance": {
@@ -4914,14 +4866,12 @@ window.SITE_DATA = {
    "mains_contained": 1,
    "special_contained": false,
    "tiers": {},
-   "paper_staked_hkd": 70,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "expected_mains": 0.857,
    "z": 0.176,
    "sd": 0.811,
    "framework_version": "v2",
-   "summary": "七字複式包含1個正選（42）、冇特別號碼，7注全部無獎。紙上假設投注HK$70、回報HK$0。累計包含正選5，期望3.429。",
+   "summary": "七字複式包含1個正選（42）、冇特別號碼，7注全部無獎。累計包含正選5，期望3.429。",
    "structural": "結構檢視：七字約束全部通過（奇偶4:3、五區全覆蓋、和值174、>31有3個、跨度43、無三連）；累計z=+0.97喺噪音範圍；49期權重變體回測最佳候選變體 omission_heavy 配對差 +0.000/期（標準誤 0.101，原始 z +0.00）；N=4 修正門檻 2.50，修正後 p=1.000，未超出噪音（已計多重測試修正）。無需改方向，26/136繼續用現行七字方法。",
    "structural_detail": {
     "compliance": {
@@ -5128,14 +5078,12 @@ window.SITE_DATA = {
    "mains_contained": 0,
    "special_contained": false,
    "tiers": {},
-   "paper_staked_hkd": 70,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "expected_mains": 0.857,
    "z": -1.057,
    "sd": 0.811,
    "framework_version": "v2",
-   "summary": "七字複式包含0個正選、冇特別號碼，7注全部無獎。紙上假設投注HK$70、回報HK$0。累計包含正選5，期望4.286。",
+   "summary": "七字複式包含0個正選、冇特別號碼，7注全部無獎。累計包含正選5，期望4.286。",
    "structural": "結構檢視：七字約束全部通過（奇偶4:3、五區全覆蓋、和值174、>31有3個、跨度43、無三連）；累計z=+0.39喺噪音範圍；50期權重變體回測最佳候選變體 omission_heavy 配對差 +0.000/期（標準誤 0.099，原始 z +0.00）；N=4 修正門檻 2.50，修正後 p=1.000，未超出噪音（已計多重測試修正）。無需改方向，26/137繼續用現行七字方法。",
    "structural_detail": {
     "compliance": {
@@ -5342,14 +5290,12 @@ window.SITE_DATA = {
    "mains_contained": 0,
    "special_contained": true,
    "tiers": {},
-   "paper_staked_hkd": 70,
-   "paper_returned_hkd": 0,
    "prizes_won": 0,
    "expected_mains": 0.857,
    "z": -1.057,
    "sd": 0.811,
    "framework_version": "v2",
-   "summary": "七字複式包含0個正選、有特別號碼，7注全部無獎。紙上假設投注HK$70、回報HK$0。累計包含正選5，期望5.143。",
+   "summary": "七字複式包含0個正選、有特別號碼，7注全部無獎。累計包含正選5，期望5.143。",
    "structural": "結構檢視：七字約束全部通過（奇偶4:3、五區全覆蓋、和值174、>31有3個、跨度43、無三連）；累計z=-0.07喺噪音範圍；51期權重變體回測最佳候選變體 omission_heavy 配對差 +0.000/期（標準誤 0.097，原始 z +0.00）；N=4 修正門檻 2.50，修正後 p=1.000，未超出噪音（已計多重測試修正）。無需改方向，27/001繼續用現行七字方法。",
    "structural_detail": {
     "compliance": {
@@ -5543,8 +5489,7 @@ window.SITE_DATA = {
     "expected": 4.408,
     "se": 1.862,
     "z": -0.219,
-    "prizes_won": 0,
-    "paper_returned_hkd": 0
+    "prizes_won": 0
    },
    "B_遺漏型": {
     "draws": 6,
@@ -5552,8 +5497,7 @@ window.SITE_DATA = {
     "expected": 4.408,
     "se": 1.862,
     "z": 0.318,
-    "prizes_won": 0,
-    "paper_returned_hkd": 0
+    "prizes_won": 0
    },
    "C_近熱型": {
     "draws": 6,
@@ -5561,8 +5505,7 @@ window.SITE_DATA = {
     "expected": 4.408,
     "se": 1.862,
     "z": -1.294,
-    "prizes_won": 0,
-    "paper_returned_hkd": 0
+    "prizes_won": 0
    },
    "D_避熱門型": {
     "draws": 6,
@@ -5570,15 +5513,10 @@ window.SITE_DATA = {
     "expected": 4.408,
     "se": 1.862,
     "z": -0.756,
-    "prizes_won": 0,
-    "paper_returned_hkd": 0
+    "prizes_won": 0
    }
   },
   "prizes_won": 0,
-  "assumed_stake_per_set_hkd": 10,
-  "total_staked_hkd": 240,
-  "total_returned_hkd": 0,
-  "amounts_note": "紙上假設（每組HK$10），唔代表用戶實際已買",
   "by_version": {
    "v2": {
     "draws_reviewed": 2,
@@ -5588,8 +5526,6 @@ window.SITE_DATA = {
     "total_hits_sd": 1.888,
     "total_hits_z": 0.065,
     "prizes_won": 0,
-    "total_staked_hkd": 80,
-    "total_returned_hkd": 0,
     "draws": "26/132-26/133"
    },
    "v3": {
@@ -5598,8 +5534,6 @@ window.SITE_DATA = {
     "total_hits": 8,
     "expected_total_hits": 11.755,
     "prizes_won": 0,
-    "total_staked_hkd": 160,
-    "total_returned_hkd": 0,
     "draws": "26/134 起",
     "total_hits_sd": 2.544,
     "total_hits_z": -1.476
@@ -5615,10 +5549,7 @@ window.SITE_DATA = {
   "sd_per_draw": 0.811,
   "sd_total": 1.987,
   "z": -0.072,
-  "total_staked_hkd": 420,
-  "total_returned_hkd": 0,
-  "prizes_won": 0,
-  "amounts_note": "紙上假設（每期HK$70），唔代表用戶實際已買"
+  "prizes_won": 0
  },
  "backtest_baseline": {
   "strategies": {
@@ -7220,7 +7151,7 @@ window.SITE_DATA = {
   "coverage_score": -0.375,
   "data_score": 0.4295,
   "total_score": 0.0545,
-  "candidate_pool": 167683,
+  "candidate_pool": 167690,
   "per_number": {
    "4": {
     "freq": 430,
@@ -7338,24 +7269,30 @@ window.SITE_DATA = {
    33,
    41,
    49
-  ]
+  ],
+  "prize_prob_pct": 3.1,
+  "expected": 0.857
  },
  "cumulative_v4": {
   "draws_reviewed": 0,
-  "note": "v4 雙框架由 27/001 起重新累計，兩版分開計；v3 累計封存於 cumulative_v3_archive。",
+  "note": "v4 雙框架由 27/001 起重新累計，兩版分開計；舊累計封存於 cumulative_v3_archive。sd/z：每期命中變異按實際組別權重精確計（唔假設同框架兩組獨立），跨期變異相加，z=(命中-期望)/sd。",
   "新機框架": {
    "draws_reviewed": 0,
    "sets_played": 0,
    "total_hits": 0,
    "expected_total_hits": 0,
-   "prizes_won": 0
+   "prizes_won": 0,
+   "total_hits_sd": 0,
+   "total_hits_z": null
   },
   "歷年框架": {
    "draws_reviewed": 0,
    "sets_played": 0,
    "total_hits": 0,
    "expected_total_hits": 0,
-   "prizes_won": 0
+   "prizes_won": 0,
+   "total_hits_sd": 0,
+   "total_hits_z": null
   }
  },
  "cumulative_v3_archive": {
@@ -7373,8 +7310,7 @@ window.SITE_DATA = {
     "expected": 4.408,
     "se": 1.862,
     "z": -0.219,
-    "prizes_won": 0,
-    "paper_returned_hkd": 0
+    "prizes_won": 0
    },
    "B_遺漏型": {
     "draws": 6,
@@ -7382,8 +7318,7 @@ window.SITE_DATA = {
     "expected": 4.408,
     "se": 1.862,
     "z": 0.318,
-    "prizes_won": 0,
-    "paper_returned_hkd": 0
+    "prizes_won": 0
    },
    "C_近熱型": {
     "draws": 6,
@@ -7391,8 +7326,7 @@ window.SITE_DATA = {
     "expected": 4.408,
     "se": 1.862,
     "z": -1.294,
-    "prizes_won": 0,
-    "paper_returned_hkd": 0
+    "prizes_won": 0
    },
    "D_避熱門型": {
     "draws": 6,
@@ -7400,15 +7334,10 @@ window.SITE_DATA = {
     "expected": 4.408,
     "se": 1.862,
     "z": -0.756,
-    "prizes_won": 0,
-    "paper_returned_hkd": 0
+    "prizes_won": 0
    }
   },
   "prizes_won": 0,
-  "assumed_stake_per_set_hkd": 10,
-  "total_staked_hkd": 240,
-  "total_returned_hkd": 0,
-  "amounts_note": "紙上假設（每組HK$10），唔代表用戶實際已買",
   "by_version": {
    "v2": {
     "draws_reviewed": 2,
@@ -7418,8 +7347,6 @@ window.SITE_DATA = {
     "total_hits_sd": 1.888,
     "total_hits_z": 0.065,
     "prizes_won": 0,
-    "total_staked_hkd": 80,
-    "total_returned_hkd": 0,
     "draws": "26/132-26/133"
    },
    "v3": {
@@ -7428,8 +7355,6 @@ window.SITE_DATA = {
     "total_hits": 8,
     "expected_total_hits": 11.755,
     "prizes_won": 0,
-    "total_staked_hkd": 160,
-    "total_returned_hkd": 0,
     "draws": "26/134 起",
     "total_hits_sd": 2.544,
     "total_hits_z": -1.476
@@ -7439,17 +7364,24 @@ window.SITE_DATA = {
  },
  "cumulative7_v4": {
   "draws_reviewed": 0,
+  "note": "v4 兩組七字由 27/001 起分開累計；舊七字累計封存於 cumulative_archive。prize_draws=包含≥3個正選（有獎）期數；sd/z 按超幾何變異計。",
   "新機框架": {
    "draws_reviewed": 0,
    "total_mains_contained": 0,
    "expected_total": 0,
-   "prizes_won": 0
+   "prize_draws": 0,
+   "prizes_won": 0,
+   "sd_total": 0,
+   "z": null
   },
   "歷年框架": {
    "draws_reviewed": 0,
    "total_mains_contained": 0,
    "expected_total": 0,
-   "prizes_won": 0
+   "prize_draws": 0,
+   "prizes_won": 0,
+   "sd_total": 0,
+   "z": null
   }
  },
  "sets_detail": {
@@ -7967,8 +7899,8 @@ window.SITE_DATA = {
  "total_draws": 6104,
  "definitions": {
   "baseline": "雙框架基準：新機框架只用第五代攪珠機時代數據（2026-05-05 起）；歷年框架用 49 號時代（2002 年）至最新一期。兩邊中位數基準唔同，唔好當同一把尺。",
-  "sets": "每種框架出兩組：中位組（結構最接近該框架基準中位分佈）加遺漏組（新機框架，耐冇出號碼優先）或低頻組（歷年框架，長期出現次數最少號碼優先）；同框架兩組重疊 ≤1。全部組合逐一評分揀最高，冇隨機。兩框架重疊號碼標為共識號碼。",
-  "seven": "兩種七字複式揀法唔同。新機七字複式：六個角度加權評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分 7 個號碼。歷年七字複式：覆蓋優化會變版——先揀分佈最平均、覆蓋最闊嘅結構（區間平衡、餘數覆蓋、間距平均、配對距離唔重複），再喺接近最優嘅組合入面偏向歷年出得少、耐冇出嘅號碼；開獎數據慢慢變，組合同時慢慢跟住變，幾期跳去另一組近最優結構屬正常。兩組都係 7 注複式，任何 7 個號碼中獎機率相同，揀法只係組織覆蓋，唔提高機率。",
+  "sets": "每種框架出兩組：中位組（結構最接近該框架基準中位分佈）加遺漏組（新機框架，耐冇出號碼優先）或低頻組（歷年框架，長期出現次數最少號碼優先）；同框架兩組重疊 ≤1。四組全部組合逐一評分揀最高，確定性評分、冇隨機抽籤。共識號碼即四組入面出現兩次或以上嘅號碼（同一框架入面重複出現都計）；七字共識即兩組七字都有嘅號碼。",
+  "seven": "兩種七字複式揀法唔同。新機七字複式：六個角度加權評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分 7 個號碼；局部搜尋種子按期數固定、可重現，唔係每開一次隨機抽。歷年七字複式：覆蓋優化會變版——先揀分佈最平均、覆蓋最闊嘅結構（區間平衡、餘數覆蓋、間距平均、配對距離唔重複），再喺接近最優嘅組合入面偏向歷年出得少、耐冇出嘅號碼；開獎數據慢慢變，組合同時慢慢跟住變，幾期跳去另一組近最優結構屬正常。兩組都係 7 注複式，任何 7 個號碼中獎機率相同，揀法只係組織覆蓋，唔提高機率。",
   "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；變體改善要過多重測試修正門檻（試得越多變體，門檻越高，唔好將噪音當優化）；方向變更要證據達門檻加用戶批准，唔自行改版。"
  }
 };

@@ -3,9 +3,14 @@
 
 Sources of truth: the four-set ledger, the seven-number ledger, and the
 verified draw-history files (49-era and early eras) in the local workspace.
-Statistics use the fifth-generation-machine era only (from 2026-05-05).
+Dual framework v4: 新機框架 uses fifth-generation-machine era data
+(from 2026-05-05); 歷年框架 uses the 49-number era to the latest draw.
+Public payload carries no cost/paper-money fields （唔顯示成本）: cost
+keys and paper-money summary sentences are stripped at build time;
+the ledgers retain the historical record.
 """
 import json
+import re
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -265,7 +270,11 @@ def coverage_seven_detail(pending7_numbers):
                       "low_freq_score": d["low_freq_score"],
                       "omission_score": d["omission_score"],
                       "data_score": d["data_score"]})
-    return {**detail, "table": table, "numbers": seven}
+    from math import comb
+    p_prize = sum(comb(7, k) * comb(42, 6 - k) for k in range(3, 7)) / comb(49, 6)
+    return {**detail, "table": table, "numbers": seven,
+            "prize_prob_pct": round(p_prize * 100, 2),
+            "expected": 0.857}
 
 
 def format_sets_detail(sets, detail, ms_engine):
@@ -399,6 +408,26 @@ def history_with_sets_detail(history):
     return out
 
 
+_COST_KEYS = {"stake_hkd", "paper_staked_hkd", "paper_returned_hkd",
+              "paper_return_hkd", "total_staked_hkd", "total_returned_hkd",
+              "assumed_stake_per_set_hkd", "amounts_note",
+              "total_investment_hkd"}
+_PAPER_MONEY_RE = re.compile(r"紙上假設投注HK\$[0-9,]+、回報HK\$[0-9,]+。")
+
+
+def strip_cost(obj):
+    """Remove cost/paper-money fields and summary sentences from the
+    public payload （唔顯示成本）. Ledger history keeps the record; the
+    public site shows picks, hits and cumulative vs theory only."""
+    if isinstance(obj, dict):
+        return {k: strip_cost(v) for k, v in obj.items() if k not in _COST_KEYS}
+    if isinstance(obj, list):
+        return [strip_cost(v) for v in obj]
+    if isinstance(obj, str):
+        return _PAPER_MONEY_RE.sub("", obj)
+    return obj
+
+
 def main():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     ledger7 = json.loads(LEDGER7.read_text(encoding="utf-8"))
@@ -411,8 +440,8 @@ def main():
         "site_subtitle": "HK Mark Six Analytics",
         "updated_at": now,
         "framework_version": "marksix v4 雙框架（新機框架＋歷年框架，27/001 起）",
-        "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。兩種七字揀法唔同：新機七字複式用多角度加權；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。舊 v3 累計封存保留紀錄，新累計兩版分開計。",
-        "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；新機七字複式用多角度加權，歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調），兩種揀法唔同；舊紀錄保留喺覆盤頁。",
+        "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。兩種七字揀法唔同：新機七字複式用多角度加權（種子按期數固定、可重現）；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。共識號碼即四組入面出現兩次或以上嘅號碼。舊 v3 累計封存保留紀錄，新累計兩版分開計；已被取代嘅舊推介保留喺帳本紀錄（公開站唔列舊號碼，避免混淆），舊覆盤保留喺覆盤頁。",
+        "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；新機七字複式用多角度加權（種子固定可重現），歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調），兩種揀法唔同；已被取代嘅舊推介保留喺帳本紀錄，公開站唔列舊號碼；舊覆盤保留喺覆盤頁。",
         "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；"
                    "本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢，唔係投注建議。",
         "pending": ledger.get("pending"),
@@ -455,11 +484,12 @@ def main():
         "total_draws": total_draws,  # full history 1976-2026, merged verified+early, deduped by draw_no
         "definitions": {
             "baseline": f"雙框架基準：新機框架只用第五代攪珠機時代數據（2026-05-05 起）；歷年框架用 49 號時代（2002 年）至最新一期。兩邊中位數基準唔同，唔好當同一把尺。",
-            "sets": "每種框架出兩組：中位組（結構最接近該框架基準中位分佈）加遺漏組（新機框架，耐冇出號碼優先）或低頻組（歷年框架，長期出現次數最少號碼優先）；同框架兩組重疊 ≤1。全部組合逐一評分揀最高，冇隨機。兩框架重疊號碼標為共識號碼。",
-            "seven": "兩種七字複式揀法唔同。新機七字複式：六個角度加權評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分 7 個號碼。歷年七字複式：覆蓋優化會變版——先揀分佈最平均、覆蓋最闊嘅結構（區間平衡、餘數覆蓋、間距平均、配對距離唔重複），再喺接近最優嘅組合入面偏向歷年出得少、耐冇出嘅號碼；開獎數據慢慢變，組合同時慢慢跟住變，幾期跳去另一組近最優結構屬正常。兩組都係 7 注複式，任何 7 個號碼中獎機率相同，揀法只係組織覆蓋，唔提高機率。",
+            "sets": "每種框架出兩組：中位組（結構最接近該框架基準中位分佈）加遺漏組（新機框架，耐冇出號碼優先）或低頻組（歷年框架，長期出現次數最少號碼優先）；同框架兩組重疊 ≤1。四組全部組合逐一評分揀最高，確定性評分、冇隨機抽籤。共識號碼即四組入面出現兩次或以上嘅號碼（同一框架入面重複出現都計）；七字共識即兩組七字都有嘅號碼。",
+            "seven": "兩種七字複式揀法唔同。新機七字複式：六個角度加權評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分 7 個號碼；局部搜尋種子按期數固定、可重現，唔係每開一次隨機抽。歷年七字複式：覆蓋優化會變版——先揀分佈最平均、覆蓋最闊嘅結構（區間平衡、餘數覆蓋、間距平均、配對距離唔重複），再喺接近最優嘅組合入面偏向歷年出得少、耐冇出嘅號碼；開獎數據慢慢變，組合同時慢慢跟住變，幾期跳去另一組近最優結構屬正常。兩組都係 7 注複式，任何 7 個號碼中獎機率相同，揀法只係組織覆蓋，唔提高機率。",
             "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；變體改善要過多重測試修正門檻（試得越多變體，門檻越高，唔好將噪音當優化）；方向變更要證據達門檻加用戶批准，唔自行改版。",
         },
     }
+    data = strip_cost(data)
     # Standing regression gate (2026-12-21): fast tests must pass against
     # the exact payload before data.js is written; fail loudly otherwise.
     sys.path.insert(0, str(Path.home() / "workspace/quant_tests"))

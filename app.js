@@ -68,8 +68,8 @@
     lines += "<li>框架分 " + esc(fmt4(d.score)) + " · 排名第 " + esc(d.rank) + "（候選 " + esc(Number(d.candidate_count).toLocaleString("en-US")) + " 個）</li>";
     if (d.standalone_best != null && d.standalone_score != null && d.cross_cost != null) {
       lines += sameSet
-        ? "<li>單獨最高就係呢組（跨組成本 " + esc(fmt4(d.cross_cost)) + "）</li>"
-        : "<li>單獨最高：" + esc(standalone) + "（" + esc(fmt4(d.standalone_score)) + "）跨組成本 " + esc(fmt4(d.cross_cost)) + "</li>";
+        ? "<li>單獨最高就係呢組（跨組分差 " + esc(fmt4(d.cross_cost)) + "）</li>"
+        : "<li>單獨最高：" + esc(standalone) + "（" + esc(fmt4(d.standalone_score)) + "）跨組分差 " + esc(fmt4(d.cross_cost)) + "</li>";
     }
     return '<details class="set-detail"><summary>點解揀呢組（合規檢查同框架分）</summary><ul>' + lines + "</ul></details>";
   }
@@ -85,7 +85,7 @@
     if (f.seven) picksHtml += '<p class="set-name">' + esc(f.seven_name || "七字複式") + '（7 注）</p>' + (f.seven_subtitle ? '<p class="muted">' + esc(f.seven_subtitle) + '</p>' : '') + balls(f.seven);
     picksHtml += "</div>";
   });
-  if ((p.consensus_numbers || []).length || p.consensus_seven) picksHtml += '<p class="muted">共識號碼（兩框架推介重疊）：' + esc((p.consensus_numbers || []).join("、") || "冇") + "；七字共識：" + esc((p.consensus_seven || []).join("、") || "冇重疊（兩種揀法唔同）") + "</p>";
+  if ((p.consensus_numbers || []).length || p.consensus_seven) picksHtml += '<p class="muted">共識號碼（四組入面出現兩次或以上）：' + esc((p.consensus_numbers || []).join("、") || "冇") + "；七字共識（兩組七字都有）：" + esc((p.consensus_seven || []).join("、") || "冇重疊（兩種揀法唔同）") + "</p>";
 
   document.getElementById("next-card").innerHTML =
     "<h2>下一期推介</h2><p><strong>第 " + esc(p.for_draw || "—") + " 期 · " + wk(esc(p.draw_date || "")) + "</strong>" +
@@ -94,8 +94,11 @@
 
   var c = D.cumulative || {}, c7 = D.cumulative7 || {};
   var cumHtml = "<h2>累計表現</h2>";
-  var cv4 = D.cumulative_v4 || {};
-  cumHtml += '<p>v4 雙框架累計（27/001 起，兩版分開）：新機框架已覆盤 ' + ((cv4["新機框架"]||{}).draws_reviewed||0) + ' 期、命中 ' + ((cv4["新機框架"]||{}).total_hits||0) + '；歷年框架已覆盤 ' + ((cv4["歷年框架"]||{}).draws_reviewed||0) + ' 期、命中 ' + ((cv4["歷年框架"]||{}).total_hits||0) + '。</p><h3>舊版封存紀錄</h3>';
+  var cv4 = D.cumulative_v4 || {}, c7v4 = D.cumulative7_v4 || {};
+  function fwCum(cv, fw) { var d = cv[fw] || {}; return '已覆盤 ' + (d.draws_reviewed||0) + ' 期、命中 ' + (d.total_hits||0) + ' / 期望 ' + (d.expected_total_hits||0); }
+  function fwCum7(cv, fw) { var d = cv[fw] || {}; return '已覆盤 ' + (d.draws_reviewed||0) + ' 期、包含正選 ' + (d.total_mains_contained||0) + ' / 期望 ' + (d.expected_total||0) + '、有獎 ' + (d.prize_draws||0) + ' 期'; }
+  cumHtml += '<p>v4 雙框架累計（27/001 起，兩版分開；每框架每期理論期望 1.469）：新機框架' + fwCum(cv4, "新機框架") + '；歷年框架' + fwCum(cv4, "歷年框架") + '。</p>' +
+    '<p>v4 七字累計（每組每期理論期望 0.857，中獎機會 3.10%/期）：新機七字複式' + fwCum7(c7v4, "新機框架") + '；歷年七字複式' + fwCum7(c7v4, "歷年框架") + '。</p><h3>舊版封存紀錄</h3>';
   if (!c.draws_reviewed) {
     cumHtml += '<p class="empty">v2 試行未開始：已覆盤期數 0。第一期覆盤喺 26/132 開獎後。</p>';
   } else {
@@ -104,7 +107,7 @@
       '<div class="stat"><div class="v">' + c.total_hits + '</div><div class="k">四組總命中</div></div>' +
       '<div class="stat"><div class="v">' + (c.prizes_won || 0) + '</div><div class="k">中獎次數</div></div>' +
       '<div class="stat"><div class="v">' + (c7.total_mains_contained || 0) + '</div><div class="k">七字包含正選總數</div></div></div>' +
-       '<p class="muted">理論期望：每組每期 ' + (c.expected_hits_per_set || 0.735) + ' 個命中；七字每期 ' + (c7.expected_per_draw || 0.857) + ' 個。</p>' +
+       '<p class="muted">封存累計對理論期望：四組命中 ' + c.total_hits + ' / 期望 ' + (c.expected_total_hits || 0) + '；七字包含正選 ' + (c7.total_mains_contained || 0) + ' / 期望 ' + (c7.expected_total || 0) + '（每組每期期望 ' + (c.expected_hits_per_set || 0.735) + '，七字每期 ' + (c7.expected_per_draw || 0.857) + '）。</p>' +
       (c.by_version ? '<p class="muted">按版本分開：' + Object.keys(c.by_version).map(function (v) {
         var b = c.by_version[v] || {};
         return esc(v) + " 已覆盤 " + (b.draws_reviewed || 0) + " 期、命中 " + (b.total_hits || 0) + " / 期望 " + (b.expected_total_hits || 0);
@@ -122,7 +125,7 @@
     picksHtml +
     '<p class="muted">' + (p.seed_key
       ? '產生方式可重現：四組種子 <code>' + esc(p.seed_key) + '</code>（v2），七字種子 <code>' + esc(p7.seed_key || "") + '</code>，基準為第五代攪珠機時代數據。'
-      : '產生方式：v4 雙框架純評分推算（全域枚舉計分，冇隨機抽籤）；新機框架用第五代攪珠機數據，歷年框架用 49 號時代數據，兩邊中位基準唔同；新機七字複式用多角度加權，歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調）。') + '</p></div>';
+      : '產生方式：v4 雙框架四組全域枚舉計分、確定性評分（冇隨機抽籤）；新機框架用第五代攪珠機數據，歷年框架用 49 號時代數據，兩邊中位基準唔同；新機七字複式用多角度加權（種子按期數固定、可重現，唔係每開一次隨機抽），歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調）。共識號碼即四組入面出現兩次或以上嘅號碼。') + '</p></div>';
 
   var st = D.gen5_stats || {};
   function pairList(list) {
@@ -142,7 +145,7 @@
     " 次；隨機性檢查（卡方 χ² = " + st.chi_square_df48 + "）結論：與隨機一致——熱冷偏差屬小樣本噪音。</p>" +
     "<p>最熱：" + pairList(st.hottest) + "<br>最冷：" + pairList(st.coldest) + "<br>最長遺漏：" + pairList(st.longest_omission) + "</p>" +
     "<table><tr><th>號碼</th><th class='num'>出現次數</th><th class='num'>遺漏期數</th><th class='num'>近 50 期</th></tr>" + freqRows + "</table>" +
-    '<p class="muted">全歷史共 ' + D.total_draws + " 期（1976 年至今）只作參考，唔入統計基準。</p></div>";
+    '<p class="muted">全歷史共 ' + D.total_draws + " 期（1976 年至今）；新機框架只用第五代攪珠機時代，歷年框架用 49 號時代（2002 年）起至最新一期，49 號之前嘅年代唔入任何推介基準。</p></div>";
 
   var hist = D.history || [];
   function historySetsHtml(h) {
@@ -186,9 +189,9 @@
     "<h3>雙框架兩組策略</h3><p>" + esc(def.sets || "") + "</p>" +
     "<h3>新機七字複式／歷年七字複式（兩種揀法唔同）</h3><p>" + esc(def.seven || "") + "</p>" +
     "<h3>覆盤管治</h3><p>" + esc(def.review || "") + "</p>" +
-    "<h3>回測基準（基準期擴展窗）</h3><table><tr><th>策略</th><th class='num'>平均命中</th></tr>" + bbRows +
+    "<h3>回測基準（舊版封存：v3 純評分對 v2，56 期，唔係 v4 雙框架回測）</h3><table><tr><th>策略</th><th class='num'>平均命中</th></tr>" + bbRows +
     "<tr><td>理論值</td><td class='num'>" + (bb.theory || 0.735) + "</td></tr></table>" +
-    '<p class="muted">' + esc(bb.window || "") + "。回測顯示冇任何策略可靠地贏過隨機。</p>" +
+    '<p class="muted">' + esc(bb.window || "") + "。呢個係舊版（v3／v2）回測，封存做紀錄；v4 雙框架由 27/001 起逐期覆盤驗證。回測顯示冇任何策略可靠地贏過隨機。</p>" +
     "<h3>版本紀錄</h3>" + (D.version_history || []).slice().reverse().map(function (v) {
       return "<p><strong>" + esc(v.version) + "</strong>（" + wk(esc(v.date)) + "）：" + esc(v.change) + "</p>";
     }).join("") + "</div>";
@@ -237,7 +240,7 @@
       '<div class="card"><h2>歷年七字複式覆蓋數據（覆蓋優化會變版）</h2>' +
       "<p>結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新；同新機七字複式嘅多角度加權係兩種唔同揀法。覆蓋分 " + esc(fmt4(sh.coverage_score)) +
       "、數據微調分 " + esc(fmt4(sh.data_score)) + "、總分 " + esc(fmt4(sh.total_score)) +
-      "（候選池 " + esc(Number(sh.candidate_pool || 0).toLocaleString("en-US")) + " 組接近最優結構）。組合幾期跳去另一組近最優結構屬正常，唔係出錯。</p>" +
+      "（候選池 " + esc(Number(sh.candidate_pool || 0).toLocaleString("en-US")) + " 組接近最優結構）。組合幾期跳去另一組近最優結構屬正常，唔係出錯。任何 7 個號碼每期中獎機會都係 " + (sh.prize_prob_pct || 3.1) + "%（包含 3 個或以上正選先有獎；2 個正選加特別號碼唔中獎），期望包含 " + (sh.expected || 0.857) + " 個正選，揀法唔提高機率。</p>" +
       "<table><tr><th>號碼</th><th class='num'>歷年頻率</th><th class='num'>遺漏</th><th class='num'>低頻分</th><th class='num'>遺漏分</th><th class='num'>數據分</th></tr>" +
       histRows + "</table></div>";
   }
@@ -252,8 +255,8 @@
     }).join("");
     var spTop = (st49.special_top || []).map(function (x) { return x[0] + "（" + x[1] + "）"; }).join("、");
     document.getElementById("stats-content").innerHTML +=
-      '<div class="card"><h2>49 時代參考統計（2002 年起，' + st49.draws + ' 期）</h2>' +
-      "<p>只作參考，唔入推介基準。卡方 χ² = " + st49.chi_square_df48 + "（df=48）。特別號碼最常出現：" + spTop + "。</p>" +
+      '<div class="card"><h2>49 時代統計 — 歷年框架基準（2002 年起，' + st49.draws + ' 期）</h2>' +
+      "<p>呢個就係歷年框架嘅推介基準（49 號時代至最新一期）；新機框架用第五代攪珠機時代，兩邊基準唔同。卡方 χ² = " + st49.chi_square_df48 + "（df=48）。特別號碼最常出現：" + spTop + "。</p>" +
       "<table><tr><th>號碼</th><th class='num'>出現次數</th><th class='num'>遺漏期數</th><th class='num'>近 50 期</th><th class='num'>近 30 期</th><th class='num'>特別號次數</th></tr>" +
       rows49 + "</table></div>";
   }
@@ -289,7 +292,7 @@
   }
   document.getElementById("structure-content").innerHTML =
     structureHtml(D.structure_gen5, "組合結構 — 第五代攪珠機基準") +
-    structureHtml(D.structure49, "組合結構 — 49 時代參考");
+    structureHtml(D.structure49, "組合結構 — 49 時代（歷年框架基準）");
 
   // ---- Randomness ----
   var rnd = D.randomness || {};
@@ -318,7 +321,7 @@
     '<div class="card"><h2>全歷史（1976 年至今，共 ' + D.total_draws + ' 期）</h2>' +
     "<table><tr><th>年代號碼池</th><th class='num'>期數</th></tr>" + poolRows + "</table>" +
     "<p>年代調整卡方檢驗（按各年代號碼池調整期望值）：χ² = " + eh.chi_square_df48 + "（df=48），p = " + eh.p_value +
-    "。年代分界屬約略，結果只作參考，唔入推介基準。</p>" +
+    "。年代分界屬約略；全歷史含 49 號之前年代，只作參考，歷年框架推介基準只用 49 號時代起嘅期數。</p>" +
     "<h3>最近幾期</h3>" + (hs.latest || []).map(drawLine).join("") + "</div>";
 
   // ---- Generator ----
@@ -451,7 +454,7 @@
   // ---- Budget ----
   document.getElementById("budget-content").innerHTML =
     '<div class="card"><h2>預算紀律</h2>' +
-    "<p>六合彩係娛樂開支，唔係投資。先定預算，輸咗唔追數。</p>" +
+    "<p>六合彩係娛樂開支，唔係投資。先定預算，輸咗唔追數。呢個計算器用你自己填嘅注數同金額，唔係本系統推介嘅成本——推介頁唔顯示成本。</p>" +
     '<div class="controls">' +
     '<label>每期注數 <input id="bud-tickets" type="number" value="1" min="1" max="100"></label>' +
     '<label>每注金額 HK$ <input id="bud-price" type="number" value="10" min="1" max="1000"></label>' +
