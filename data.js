@@ -1,22 +1,22 @@
 window.SITE_DATA = {
  "site_title": "香港六合彩量化分析系統",
  "site_subtitle": "HK Mark Six Analytics",
- "updated_at": "2026-12-31 10:33 HKT",
+ "updated_at": "2027-01-02 22:25 HKT",
  "framework_version": "marksix v4 雙框架（新機框架＋歷年框架，27/001 起）",
  "framework_note": "改版公告：2026-12-31 起轉 v4 雙框架——新機框架（第五代攪珠機基準）同歷年框架（49號時代至最新一期）分開顯示，各出中位組、遺漏組／低頻組同一組七字複式。兩種七字揀法唔同：新機七字複式用多角度加權（種子按期數固定、可重現）；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。共識號碼即四組入面出現兩次或以上嘅號碼。舊 v3 累計封存保留紀錄，新累計兩版分開計；已被取代嘅舊推介保留喺帳本紀錄（公開站唔列舊號碼，避免混淆），舊覆盤保留喺覆盤頁。",
  "announcement": "改版公告：本期起分新機框架同歷年框架兩種角度推介，版面分區顯示；新機七字複式用多角度加權（種子固定可重現），歷年七字複式用覆蓋優化（結構覆蓋為主，歷年低頻同遺漏微調），兩種揀法唔同；已被取代嘅舊推介保留喺帳本紀錄，公開站唔列舊號碼；舊覆盤保留喺覆盤頁。",
  "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢，唔係投注建議。",
  "pending": {
-  "for_draw": "27/001",
-  "draw_date": "2027-01-02",
+  "for_draw": "27/002",
+  "draw_date": "2027-01-05",
   "framework_version": "v4",
   "sets": {
    "新機框架_中位組": [
-    2,
+    5,
+    8,
     12,
-    23,
-    32,
     37,
+    42,
     45
    ],
    "新機框架_遺漏組": [
@@ -28,12 +28,12 @@ window.SITE_DATA = {
     48
    ],
    "歷年框架_中位組": [
+    3,
     5,
     12,
-    23,
-    29,
-    38,
-    44
+    37,
+    44,
+    46
    ],
    "歷年框架_低頻組": [
     5,
@@ -46,48 +46,48 @@ window.SITE_DATA = {
   },
   "scores": {
    "新機框架_中位組": {
-    "score": -2.29,
+    "score": -2.932857143,
     "numbers": [
-     2,
+     5,
+     8,
      12,
-     23,
-     32,
      37,
+     42,
      45
     ],
     "structure": {
      "odd": 3,
      "even": 3,
-     "sum": 151,
-     "zones": 5,
+     "sum": 149,
+     "zones": 4,
      "consecutive_pairs": 0,
      "over31": 3,
-     "span": 43
+     "span": 40
     },
     "avg_omission": 4.666666666666667,
     "omission_top8_count": 0,
-    "avg_recent50": 5.666666666666667,
-    "recent_top10_count": 0,
-    "freq_sum": 65,
-    "avg_freq": 10.833333333333334,
-    "popular_score": 6,
-    "median_distance_sum": 4.75,
+    "avg_recent50": 6.833333333333333,
+    "recent_top10_count": 1,
+    "freq_sum": 70,
+    "avg_freq": 11.666666666666666,
+    "popular_score": 8,
+    "median_distance_sum": 4.892857142857142,
     "is_top_scoring": true,
     "candidate_count": 1535704,
     "rank": 1,
     "standalone_best": [
-     2,
+     5,
+     8,
      12,
-     23,
-     32,
      37,
+     42,
      45
     ],
-    "standalone_score": -2.29,
+    "standalone_score": -2.932857143,
     "cross_cost": 0.0
    },
    "新機框架_遺漏組": {
-    "score": 13.69,
+    "score": 13.74,
     "numbers": [
      7,
      14,
@@ -105,16 +105,16 @@ window.SITE_DATA = {
      "over31": 2,
      "span": 41
     },
-    "avg_omission": 19.0,
+    "avg_omission": 20.0,
     "omission_top8_count": 6,
-    "avg_recent50": 4.5,
+    "avg_recent50": 4.166666666666667,
     "recent_top10_count": 0,
     "freq_sum": 70,
     "avg_freq": 11.666666666666666,
     "popular_score": 10,
-    "median_distance_sum": 21.25,
+    "median_distance_sum": 20.607142857142858,
     "is_top_scoring": true,
-    "candidate_count": 579716,
+    "candidate_count": 766547,
     "rank": 1,
     "standalone_best": [
      7,
@@ -124,52 +124,52 @@ window.SITE_DATA = {
      41,
      48
     ],
-    "standalone_score": 13.69,
+    "standalone_score": 13.74,
     "cross_cost": 0.0
    },
    "歷年框架_中位組": {
-    "score": -2.732307692,
+    "score": -2.80956044,
     "numbers": [
+     3,
      5,
      12,
-     23,
-     29,
-     38,
-     44
+     37,
+     44,
+     46
     ],
     "structure": {
      "odd": 3,
      "even": 3,
-     "sum": 151,
-     "zones": 5,
+     "sum": 147,
+     "zones": 4,
      "consecutive_pairs": 0,
-     "over31": 2,
-     "span": 39
+     "over31": 3,
+     "span": 43
     },
-    "avg_omission": 4.0,
+    "avg_omission": 4.166666666666667,
     "omission_top8_count": 0,
-    "avg_recent50": 6.0,
-    "recent_top10_count": 1,
-    "freq_sum": 2450,
-    "avg_freq": 408.3333333333333,
-    "popular_score": 10,
-    "median_distance_sum": 5.1923076923076925,
+    "avg_recent50": 5.5,
+    "recent_top10_count": 0,
+    "freq_sum": 2451,
+    "avg_freq": 408.5,
+    "popular_score": 6,
+    "median_distance_sum": 4.68956043956044,
     "is_top_scoring": true,
     "candidate_count": 1535704,
     "rank": 1,
     "standalone_best": [
+     3,
      5,
      12,
-     23,
-     29,
-     38,
-     44
+     37,
+     44,
+     46
     ],
-    "standalone_score": -2.732307692,
+    "standalone_score": -2.80956044,
     "cross_cost": 0.0
    },
    "歷年框架_低頻組": {
-    "score": 12.485,
+    "score": 12.4725,
     "numbers": [
      5,
      8,
@@ -187,16 +187,16 @@ window.SITE_DATA = {
      "over31": 3,
      "span": 38
     },
-    "avg_omission": 5.833333333333333,
+    "avg_omission": 6.333333333333333,
     "omission_top8_count": 1,
-    "avg_recent50": 5.666666666666667,
+    "avg_recent50": 5.833333333333333,
     "recent_top10_count": 1,
-    "freq_sum": 2352,
-    "avg_freq": 392.0,
+    "freq_sum": 2353,
+    "avg_freq": 392.1666666666667,
     "popular_score": 8,
-    "median_distance_sum": 10.474358974358974,
+    "median_distance_sum": 10.947802197802197,
     "is_top_scoring": true,
-    "candidate_count": 957534,
+    "candidate_count": 1039628,
     "rank": 1,
     "standalone_best": [
      5,
@@ -206,7 +206,7 @@ window.SITE_DATA = {
      41,
      43
     ],
-    "standalone_score": 12.485,
+    "standalone_score": 12.4725,
     "cross_cost": 0.0,
     "bottom8_count": 5,
     "bottom8_freq": [
@@ -219,13 +219,13 @@ window.SITE_DATA = {
      36,
      39
     ],
-    "mean_freq": 418.0408163265306
+    "mean_freq": 418.16326530612247
    },
    "_meta": {
     "formula_version": "v4-dual-1",
     "frameworks": {
      "新機框架": {
-      "rows_used": 91,
+      "rows_used": 92,
       "medians": {
        "freq": 11,
        "omission": 5,
@@ -233,7 +233,7 @@ window.SITE_DATA = {
       },
       "scales": {
        "freq": 4,
-       "omission": 6,
+       "omission": 7,
        "recent50": 4
       },
       "top_omission8": [
@@ -243,8 +243,8 @@ window.SITE_DATA = {
        21,
        7,
        30,
-       20,
-       41
+       41,
+       22
       ],
       "top_recent10": [
        9,
@@ -253,16 +253,16 @@ window.SITE_DATA = {
        25,
        4,
        8,
+       26,
        29,
        31,
-       35,
-       47
+       17
       ],
       "recent_overall_avg": 6.122448979591836,
-      "overall_avg_omission": 6.428571428571429
+      "overall_avg_omission": 6.857142857142857
      },
      "歷年框架": {
-      "rows_used": 3414,
+      "rows_used": 3415,
       "medians": {
        "freq": 415,
        "omission": 5,
@@ -270,7 +270,7 @@ window.SITE_DATA = {
       },
       "scales": {
        "freq": 26,
-       "omission": 6,
+       "omission": 7,
        "recent50": 4
       },
       "top_omission8": [
@@ -280,8 +280,8 @@ window.SITE_DATA = {
        21,
        7,
        30,
-       20,
-       41
+       41,
+       22
       ],
       "top_recent10": [
        9,
@@ -290,13 +290,13 @@ window.SITE_DATA = {
        25,
        4,
        8,
+       26,
        29,
        31,
-       35,
-       47
+       17
       ],
       "recent_overall_avg": 6.122448979591836,
-      "overall_avg_omission": 6.428571428571429,
+      "overall_avg_omission": 6.857142857142857,
       "bottom8_freq": [
        41,
        19,
@@ -307,7 +307,7 @@ window.SITE_DATA = {
        36,
        39
       ],
-      "mean_freq": 418.0408163265306
+      "mean_freq": 418.16326530612247
      }
     }
    }
@@ -316,11 +316,11 @@ window.SITE_DATA = {
    "新機框架": {
     "sets": {
      "中位組": [
-      2,
+      5,
+      8,
       12,
-      23,
-      32,
       37,
+      42,
       45
      ],
      "遺漏組": [
@@ -337,12 +337,12 @@ window.SITE_DATA = {
      11,
      18,
      26,
-     35,
+     40,
      42,
      47
     ],
-    "seven_score": 3.8667,
-    "baseline_rows": 91,
+    "seven_score": 3.9277,
+    "baseline_rows": 92,
     "baseline_label": "第五代攪珠機（2026-05-05起）",
     "seven_name": "新機七字複式",
     "seven_subtitle": "多角度加權（長期頻率、近期熱度、遺漏、配對共現、特別號碼、避熱門）",
@@ -353,12 +353,12 @@ window.SITE_DATA = {
    "歷年框架": {
     "sets": {
      "中位組": [
+      3,
       5,
       12,
-      23,
-      29,
-      38,
-      44
+      37,
+      44,
+      46
      ],
      "低頻組": [
       5,
@@ -378,66 +378,66 @@ window.SITE_DATA = {
      41,
      49
     ],
-    "seven_score": 0.0545,
-    "baseline_rows": 3414,
+    "seven_score": 0.0671,
+    "baseline_rows": 3415,
     "baseline_label": "49號時代（2002年）至最新一期",
     "seven_name": "歷年七字複式",
     "seven_subtitle": "結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新",
     "seven_detail": {
      "method": "coverage_optimised_variable",
      "coverage_score": -0.375,
-     "data_score": 0.4295,
-     "total_score": 0.0545,
+     "data_score": 0.4421,
+     "total_score": 0.0671,
      "candidate_pool": 167690,
      "per_number": {
       "4": {
        "freq": 430,
-       "omission": 3,
+       "omission": 4,
        "low_freq_score": 0.3625,
-       "omission_score": 0.1469,
-       "data_score": 0.2978
+       "omission_score": 0.1959,
+       "data_score": 0.3125
       },
       "10": {
        "freq": 415,
-       "omission": 10,
+       "omission": 11,
        "low_freq_score": 0.55,
-       "omission_score": 0.4898,
-       "data_score": 0.5319
+       "omission_score": 0.5388,
+       "data_score": 0.5466
       },
       "16": {
        "freq": 422,
-       "omission": 24,
+       "omission": 25,
        "low_freq_score": 0.4625,
        "omission_score": 1.0,
        "data_score": 0.6238
       },
       "22": {
        "freq": 450,
-       "omission": 12,
+       "omission": 13,
        "low_freq_score": 0.1125,
-       "omission_score": 0.5878,
-       "data_score": 0.2551
+       "omission_score": 0.6367,
+       "data_score": 0.2698
       },
       "33": {
        "freq": 431,
-       "omission": 0,
+       "omission": 1,
        "low_freq_score": 0.35,
-       "omission_score": 0.0,
-       "data_score": 0.245
+       "omission_score": 0.049,
+       "data_score": 0.2597
       },
       "41": {
        "freq": 379,
-       "omission": 13,
+       "omission": 14,
        "low_freq_score": 1.0,
-       "omission_score": 0.6367,
-       "data_score": 0.891
+       "omission_score": 0.6857,
+       "data_score": 0.9057
       },
       "49": {
        "freq": 459,
-       "omission": 11,
+       "omission": 12,
        "low_freq_score": 0.0,
-       "omission_score": 0.5388,
-       "data_score": 0.1616
+       "omission_score": 0.5878,
+       "data_score": 0.1763
       }
      }
     }
@@ -445,13 +445,15 @@ window.SITE_DATA = {
   },
   "consensus_numbers": [
    5,
+   8,
    12,
-   23,
+   37,
    41
   ],
   "consensus_seven": [],
+  "consensus_definition": "四組入面出現兩次或以上",
   "note": "v4 雙框架（2026-12-31 用戶批准）：新機框架中位組+遺漏組+新機七字複式（多角度加權，種子按期數固定、可重現）；歷年框架中位組+低頻組+歷年七字複式（覆蓋優化會變版：結構覆蓋為主，歷年低頻同遺漏微調）。兩種七字揀法唔同。四組確定性評分。共識號碼=四組入面出現兩次或以上。唔顯示成本。",
-  "generation": "engine_v4.make_dual(\"27/001\")",
+  "generation": "engine_v4.make_dual(\"27/002\")",
   "seed_key": null,
   "superseded_pending": {
    "for_draw": "27/001",
@@ -729,19 +731,18 @@ window.SITE_DATA = {
    "score": 2.1856,
    "note": "舊歷年七字（多角度加權、歷年數據）已被覆蓋優化會變版取代（用戶2026-12-31批准）；保留紀錄，唔作覆盤入選。",
    "superseded_note": "superseded"
-  },
-  "consensus_definition": "四組入面出現兩次或以上"
+  }
  },
  "pending7": {
-  "for_draw": "27/001",
-  "draw_date": "2027-01-02",
+  "for_draw": "27/002",
+  "draw_date": "2027-01-05",
   "framework_version": "v4",
   "numbers": [
    7,
    11,
    18,
    26,
-   35,
+   40,
    42,
    47
   ],
@@ -752,12 +753,12 @@ window.SITE_DATA = {
      11,
      18,
      26,
-     35,
+     40,
      42,
      47
     ],
-    "score": 3.8667,
-    "baseline_rows": 91,
+    "score": 3.9277,
+    "baseline_rows": 92,
     "seven_name": "新機七字複式",
     "seven_subtitle": "多角度加權（長期頻率、近期熱度、遺漏、配對共現、特別號碼、避熱門）",
     "seven_detail": {
@@ -774,65 +775,65 @@ window.SITE_DATA = {
      41,
      49
     ],
-    "score": 0.0545,
-    "baseline_rows": 3414,
+    "score": 0.0671,
+    "baseline_rows": 3415,
     "seven_name": "歷年七字複式",
     "seven_subtitle": "結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新",
     "seven_detail": {
      "method": "coverage_optimised_variable",
      "coverage_score": -0.375,
-     "data_score": 0.4295,
-     "total_score": 0.0545,
+     "data_score": 0.4421,
+     "total_score": 0.0671,
      "candidate_pool": 167690,
      "per_number": {
       "4": {
        "freq": 430,
-       "omission": 3,
+       "omission": 4,
        "low_freq_score": 0.3625,
-       "omission_score": 0.1469,
-       "data_score": 0.2978
+       "omission_score": 0.1959,
+       "data_score": 0.3125
       },
       "10": {
        "freq": 415,
-       "omission": 10,
+       "omission": 11,
        "low_freq_score": 0.55,
-       "omission_score": 0.4898,
-       "data_score": 0.5319
+       "omission_score": 0.5388,
+       "data_score": 0.5466
       },
       "16": {
        "freq": 422,
-       "omission": 24,
+       "omission": 25,
        "low_freq_score": 0.4625,
        "omission_score": 1.0,
        "data_score": 0.6238
       },
       "22": {
        "freq": 450,
-       "omission": 12,
+       "omission": 13,
        "low_freq_score": 0.1125,
-       "omission_score": 0.5878,
-       "data_score": 0.2551
+       "omission_score": 0.6367,
+       "data_score": 0.2698
       },
       "33": {
        "freq": 431,
-       "omission": 0,
+       "omission": 1,
        "low_freq_score": 0.35,
-       "omission_score": 0.0,
-       "data_score": 0.245
+       "omission_score": 0.049,
+       "data_score": 0.2597
       },
       "41": {
        "freq": 379,
-       "omission": 13,
+       "omission": 14,
        "low_freq_score": 1.0,
-       "omission_score": 0.6367,
-       "data_score": 0.891
+       "omission_score": 0.6857,
+       "data_score": 0.9057
       },
       "49": {
        "freq": 459,
-       "omission": 11,
+       "omission": 12,
        "low_freq_score": 0.0,
-       "omission_score": 0.5388,
-       "data_score": 0.1616
+       "omission_score": 0.5878,
+       "data_score": 0.1763
       }
      }
     }
@@ -840,8 +841,8 @@ window.SITE_DATA = {
   },
   "consensus_seven": [],
   "note": "v4 雙框架七字：新機七字複式用多角度加權（第五代機數據，種子按期數固定、可重現）；歷年七字複式用覆蓋優化會變版（結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新）。兩種揀法唔同。唔顯示成本。",
-  "generation": "engine_v4.make_dual(\"27/001\")",
-  "seed_key": "27/001-new-v4（新機七字）；歷年七字覆蓋評分冇種子",
+  "generation": "engine_v4.make_dual(\"27/002\")",
+  "seed_key": "27/002-new-v4（新機七字）；歷年七字覆蓋評分冇種子",
   "superseded_pending": {
    "for_draw": "27/001",
    "draw_date": "2027-01-02",
@@ -4411,6 +4412,317 @@ window.SITE_DATA = {
      "cross_cost": 0.0
     }
    }
+  },
+  {
+   "draw": "27/001",
+   "for_draw": "27/001",
+   "date": "2027-01-02",
+   "draw_date": "2027-01-02",
+   "framework_version": "v4",
+   "winning": {
+    "mains": [
+     19,
+     20,
+     23,
+     26,
+     27,
+     40
+    ],
+    "extra": 37,
+    "special": 37
+   },
+   "sets": {
+    "新機框架_中位組": {
+     "numbers": [
+      2,
+      12,
+      23,
+      32,
+      37,
+      45
+     ],
+     "hits": 1,
+     "hit_numbers": [
+      23
+     ],
+     "special_hit": true,
+     "prize_tier": null
+    },
+    "新機框架_遺漏組": {
+     "numbers": [
+      7,
+      14,
+      16,
+      21,
+      41,
+      48
+     ],
+     "hits": 0,
+     "hit_numbers": [],
+     "special_hit": false,
+     "prize_tier": null
+    },
+    "歷年框架_中位組": {
+     "numbers": [
+      5,
+      12,
+      23,
+      29,
+      38,
+      44
+     ],
+     "hits": 1,
+     "hit_numbers": [
+      23
+     ],
+     "special_hit": false,
+     "prize_tier": null
+    },
+    "歷年框架_低頻組": {
+     "numbers": [
+      5,
+      8,
+      19,
+      36,
+      41,
+      43
+     ],
+     "hits": 1,
+     "hit_numbers": [
+      19
+     ],
+     "special_hit": false,
+     "prize_tier": null
+    }
+   },
+   "total_hits": 3,
+   "expected_hits": 2.939,
+   "prizes_official": {
+    "頭獎": {
+     "amount": 41590130,
+     "winners": 3.0
+    },
+    "二獎": {
+     "amount": 567050,
+     "winners": 17.5
+    },
+    "三獎": {
+     "amount": 53730,
+     "winners": 492.5
+    },
+    "四獎": {
+     "amount": 9600,
+     "winners": 1281.5
+    },
+    "五獎": {
+     "amount": 640,
+     "winners": 26640.6
+    },
+    "六獎": {
+     "amount": 320,
+     "winners": 32011.7
+    },
+    "七獎": {
+     "amount": 40,
+     "winners": 475889.7
+    }
+   },
+   "prizes_won": 0,
+   "framework_subtotals": {
+    "新機框架": {
+     "hits": 1,
+     "expected_hits": 1.469,
+     "prizes_won": 0
+    },
+    "歷年框架": {
+     "hits": 2,
+     "expected_hits": 1.469,
+     "prizes_won": 0
+    }
+   },
+   "consensus_numbers": [
+    5,
+    12,
+    23,
+    41
+   ],
+   "consensus_hits": 1,
+   "consensus_definition": "四組入面出現兩次或以上",
+   "sets_detail": {
+    "新機框架_中位組": {
+     "checks": [
+      "奇數 3（需 3）",
+      "和值 151（需 125–175）",
+      "分區 5 區（需 ≥4 區）",
+      "連號對 0（需 ≤1）",
+      "31 以上號碼 3 個（需 ≥2）",
+      "中位距離總和 4.75（越細越接近中位）"
+     ],
+     "score": -2.29,
+     "rank": 1,
+     "candidate_count": 1535704,
+     "standalone_best": [
+      2,
+      12,
+      23,
+      32,
+      37,
+      45
+     ],
+     "standalone_score": -2.29,
+     "cross_cost": 0.0
+    },
+    "新機框架_遺漏組": {
+     "checks": [
+      "平均遺漏 19.00（需 ≥9.5）",
+      "遺漏首 8 號碼 6 個（需 ≥2）",
+      "奇數 3（需 2–4）",
+      "和值 147（需 115–185）",
+      "分區 4 區（需 ≥4 區）"
+     ],
+     "score": 13.69,
+     "rank": 1,
+     "candidate_count": 579716,
+     "standalone_best": [
+      7,
+      14,
+      16,
+      21,
+      41,
+      48
+     ],
+     "standalone_score": 13.69,
+     "cross_cost": 0.0
+    },
+    "歷年框架_中位組": {
+     "checks": [
+      "奇數 3（需 3）",
+      "和值 151（需 125–175）",
+      "分區 5 區（需 ≥4 區）",
+      "連號對 0（需 ≤1）",
+      "31 以上號碼 2 個（需 ≥2）",
+      "中位距離總和 5.19（越細越接近中位）"
+     ],
+     "score": -2.7323,
+     "rank": 1,
+     "candidate_count": 1535704,
+     "standalone_best": [
+      5,
+      12,
+      23,
+      29,
+      38,
+      44
+     ],
+     "standalone_score": -2.7323,
+     "cross_cost": 0.0
+    },
+    "歷年框架_低頻組": {
+     "checks": [
+      "平均歷年頻率 392.0（需 ≤全體平均 418.0）",
+      "最低頻 8 號碼 5 個（需 ≥2）",
+      "奇數 4（需 2–4）",
+      "和值 152（需 115–185）",
+      "分區 4 區（需 ≥4 區）"
+     ],
+     "score": 12.485,
+     "rank": 1,
+     "candidate_count": 957534,
+     "standalone_best": [
+      5,
+      8,
+      19,
+      36,
+      41,
+      43
+     ],
+     "standalone_score": 12.485,
+     "cross_cost": 0.0
+    }
+   },
+   "summary": "新機框架中位組中1個正選（23）兼中特別號碼37（1+特別不入獎級）、遺漏組中0個，新機框架合計1，理論期望1.469；歷年框架中位組中1個（23）、低頻組中1個（19），歷年框架合計2，理論期望1.469；四組總命中3，全部無獎。共識號碼（四組入面出現兩次或以上）[5, 12, 23, 41]中1個（23）。v4累計首期：新機框架1對期望1.469、歷年框架2對期望1.469。",
+   "structural": "結構檢視：無需改方向。兩框架四組定義合規全部通過（新機中位距離總和4.75、歷年中位距離總和5.19、遺漏組平均遺漏19.00首8入選6個、低頻組平均頻率392.0低於全體平均418.0、最低頻8入選5個；同框架重疊各≤1；新機七字同歷年七字約束通過，歷年七字覆蓋分-0.375、數據分0.4295、總分0.0545，候選池167,690組）。v4累計只得1期，命中偏離全部喺噪音範圍（見cumulative_v4 sd/z）；變體證據沿用2026-12-31雙框架回測（56期，N=3，修正門檻2.394，最佳比較原始z=+2.038、修正後p=0.120，未超出噪音（已計多重測試修正）），今期唔提出換方向，27/002繼續用v4。",
+   "structural_detail": {
+    "compliance": {
+     "新機框架_中位組": {
+      "median_distance_sum": 4.75,
+      "odd": 3,
+      "sum": 151,
+      "zones": 5,
+      "consecutive_pairs": 0,
+      "over31": 3,
+      "pass": true
+     },
+     "新機框架_遺漏組": {
+      "avg_omission": 19.0,
+      "omission_top8_count": 6,
+      "odd": 3,
+      "sum": 147,
+      "zones": 4,
+      "pass": true
+     },
+     "歷年框架_中位組": {
+      "median_distance_sum": 5.1923,
+      "odd": 3,
+      "sum": 151,
+      "zones": 5,
+      "consecutive_pairs": 0,
+      "over31": 2,
+      "pass": true
+     },
+     "歷年框架_低頻組": {
+      "avg_freq": 392.0,
+      "mean_freq": 418.041,
+      "bottom8_count": 5,
+      "bottom8_freq": [
+       41,
+       19,
+       43,
+       5,
+       23,
+       27,
+       36,
+       39
+      ],
+      "odd": 4,
+      "sum": 152,
+      "zones": 4,
+      "pass": true
+     },
+     "新機框架_overlap": {
+      "overlap": 0,
+      "pass": true
+     },
+     "歷年框架_overlap": {
+      "overlap": 1,
+      "pass": true
+     }
+    },
+    "cumulative_v4_note": "sd/z 見 ledger.cumulative_v4（按實際組別權重精確計，唔假設同框架兩組獨立）",
+    "backtest_reference": {
+     "source": "dual_framework_backtest_2026-12-31_summary.json",
+     "n_draws": 56,
+     "N": 3,
+     "required_z": 2.394,
+     "best_raw_z": 2.038,
+     "adjusted_p": 0.12,
+     "conclusion": "未超出噪音（已計多重測試修正）；今期為v4首期，樣本1期，唔提出方向變更"
+    },
+    "data_integrity": {
+     "gen5_draws": 92,
+     "era49_draws": 3415,
+     "chi2_gen5_df48": 52.9,
+     "chi2_era49_df48": 41.8,
+     "note": "官方結果同第二來源一致後寫入數據檔；卡方同隨機一致"
+    },
+    "direction_decision": "無需改方向，27/002繼續用v4雙框架"
+   },
+   "sources": {
+    "primary": "HKJC official results page https://bet.hkjc.com/ch/marksix/results (live check 2027-01-02 night; prize winners for 四獎-七獎 re-read and corrected, matched second source)",
+    "second": "marksixinfo 27/001 page https://marksixinfo.com/draw/27-1 (numbers, prize amounts/winners and total investment matched official)",
+    "mirror": "hklamsir mirror history/second-check only; 27/001 written locally from official verified result"
+   },
+   "reviewed_at": "2027-01-02 night HKT"
   }
  ],
  "history7": [
@@ -5472,6 +5784,148 @@ window.SITE_DATA = {
     "mirror": "hklamsir mirror still at 26/136 at review time; 26/137 written locally from official verified result"
    },
    "reviewed_at": "2026-12-27 night HKT"
+  },
+  {
+   "draw": "27/001",
+   "for_draw": "27/001",
+   "date": "2027-01-02",
+   "draw_date": "2027-01-02",
+   "framework_version": "v4",
+   "winning": {
+    "mains": [
+     19,
+     20,
+     23,
+     26,
+     27,
+     40
+    ],
+    "extra": 37,
+    "special": 37
+   },
+   "frameworks": {
+    "新機框架": {
+     "numbers": [
+      7,
+      11,
+      18,
+      26,
+      35,
+      42,
+      47
+     ],
+     "seven_name": "新機七字複式",
+     "seven_subtitle": "多角度加權（長期頻率、近期熱度、遺漏、配對共現、特別號碼、避熱門）",
+     "contained_numbers": [
+      26
+     ],
+     "mains_contained": 1,
+     "special_contained": false,
+     "prize_flag_ge3": false,
+     "tiers": {},
+     "seven_detail": {
+      "method": "multi_angle"
+     },
+     "score": 3.8667,
+     "baseline_rows": 91,
+     "constraints_ok": true
+    },
+    "歷年框架": {
+     "numbers": [
+      4,
+      10,
+      16,
+      22,
+      33,
+      41,
+      49
+     ],
+     "seven_name": "歷年七字複式",
+     "seven_subtitle": "結構覆蓋為主，歷年低頻同遺漏微調，每期隨數據更新",
+     "contained_numbers": [],
+     "mains_contained": 0,
+     "special_contained": false,
+     "prize_flag_ge3": false,
+     "tiers": {},
+     "seven_detail": {
+      "method": "coverage_optimised_variable",
+      "coverage_score": -0.375,
+      "data_score": 0.4295,
+      "total_score": 0.0545,
+      "candidate_pool": 167690,
+      "per_number": {
+       "4": {
+        "freq": 430,
+        "omission": 3,
+        "low_freq_score": 0.3625,
+        "omission_score": 0.1469,
+        "data_score": 0.2978
+       },
+       "10": {
+        "freq": 415,
+        "omission": 10,
+        "low_freq_score": 0.55,
+        "omission_score": 0.4898,
+        "data_score": 0.5319
+       },
+       "16": {
+        "freq": 422,
+        "omission": 24,
+        "low_freq_score": 0.4625,
+        "omission_score": 1.0,
+        "data_score": 0.6238
+       },
+       "22": {
+        "freq": 450,
+        "omission": 12,
+        "low_freq_score": 0.1125,
+        "omission_score": 0.5878,
+        "data_score": 0.2551
+       },
+       "33": {
+        "freq": 431,
+        "omission": 0,
+        "low_freq_score": 0.35,
+        "omission_score": 0.0,
+        "data_score": 0.245
+       },
+       "41": {
+        "freq": 379,
+        "omission": 13,
+        "low_freq_score": 1.0,
+        "omission_score": 0.6367,
+        "data_score": 0.891
+       },
+       "49": {
+        "freq": 459,
+        "omission": 11,
+        "low_freq_score": 0.0,
+        "omission_score": 0.5388,
+        "data_score": 0.1616
+       }
+      }
+     },
+     "score": 0.0545,
+     "baseline_rows": 3414,
+     "constraints_ok": true
+    }
+   },
+   "summary": "新機七字複式包含1個正選（26）、冇特別號碼；歷年七字複式包含0個正選、冇特別號碼，兩組都無獎（每組理論期望0.857/期，中獎機會約3.10%/期）。v4七字累計首期：新機框架1對期望0.857、歷年框架0對期望0.857。",
+   "structural": "結構檢視：兩組七字約束全部通過；歷年七字覆蓋分-0.375、數據分0.4295、總分0.0545（候選池167,690組，含全部20組恰好-8.0）；新機七字多角度加權（種子按期數固定、可重現）。累計只得1期，z喺噪音範圍；變體證據沿用2026-12-31回測（N=3，修正門檻2.394，未超出噪音（已計多重測試修正）），無需改方向，27/002繼續用v4。",
+   "structural_detail": {
+    "data_integrity": {
+     "gen5_draws": 92,
+     "era49_draws": 3415,
+     "chi2_gen5_df48": 52.9
+    },
+    "direction_decision": "無需改方向，27/002繼續用v4"
+   },
+   "sources": {
+    "primary": "HKJC official results page https://bet.hkjc.com/ch/marksix/results (live check 2027-01-02 night; prize winners for 四獎-七獎 re-read and corrected, matched second source)",
+    "second": "marksixinfo 27/001 page https://marksixinfo.com/draw/27-1 (numbers, prize amounts/winners and total investment matched official)",
+    "mirror": "hklamsir mirror history/second-check only; 27/001 written locally from official verified result"
+   },
+   "reviewed_at": "2027-01-02 night HKT"
   }
  ],
  "cumulative": {
@@ -5612,14 +6066,14 @@ window.SITE_DATA = {
   }
  ],
  "gen5_stats": {
-  "draws": 91,
-  "expected_per_number": 11.14,
-  "chi_square_df48": 52.4,
+  "draws": 92,
+  "expected_per_number": 11.27,
+  "chi_square_df48": 52.9,
   "freq": [
    {
     "n": 1,
     "count": 11,
-    "omission": 0,
+    "omission": 1,
     "last50": 4,
     "last30": 3,
     "special": 1
@@ -5627,7 +6081,7 @@ window.SITE_DATA = {
    {
     "n": 2,
     "count": 13,
-    "omission": 2,
+    "omission": 3,
     "last50": 7,
     "last30": 5,
     "special": 0
@@ -5635,7 +6089,7 @@ window.SITE_DATA = {
    {
     "n": 3,
     "count": 9,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 6,
     "special": 1
@@ -5643,7 +6097,7 @@ window.SITE_DATA = {
    {
     "n": 4,
     "count": 15,
-    "omission": 3,
+    "omission": 4,
     "last50": 9,
     "last30": 5,
     "special": 1
@@ -5651,7 +6105,7 @@ window.SITE_DATA = {
    {
     "n": 5,
     "count": 14,
-    "omission": 5,
+    "omission": 6,
     "last50": 6,
     "last30": 4,
     "special": 2
@@ -5659,7 +6113,7 @@ window.SITE_DATA = {
    {
     "n": 6,
     "count": 6,
-    "omission": 10,
+    "omission": 11,
     "last50": 2,
     "last30": 1,
     "special": 0
@@ -5667,7 +6121,7 @@ window.SITE_DATA = {
    {
     "n": 7,
     "count": 21,
-    "omission": 15,
+    "omission": 16,
     "last50": 7,
     "last30": 3,
     "special": 1
@@ -5675,7 +6129,7 @@ window.SITE_DATA = {
    {
     "n": 8,
     "count": 11,
-    "omission": 1,
+    "omission": 2,
     "last50": 9,
     "last30": 5,
     "special": 5
@@ -5683,7 +6137,7 @@ window.SITE_DATA = {
    {
     "n": 9,
     "count": 15,
-    "omission": 4,
+    "omission": 5,
     "last50": 12,
     "last30": 4,
     "special": 1
@@ -5691,7 +6145,7 @@ window.SITE_DATA = {
    {
     "n": 10,
     "count": 10,
-    "omission": 10,
+    "omission": 11,
     "last50": 4,
     "last30": 3,
     "special": 1
@@ -5699,7 +6153,7 @@ window.SITE_DATA = {
    {
     "n": 11,
     "count": 16,
-    "omission": 7,
+    "omission": 8,
     "last50": 10,
     "last30": 8,
     "special": 5
@@ -5707,15 +6161,15 @@ window.SITE_DATA = {
    {
     "n": 12,
     "count": 12,
-    "omission": 5,
+    "omission": 6,
     "last50": 6,
-    "last30": 4,
+    "last30": 3,
     "special": 0
    },
    {
     "n": 13,
     "count": 7,
-    "omission": 6,
+    "omission": 7,
     "last50": 3,
     "last30": 3,
     "special": 5
@@ -5723,15 +6177,15 @@ window.SITE_DATA = {
    {
     "n": 14,
     "count": 11,
-    "omission": 19,
+    "omission": 20,
     "last50": 4,
-    "last30": 2,
+    "last30": 1,
     "special": 1
    },
    {
     "n": 15,
     "count": 9,
-    "omission": 7,
+    "omission": 8,
     "last50": 4,
     "last30": 3,
     "special": 1
@@ -5739,7 +6193,7 @@ window.SITE_DATA = {
    {
     "n": 16,
     "count": 9,
-    "omission": 24,
+    "omission": 25,
     "last50": 2,
     "last30": 1,
     "special": 1
@@ -5747,7 +6201,7 @@ window.SITE_DATA = {
    {
     "n": 17,
     "count": 13,
-    "omission": 0,
+    "omission": 1,
     "last50": 8,
     "last30": 6,
     "special": 2
@@ -5755,55 +6209,55 @@ window.SITE_DATA = {
    {
     "n": 18,
     "count": 15,
-    "omission": 3,
+    "omission": 4,
     "last50": 10,
     "last30": 6,
     "special": 0
    },
    {
     "n": 19,
-    "count": 12,
-    "omission": 2,
-    "last50": 6,
-    "last30": 3,
+    "count": 13,
+    "omission": 0,
+    "last50": 7,
+    "last30": 4,
     "special": 4
    },
    {
     "n": 20,
-    "count": 12,
-    "omission": 13,
-    "last50": 4,
+    "count": 13,
+    "omission": 0,
+    "last50": 5,
     "last30": 4,
     "special": 3
    },
    {
     "n": 21,
     "count": 10,
-    "omission": 19,
-    "last50": 5,
+    "omission": 20,
+    "last50": 4,
     "last30": 4,
     "special": 2
    },
    {
     "n": 22,
     "count": 6,
-    "omission": 12,
+    "omission": 13,
     "last50": 3,
     "last30": 2,
     "special": 1
    },
    {
     "n": 23,
-    "count": 9,
-    "omission": 5,
-    "last50": 6,
-    "last30": 3,
+    "count": 10,
+    "omission": 0,
+    "last50": 7,
+    "last30": 4,
     "special": 3
    },
    {
     "n": 24,
     "count": 8,
-    "omission": 1,
+    "omission": 2,
     "last50": 7,
     "last30": 4,
     "special": 1
@@ -5811,31 +6265,31 @@ window.SITE_DATA = {
    {
     "n": 25,
     "count": 14,
-    "omission": 0,
+    "omission": 1,
     "last50": 10,
     "last30": 6,
     "special": 0
    },
    {
     "n": 26,
-    "count": 15,
+    "count": 16,
     "omission": 0,
-    "last50": 8,
-    "last30": 6,
+    "last50": 9,
+    "last30": 7,
     "special": 0
    },
    {
     "n": 27,
-    "count": 9,
-    "omission": 1,
+    "count": 10,
+    "omission": 0,
     "last50": 5,
-    "last30": 3,
+    "last30": 4,
     "special": 3
    },
    {
     "n": 28,
     "count": 13,
-    "omission": 7,
+    "omission": 8,
     "last50": 8,
     "last30": 5,
     "special": 4
@@ -5843,7 +6297,7 @@ window.SITE_DATA = {
    {
     "n": 29,
     "count": 13,
-    "omission": 2,
+    "omission": 3,
     "last50": 9,
     "last30": 5,
     "special": 3
@@ -5851,7 +6305,7 @@ window.SITE_DATA = {
    {
     "n": 30,
     "count": 10,
-    "omission": 15,
+    "omission": 16,
     "last50": 5,
     "last30": 2,
     "special": 1
@@ -5859,7 +6313,7 @@ window.SITE_DATA = {
    {
     "n": 31,
     "count": 17,
-    "omission": 7,
+    "omission": 8,
     "last50": 9,
     "last30": 1,
     "special": 3
@@ -5867,7 +6321,7 @@ window.SITE_DATA = {
    {
     "n": 32,
     "count": 10,
-    "omission": 7,
+    "omission": 8,
     "last50": 3,
     "last30": 2,
     "special": 0
@@ -5875,31 +6329,31 @@ window.SITE_DATA = {
    {
     "n": 33,
     "count": 11,
-    "omission": 0,
+    "omission": 1,
     "last50": 8,
-    "last30": 5,
+    "last30": 4,
     "special": 1
    },
    {
     "n": 34,
     "count": 15,
-    "omission": 8,
+    "omission": 9,
     "last50": 7,
-    "last30": 2,
+    "last30": 1,
     "special": 3
    },
    {
     "n": 35,
     "count": 13,
-    "omission": 4,
-    "last50": 9,
+    "omission": 5,
+    "last50": 8,
     "last30": 5,
     "special": 2
    },
    {
     "n": 36,
     "count": 6,
-    "omission": 6,
+    "omission": 7,
     "last50": 3,
     "last30": 2,
     "special": 2
@@ -5907,15 +6361,15 @@ window.SITE_DATA = {
    {
     "n": 37,
     "count": 10,
-    "omission": 4,
+    "omission": 5,
     "last50": 4,
-    "last30": 4,
-    "special": 0
+    "last30": 3,
+    "special": 1
    },
    {
     "n": 38,
     "count": 6,
-    "omission": 3,
+    "omission": 4,
     "last50": 4,
     "last30": 3,
     "special": 3
@@ -5923,23 +6377,23 @@ window.SITE_DATA = {
    {
     "n": 39,
     "count": 6,
-    "omission": 3,
+    "omission": 4,
     "last50": 4,
     "last30": 3,
     "special": 1
    },
    {
     "n": 40,
-    "count": 13,
-    "omission": 1,
+    "count": 14,
+    "omission": 0,
     "last50": 8,
-    "last30": 4,
+    "last30": 5,
     "special": 2
    },
    {
     "n": 41,
     "count": 12,
-    "omission": 13,
+    "omission": 14,
     "last50": 5,
     "last30": 1,
     "special": 2
@@ -5947,7 +6401,7 @@ window.SITE_DATA = {
    {
     "n": 42,
     "count": 12,
-    "omission": 2,
+    "omission": 3,
     "last50": 8,
     "last30": 8,
     "special": 2
@@ -5955,7 +6409,7 @@ window.SITE_DATA = {
    {
     "n": 43,
     "count": 10,
-    "omission": 8,
+    "omission": 9,
     "last50": 5,
     "last30": 3,
     "special": 3
@@ -5963,7 +6417,7 @@ window.SITE_DATA = {
    {
     "n": 44,
     "count": 7,
-    "omission": 4,
+    "omission": 5,
     "last50": 5,
     "last30": 2,
     "special": 3
@@ -5971,7 +6425,7 @@ window.SITE_DATA = {
    {
     "n": 45,
     "count": 11,
-    "omission": 5,
+    "omission": 6,
     "last50": 8,
     "last30": 4,
     "special": 0
@@ -5979,7 +6433,7 @@ window.SITE_DATA = {
    {
     "n": 46,
     "count": 9,
-    "omission": 1,
+    "omission": 2,
     "last50": 6,
     "last30": 4,
     "special": 4
@@ -5987,23 +6441,23 @@ window.SITE_DATA = {
    {
     "n": 47,
     "count": 18,
-    "omission": 6,
-    "last50": 9,
+    "omission": 7,
+    "last50": 8,
     "last30": 5,
     "special": 2
    },
    {
     "n": 48,
     "count": 7,
-    "omission": 24,
-    "last50": 4,
+    "omission": 25,
+    "last50": 3,
     "last30": 1,
     "special": 3
    },
    {
     "n": 49,
     "count": 5,
-    "omission": 11,
+    "omission": 12,
     "last50": 2,
     "last30": 2,
     "special": 2
@@ -6061,6 +6515,10 @@ window.SITE_DATA = {
     16
    ],
    [
+    26,
+    16
+   ],
+   [
     4,
     15
    ],
@@ -6070,10 +6528,6 @@ window.SITE_DATA = {
    ],
    [
     18,
-    15
-   ],
-   [
-    26,
     15
    ]
   ],
@@ -6114,48 +6568,48 @@ window.SITE_DATA = {
   "longest_omission": [
    [
     16,
-    24
+    25
    ],
    [
     48,
-    24
+    25
    ],
    [
     14,
-    19
+    20
    ],
    [
     21,
-    19
+    20
    ],
    [
     7,
-    15
+    16
    ],
    [
     30,
-    15
-   ],
-   [
-    20,
-    13
+    16
    ],
    [
     41,
+    14
+   ],
+   [
+    22,
     13
    ]
   ]
  },
  "gen5_from": "2026-05-05",
  "stats49": {
-  "draws": 3414,
-  "expected_per_number": 418.04,
-  "chi_square_df48": 42.3,
+  "draws": 3415,
+  "expected_per_number": 418.16,
+  "chi_square_df48": 41.8,
   "freq": [
    {
     "n": 1,
     "count": 435,
-    "omission": 0,
+    "omission": 1,
     "last50": 4,
     "last30": 3,
     "special": 66
@@ -6163,7 +6617,7 @@ window.SITE_DATA = {
    {
     "n": 2,
     "count": 423,
-    "omission": 2,
+    "omission": 3,
     "last50": 7,
     "last30": 5,
     "special": 78
@@ -6171,7 +6625,7 @@ window.SITE_DATA = {
    {
     "n": 3,
     "count": 405,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 6,
     "special": 64
@@ -6179,7 +6633,7 @@ window.SITE_DATA = {
    {
     "n": 4,
     "count": 430,
-    "omission": 3,
+    "omission": 4,
     "last50": 9,
     "last30": 5,
     "special": 74
@@ -6187,7 +6641,7 @@ window.SITE_DATA = {
    {
     "n": 5,
     "count": 394,
-    "omission": 5,
+    "omission": 6,
     "last50": 6,
     "last30": 4,
     "special": 72
@@ -6195,7 +6649,7 @@ window.SITE_DATA = {
    {
     "n": 6,
     "count": 418,
-    "omission": 10,
+    "omission": 11,
     "last50": 2,
     "last30": 1,
     "special": 78
@@ -6203,7 +6657,7 @@ window.SITE_DATA = {
    {
     "n": 7,
     "count": 428,
-    "omission": 15,
+    "omission": 16,
     "last50": 7,
     "last30": 3,
     "special": 84
@@ -6211,7 +6665,7 @@ window.SITE_DATA = {
    {
     "n": 8,
     "count": 405,
-    "omission": 1,
+    "omission": 2,
     "last50": 9,
     "last30": 5,
     "special": 85
@@ -6219,7 +6673,7 @@ window.SITE_DATA = {
    {
     "n": 9,
     "count": 448,
-    "omission": 4,
+    "omission": 5,
     "last50": 12,
     "last30": 4,
     "special": 51
@@ -6227,7 +6681,7 @@ window.SITE_DATA = {
    {
     "n": 10,
     "count": 415,
-    "omission": 10,
+    "omission": 11,
     "last50": 4,
     "last30": 3,
     "special": 84
@@ -6235,7 +6689,7 @@ window.SITE_DATA = {
    {
     "n": 11,
     "count": 427,
-    "omission": 7,
+    "omission": 8,
     "last50": 10,
     "last30": 8,
     "special": 70
@@ -6243,15 +6697,15 @@ window.SITE_DATA = {
    {
     "n": 12,
     "count": 430,
-    "omission": 5,
+    "omission": 6,
     "last50": 6,
-    "last30": 4,
+    "last30": 3,
     "special": 70
    },
    {
     "n": 13,
     "count": 422,
-    "omission": 6,
+    "omission": 7,
     "last50": 3,
     "last30": 3,
     "special": 90
@@ -6259,15 +6713,15 @@ window.SITE_DATA = {
    {
     "n": 14,
     "count": 418,
-    "omission": 19,
+    "omission": 20,
     "last50": 4,
-    "last30": 2,
+    "last30": 1,
     "special": 79
    },
    {
     "n": 15,
     "count": 405,
-    "omission": 7,
+    "omission": 8,
     "last50": 4,
     "last30": 3,
     "special": 71
@@ -6275,7 +6729,7 @@ window.SITE_DATA = {
    {
     "n": 16,
     "count": 422,
-    "omission": 24,
+    "omission": 25,
     "last50": 2,
     "last30": 1,
     "special": 48
@@ -6283,7 +6737,7 @@ window.SITE_DATA = {
    {
     "n": 17,
     "count": 413,
-    "omission": 0,
+    "omission": 1,
     "last50": 8,
     "last30": 6,
     "special": 70
@@ -6291,55 +6745,55 @@ window.SITE_DATA = {
    {
     "n": 18,
     "count": 437,
-    "omission": 3,
+    "omission": 4,
     "last50": 10,
     "last30": 6,
     "special": 61
    },
    {
     "n": 19,
-    "count": 381,
-    "omission": 2,
-    "last50": 6,
-    "last30": 3,
+    "count": 382,
+    "omission": 0,
+    "last50": 7,
+    "last30": 4,
     "special": 72
    },
    {
     "n": 20,
-    "count": 428,
-    "omission": 13,
-    "last50": 4,
+    "count": 429,
+    "omission": 0,
+    "last50": 5,
     "last30": 4,
     "special": 72
    },
    {
     "n": 21,
     "count": 434,
-    "omission": 19,
-    "last50": 5,
+    "omission": 20,
+    "last50": 4,
     "last30": 4,
     "special": 61
    },
    {
     "n": 22,
     "count": 450,
-    "omission": 12,
+    "omission": 13,
     "last50": 3,
     "last30": 2,
     "special": 60
    },
    {
     "n": 23,
-    "count": 395,
-    "omission": 5,
-    "last50": 6,
-    "last30": 3,
+    "count": 396,
+    "omission": 0,
+    "last50": 7,
+    "last30": 4,
     "special": 65
    },
    {
     "n": 24,
     "count": 442,
-    "omission": 1,
+    "omission": 2,
     "last50": 7,
     "last30": 4,
     "special": 78
@@ -6347,31 +6801,31 @@ window.SITE_DATA = {
    {
     "n": 25,
     "count": 404,
-    "omission": 0,
+    "omission": 1,
     "last50": 10,
     "last30": 6,
     "special": 57
    },
    {
     "n": 26,
-    "count": 407,
+    "count": 408,
     "omission": 0,
-    "last50": 8,
-    "last30": 6,
+    "last50": 9,
+    "last30": 7,
     "special": 64
    },
    {
     "n": 27,
-    "count": 395,
-    "omission": 1,
+    "count": 396,
+    "omission": 0,
     "last50": 5,
-    "last30": 3,
+    "last30": 4,
     "special": 78
    },
    {
     "n": 28,
     "count": 458,
-    "omission": 7,
+    "omission": 8,
     "last50": 8,
     "last30": 5,
     "special": 53
@@ -6379,7 +6833,7 @@ window.SITE_DATA = {
    {
     "n": 29,
     "count": 415,
-    "omission": 2,
+    "omission": 3,
     "last50": 9,
     "last30": 5,
     "special": 70
@@ -6387,7 +6841,7 @@ window.SITE_DATA = {
    {
     "n": 30,
     "count": 457,
-    "omission": 15,
+    "omission": 16,
     "last50": 5,
     "last30": 2,
     "special": 70
@@ -6395,7 +6849,7 @@ window.SITE_DATA = {
    {
     "n": 31,
     "count": 412,
-    "omission": 7,
+    "omission": 8,
     "last50": 9,
     "last30": 1,
     "special": 62
@@ -6403,7 +6857,7 @@ window.SITE_DATA = {
    {
     "n": 32,
     "count": 436,
-    "omission": 7,
+    "omission": 8,
     "last50": 3,
     "last30": 2,
     "special": 56
@@ -6411,31 +6865,31 @@ window.SITE_DATA = {
    {
     "n": 33,
     "count": 431,
-    "omission": 0,
+    "omission": 1,
     "last50": 8,
-    "last30": 5,
+    "last30": 4,
     "special": 67
    },
    {
     "n": 34,
     "count": 433,
-    "omission": 8,
+    "omission": 9,
     "last50": 7,
-    "last30": 2,
+    "last30": 1,
     "special": 75
    },
    {
     "n": 35,
     "count": 434,
-    "omission": 4,
-    "last50": 9,
+    "omission": 5,
+    "last50": 8,
     "last30": 5,
     "special": 72
    },
    {
     "n": 36,
     "count": 402,
-    "omission": 6,
+    "omission": 7,
     "last50": 3,
     "last30": 2,
     "special": 72
@@ -6443,15 +6897,15 @@ window.SITE_DATA = {
    {
     "n": 37,
     "count": 404,
-    "omission": 4,
+    "omission": 5,
     "last50": 4,
-    "last30": 4,
-    "special": 71
+    "last30": 3,
+    "special": 72
    },
    {
     "n": 38,
     "count": 404,
-    "omission": 3,
+    "omission": 4,
     "last50": 4,
     "last30": 3,
     "special": 79
@@ -6459,23 +6913,23 @@ window.SITE_DATA = {
    {
     "n": 39,
     "count": 403,
-    "omission": 3,
+    "omission": 4,
     "last50": 4,
     "last30": 3,
     "special": 64
    },
    {
     "n": 40,
-    "count": 405,
-    "omission": 1,
+    "count": 406,
+    "omission": 0,
     "last50": 8,
-    "last30": 4,
+    "last30": 5,
     "special": 74
    },
    {
     "n": 41,
     "count": 379,
-    "omission": 13,
+    "omission": 14,
     "last50": 5,
     "last30": 1,
     "special": 74
@@ -6483,7 +6937,7 @@ window.SITE_DATA = {
    {
     "n": 42,
     "count": 407,
-    "omission": 2,
+    "omission": 3,
     "last50": 8,
     "last30": 8,
     "special": 78
@@ -6491,7 +6945,7 @@ window.SITE_DATA = {
    {
     "n": 43,
     "count": 391,
-    "omission": 8,
+    "omission": 9,
     "last50": 5,
     "last30": 3,
     "special": 70
@@ -6499,7 +6953,7 @@ window.SITE_DATA = {
    {
     "n": 44,
     "count": 412,
-    "omission": 4,
+    "omission": 5,
     "last50": 5,
     "last30": 2,
     "special": 71
@@ -6507,7 +6961,7 @@ window.SITE_DATA = {
    {
     "n": 45,
     "count": 416,
-    "omission": 5,
+    "omission": 6,
     "last50": 8,
     "last30": 4,
     "special": 69
@@ -6515,7 +6969,7 @@ window.SITE_DATA = {
    {
     "n": 46,
     "count": 406,
-    "omission": 1,
+    "omission": 2,
     "last50": 6,
     "last30": 4,
     "special": 72
@@ -6523,23 +6977,23 @@ window.SITE_DATA = {
    {
     "n": 47,
     "count": 403,
-    "omission": 6,
-    "last50": 9,
+    "omission": 7,
+    "last50": 8,
     "last30": 5,
     "special": 70
    },
    {
     "n": 48,
     "count": 406,
-    "omission": 24,
-    "last50": 4,
+    "omission": 25,
+    "last50": 3,
     "last30": 1,
     "special": 61
    },
    {
     "n": 49,
     "count": 459,
-    "omission": 11,
+    "omission": 12,
     "last50": 2,
     "last30": 2,
     "special": 62
@@ -6620,7 +7074,7 @@ window.SITE_DATA = {
    ],
    [
     19,
-    381
+    382
    ],
    [
     43,
@@ -6632,11 +7086,11 @@ window.SITE_DATA = {
    ],
    [
     23,
-    395
+    396
    ],
    [
     27,
-    395
+    396
    ],
    [
     36,
@@ -6650,45 +7104,45 @@ window.SITE_DATA = {
   "longest_omission": [
    [
     16,
-    24
+    25
    ],
    [
     48,
-    24
+    25
    ],
    [
     14,
-    19
+    20
    ],
    [
     21,
-    19
+    20
    ],
    [
     7,
-    15
+    16
    ],
    [
     30,
-    15
-   ],
-   [
-    20,
-    13
+    16
    ],
    [
     41,
+    14
+   ],
+   [
+    22,
     13
    ]
   ]
  },
  "structure_gen5": {
-  "draws": 91,
+  "draws": 92,
   "odd_dist": [
    0,
    6,
    16,
-   30,
+   31,
    29,
    9,
    1
@@ -6697,12 +7151,12 @@ window.SITE_DATA = {
    2,
    12,
    17,
-   24,
+   25,
    26,
    10,
    0
   ],
-  "sum_mean": 143.7,
+  "sum_mean": 143.9,
   "sum_min": 39,
   "sum_max": 218,
   "sum_buckets": [
@@ -6724,7 +7178,7 @@ window.SITE_DATA = {
    },
    {
     "range": "141-170",
-    "count": 27
+    "count": 28
    },
    {
     "range": "171-200",
@@ -6743,23 +7197,23 @@ window.SITE_DATA = {
     "count": 0
    }
   ],
-  "consec_rate": 52.7,
+  "consec_rate": 53.3,
   "zone_avg": [
-   1.37,
-   1.27,
-   1.18,
-   1.18,
-   1.0
+   1.36,
+   1.28,
+   1.2,
+   1.17,
+   0.99
   ],
   "all_le31": 13
  },
  "structure49": {
-  "draws": 3414,
+  "draws": 3415,
   "odd_dist": [
    33,
    269,
    801,
-   1151,
+   1152,
    823,
    305,
    32
@@ -6768,7 +7222,7 @@ window.SITE_DATA = {
    35,
    293,
    732,
-   1156,
+   1157,
    875,
    284,
    39
@@ -6795,7 +7249,7 @@ window.SITE_DATA = {
    },
    {
     "range": "141-170",
-    "count": 1170
+    "count": 1171
    },
    {
     "range": "171-200",
@@ -6825,23 +7279,23 @@ window.SITE_DATA = {
   "all_le31": 202
  },
  "randomness": {
-  "gen5_chi2": 52.4,
-  "gen5_p": 0.307,
+  "gen5_chi2": 52.9,
+  "gen5_p": 0.291,
   "hot_backtests": [
    {
     "lookback": 20,
-    "draws": 71,
-    "avg_hits": 0.93
+    "draws": 72,
+    "avg_hits": 0.917
    },
    {
     "lookback": 30,
-    "draws": 61,
-    "avg_hits": 0.705
+    "draws": 62,
+    "avg_hits": 0.694
    },
    {
     "lookback": 50,
-    "draws": 41,
-    "avg_hits": 0.78
+    "draws": 42,
+    "avg_hits": 0.762
    }
   ],
   "theory": 0.735
@@ -6870,11 +7324,11 @@ window.SITE_DATA = {
    },
    {
     "pool": 49,
-    "draws": 3414
+    "draws": 3415
    }
   ],
-  "chi_square_df48": 50.5,
-  "p_value": 0.376
+  "chi_square_df48": 50.4,
+  "p_value": 0.379
  },
  "history_sample": {
   "earliest": [
@@ -6959,6 +7413,19 @@ window.SITE_DATA = {
   ],
   "latest": [
    {
+    "issue": "27/001",
+    "date": "2027-01-02",
+    "mains": [
+     19,
+     20,
+     23,
+     26,
+     27,
+     40
+    ],
+    "extra": 37
+   },
+   {
     "issue": "26/137",
     "date": "2026-12-27",
     "mains": [
@@ -7022,19 +7489,6 @@ window.SITE_DATA = {
      46
     ],
     "extra": 43
-   },
-   {
-    "issue": "26/132",
-    "date": "2026-12-15",
-    "mains": [
-     5,
-     12,
-     23,
-     26,
-     45,
-     46
-    ],
-    "extra": 13
    }
   ]
  },
@@ -7052,57 +7506,57 @@ window.SITE_DATA = {
     "n": 7,
     "freq": 21,
     "last50": 7,
-    "omission": 15,
+    "omission": 16,
     "special": 1,
-    "score": 0.433
+    "score": 0.447
    },
    {
     "n": 11,
     "freq": 16,
     "last50": 10,
-    "omission": 7,
+    "omission": 8,
     "special": 5,
-    "score": 0.715
+    "score": 0.59
    },
    {
     "n": 18,
     "freq": 15,
     "last50": 10,
-    "omission": 3,
+    "omission": 4,
     "special": 0,
-    "score": 0.311
+    "score": 0.309
    },
    {
     "n": 26,
-    "freq": 15,
-    "last50": 8,
+    "freq": 16,
+    "last50": 9,
     "omission": 0,
     "special": 0,
-    "score": 0.123
+    "score": 0.309
    },
    {
-    "n": 35,
-    "freq": 13,
-    "last50": 9,
-    "omission": 4,
+    "n": 40,
+    "freq": 14,
+    "last50": 8,
+    "omission": 0,
     "special": 2,
-    "score": 0.418
+    "score": 0.197
    },
    {
     "n": 42,
     "freq": 12,
     "last50": 8,
-    "omission": 2,
+    "omission": 3,
     "special": 2,
-    "score": 0.413
+    "score": 0.411
    },
    {
     "n": 47,
     "freq": 18,
-    "last50": 9,
-    "omission": 6,
+    "last50": 8,
+    "omission": 7,
     "special": 2,
-    "score": 0.479
+    "score": 0.456
    }
   ],
   "probs": [
@@ -7136,11 +7590,11 @@ window.SITE_DATA = {
    }
   ],
   "expected": 0.857,
-  "set_score": 3.8667,
+  "set_score": 3.9277,
   "best_swap": {
-   "score": 3.7761,
-   "out": 18,
-   "in": 4
+   "score": 3.8652,
+   "out": 40,
+   "in": 35
   },
   "prize_prob_pct": 3.1,
   "no_prize_two_pct": 93.9,
@@ -7149,81 +7603,81 @@ window.SITE_DATA = {
  "seven_detail_hist": {
   "method": "coverage_optimised_variable",
   "coverage_score": -0.375,
-  "data_score": 0.4295,
-  "total_score": 0.0545,
+  "data_score": 0.4421,
+  "total_score": 0.0671,
   "candidate_pool": 167690,
   "per_number": {
    "4": {
     "freq": 430,
-    "omission": 3,
+    "omission": 4,
     "low_freq_score": 0.3625,
-    "omission_score": 0.1469,
-    "data_score": 0.2978
+    "omission_score": 0.1959,
+    "data_score": 0.3125
    },
    "10": {
     "freq": 415,
-    "omission": 10,
+    "omission": 11,
     "low_freq_score": 0.55,
-    "omission_score": 0.4898,
-    "data_score": 0.5319
+    "omission_score": 0.5388,
+    "data_score": 0.5466
    },
    "16": {
     "freq": 422,
-    "omission": 24,
+    "omission": 25,
     "low_freq_score": 0.4625,
     "omission_score": 1.0,
     "data_score": 0.6238
    },
    "22": {
     "freq": 450,
-    "omission": 12,
+    "omission": 13,
     "low_freq_score": 0.1125,
-    "omission_score": 0.5878,
-    "data_score": 0.2551
+    "omission_score": 0.6367,
+    "data_score": 0.2698
    },
    "33": {
     "freq": 431,
-    "omission": 0,
+    "omission": 1,
     "low_freq_score": 0.35,
-    "omission_score": 0.0,
-    "data_score": 0.245
+    "omission_score": 0.049,
+    "data_score": 0.2597
    },
    "41": {
     "freq": 379,
-    "omission": 13,
+    "omission": 14,
     "low_freq_score": 1.0,
-    "omission_score": 0.6367,
-    "data_score": 0.891
+    "omission_score": 0.6857,
+    "data_score": 0.9057
    },
    "49": {
     "freq": 459,
-    "omission": 11,
+    "omission": 12,
     "low_freq_score": 0.0,
-    "omission_score": 0.5388,
-    "data_score": 0.1616
+    "omission_score": 0.5878,
+    "data_score": 0.1763
    }
   },
   "table": [
    {
     "n": 4,
     "freq": 430,
-    "omission": 3,
+    "omission": 4,
     "low_freq_score": 0.3625,
-    "omission_score": 0.1469,
-    "data_score": 0.2978
+    "omission_score": 0.1959,
+    "data_score": 0.3125
    },
    {
     "n": 10,
     "freq": 415,
-    "omission": 10,
+    "omission": 11,
     "low_freq_score": 0.55,
-    "omission_score": 0.4898,
-    "data_score": 0.5319
+    "omission_score": 0.5388,
+    "data_score": 0.5466
    },
    {
     "n": 16,
     "freq": 422,
-    "omission": 24,
+    "omission": 25,
     "low_freq_score": 0.4625,
     "omission_score": 1.0,
     "data_score": 0.6238
@@ -7231,34 +7685,34 @@ window.SITE_DATA = {
    {
     "n": 22,
     "freq": 450,
-    "omission": 12,
+    "omission": 13,
     "low_freq_score": 0.1125,
-    "omission_score": 0.5878,
-    "data_score": 0.2551
+    "omission_score": 0.6367,
+    "data_score": 0.2698
    },
    {
     "n": 33,
     "freq": 431,
-    "omission": 0,
+    "omission": 1,
     "low_freq_score": 0.35,
-    "omission_score": 0.0,
-    "data_score": 0.245
+    "omission_score": 0.049,
+    "data_score": 0.2597
    },
    {
     "n": 41,
     "freq": 379,
-    "omission": 13,
+    "omission": 14,
     "low_freq_score": 1.0,
-    "omission_score": 0.6367,
-    "data_score": 0.891
+    "omission_score": 0.6857,
+    "data_score": 0.9057
    },
    {
     "n": 49,
     "freq": 459,
-    "omission": 11,
+    "omission": 12,
     "low_freq_score": 0.0,
-    "omission_score": 0.5388,
-    "data_score": 0.1616
+    "omission_score": 0.5878,
+    "data_score": 0.1763
    }
   ],
   "numbers": [
@@ -7274,25 +7728,25 @@ window.SITE_DATA = {
   "expected": 0.857
  },
  "cumulative_v4": {
-  "draws_reviewed": 0,
+  "draws_reviewed": 1,
   "note": "v4 雙框架由 27/001 起重新累計，兩版分開計；舊累計封存於 cumulative_v3_archive。sd/z：每期命中變異按實際組別權重精確計（唔假設同框架兩組獨立），跨期變異相加，z=(命中-期望)/sd。",
   "新機框架": {
-   "draws_reviewed": 0,
-   "sets_played": 0,
-   "total_hits": 0,
-   "expected_total_hits": 0,
+   "draws_reviewed": 1,
+   "sets_played": 2,
+   "total_hits": 1,
+   "expected_total_hits": 1.469,
    "prizes_won": 0,
-   "total_hits_sd": 0,
-   "total_hits_z": null
+   "total_hits_sd": 0.997,
+   "total_hits_z": -0.471
   },
   "歷年框架": {
-   "draws_reviewed": 0,
-   "sets_played": 0,
-   "total_hits": 0,
-   "expected_total_hits": 0,
+   "draws_reviewed": 1,
+   "sets_played": 2,
+   "total_hits": 2,
+   "expected_total_hits": 1.469,
    "prizes_won": 0,
-   "total_hits_sd": 0,
-   "total_hits_z": null
+   "total_hits_sd": 1.102,
+   "total_hits_z": 0.481
   }
  },
  "cumulative_v3_archive": {
@@ -7363,62 +7817,62 @@ window.SITE_DATA = {
   "by_version_note": "累計按生成版本分開（框架 v3 覆盤規則）：v2 至 26/133（已完成2期），v3 由 26/134 起另計；總累計欄位保留全版本合計。"
  },
  "cumulative7_v4": {
-  "draws_reviewed": 0,
+  "draws_reviewed": 1,
   "note": "v4 兩組七字由 27/001 起分開累計；舊七字累計封存於 cumulative_archive。prize_draws=包含≥3個正選（有獎）期數；sd/z 按超幾何變異計。",
   "新機框架": {
-   "draws_reviewed": 0,
-   "total_mains_contained": 0,
-   "expected_total": 0,
+   "draws_reviewed": 1,
+   "total_mains_contained": 1,
+   "expected_total": 0.857,
    "prize_draws": 0,
    "prizes_won": 0,
-   "sd_total": 0,
-   "z": null
+   "sd_total": 0.811,
+   "z": 0.176
   },
   "歷年框架": {
-   "draws_reviewed": 0,
+   "draws_reviewed": 1,
    "total_mains_contained": 0,
-   "expected_total": 0,
+   "expected_total": 0.857,
    "prize_draws": 0,
    "prizes_won": 0,
-   "sd_total": 0,
-   "z": null
+   "sd_total": 0.811,
+   "z": -1.057
   }
  },
  "sets_detail": {
   "新機框架_中位組": {
    "checks": [
     "奇數 3（需 3）",
-    "和值 151（需 125–175）",
-    "分區 5 區（需 ≥4 區）",
+    "和值 149（需 125–175）",
+    "分區 4 區（需 ≥4 區）",
     "連號對 0（需 ≤1）",
     "31 以上號碼 3 個（需 ≥2）",
-    "中位距離總和 4.75（越細越接近中位）"
+    "中位距離總和 4.89（越細越接近中位）"
    ],
-   "score": -2.29,
+   "score": -2.9329,
    "rank": 1,
    "candidate_count": 1535704,
    "standalone_best": [
-    2,
+    5,
+    8,
     12,
-    23,
-    32,
     37,
+    42,
     45
    ],
-   "standalone_score": -2.29,
+   "standalone_score": -2.9329,
    "cross_cost": 0.0
   },
   "新機框架_遺漏組": {
    "checks": [
-    "平均遺漏 19.00（需 ≥9.5）",
+    "平均遺漏 20.00（需 ≥9.5）",
     "遺漏首 8 號碼 6 個（需 ≥2）",
     "奇數 3（需 2–4）",
     "和值 147（需 115–185）",
     "分區 4 區（需 ≥4 區）"
    ],
-   "score": 13.69,
+   "score": 13.74,
    "rank": 1,
-   "candidate_count": 579716,
+   "candidate_count": 766547,
    "standalone_best": [
     7,
     14,
@@ -7427,43 +7881,43 @@ window.SITE_DATA = {
     41,
     48
    ],
-   "standalone_score": 13.69,
+   "standalone_score": 13.74,
    "cross_cost": 0.0
   },
   "歷年框架_中位組": {
    "checks": [
     "奇數 3（需 3）",
-    "和值 151（需 125–175）",
-    "分區 5 區（需 ≥4 區）",
+    "和值 147（需 125–175）",
+    "分區 4 區（需 ≥4 區）",
     "連號對 0（需 ≤1）",
-    "31 以上號碼 2 個（需 ≥2）",
-    "中位距離總和 5.19（越細越接近中位）"
+    "31 以上號碼 3 個（需 ≥2）",
+    "中位距離總和 4.69（越細越接近中位）"
    ],
-   "score": -2.7323,
+   "score": -2.8096,
    "rank": 1,
    "candidate_count": 1535704,
    "standalone_best": [
+    3,
     5,
     12,
-    23,
-    29,
-    38,
-    44
+    37,
+    44,
+    46
    ],
-   "standalone_score": -2.7323,
+   "standalone_score": -2.8096,
    "cross_cost": 0.0
   },
   "歷年框架_低頻組": {
    "checks": [
-    "平均歷年頻率 392.0（需 ≤全體平均 418.0）",
+    "平均歷年頻率 392.2（需 ≤全體平均 418.2）",
     "最低頻 8 號碼 5 個（需 ≥2）",
     "奇數 4（需 2–4）",
     "和值 152（需 115–185）",
     "分區 4 區（需 ≥4 區）"
    ],
-   "score": 12.485,
+   "score": 12.4725,
    "rank": 1,
-   "candidate_count": 957534,
+   "candidate_count": 1039628,
    "standalone_best": [
     5,
     8,
@@ -7472,11 +7926,24 @@ window.SITE_DATA = {
     41,
     43
    ],
-   "standalone_score": 12.485,
+   "standalone_score": 12.4725,
    "cross_cost": 0.0
   }
  },
  "recent20": [
+  {
+   "issue": "27/001",
+   "date": "2027-01-02",
+   "mains": [
+    19,
+    20,
+    23,
+    26,
+    27,
+    40
+   ],
+   "extra": 37
+  },
   {
    "issue": "26/137",
    "date": "2026-12-27",
@@ -7723,22 +8190,22 @@ window.SITE_DATA = {
     24
    ],
    "extra": 19
-  },
-  {
-   "issue": "26/118",
-   "date": "2026-11-07",
-   "mains": [
-    11,
-    14,
-    17,
-    21,
-    22,
-    29
-   ],
-   "extra": 40
   }
  ],
  "latest_draws": [
+  {
+   "issue": "27/001",
+   "date": "2027-01-02",
+   "mains": [
+    19,
+    20,
+    23,
+    26,
+    27,
+    40
+   ],
+   "extra": 37
+  },
   {
    "issue": "26/137",
    "date": "2026-12-27",
@@ -7881,22 +8348,9 @@ window.SITE_DATA = {
     17
    ],
    "extra": 46
-  },
-  {
-   "issue": "26/126",
-   "date": "2026-12-01",
-   "mains": [
-    9,
-    25,
-    33,
-    38,
-    42,
-    49
-   ],
-   "extra": 11
   }
  ],
- "total_draws": 6104,
+ "total_draws": 6105,
  "definitions": {
   "baseline": "雙框架基準：新機框架只用第五代攪珠機時代數據（2026-05-05 起）；歷年框架用 49 號時代（2002 年）至最新一期。兩邊中位數基準唔同，唔好當同一把尺。",
   "sets": "每種框架出兩組：中位組（結構最接近該框架基準中位分佈）加遺漏組（新機框架，耐冇出號碼優先）或低頻組（歷年框架，長期出現次數最少號碼優先）；同框架兩組重疊 ≤1。四組全部組合逐一評分揀最高，確定性評分、冇隨機抽籤。共識號碼即四組入面出現兩次或以上嘅號碼（同一框架入面重複出現都計）；七字共識即兩組七字都有嘅號碼。",
